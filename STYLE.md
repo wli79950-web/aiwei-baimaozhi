@@ -1,4 +1,4 @@
-# 艾唯白帽志 · 视觉系统 1.11
+# 艾唯白帽志 · 视觉系统 1.12
 
 所有数值以 `tokens/brand.json` 为准（本文件是说明）。网页用 `engine/tokens.css`（由 `tools/gen_tokens.py` 生成）+ `engine/base.css`。
 预览：`docs/previews/`（`sheet_palette.jpg` 配色、`sheet_backgrounds.jpg` 背景板、`sheet_stickers.jpg` 陶瓷贴纸样张（1.4 起停用，仅作历史参考）、`demo_F1–F4.jpg` 演示关键帧、`phone_demo.jpg` 手机竖屏模拟）；竖屏配方预览和手机模拟在 `docs/previews/cards/sheet_v1.jpg`、`phone_v.jpg`。各图片风格的样张预览在 `docs/previews/styles/`；`toy` / `tone` 样张和演示帧 F5 / F6 在提交 `adbbc35`（`main` 历史中）。
@@ -57,6 +57,7 @@
 | 装饰小字、代码、终端 | **IBM Plex Mono** Medium / SemiBold（`--f-mono`，`.mic` `.kick` `.en`） | 装饰 18–24 · 字距 0.16–0.2em · 大写 | SIL OFL 1.1，TTF 在 `fonts/` |
 
 - **装饰小字层**（1.5，用户确认）：等宽小字，依附在物件、窗口、构造线上——窗口标题、栏名、行号、步骤编号、字段名、坐标（`.mic`，19px，不透明度 0.42；标题上方的 kicker 用 `.kick`）。不承载理解所需的信息，去掉也不影响看懂；**每屏 ≤ 16 处、每张卡 ≤ 6 处**（1.8 起，用户确认；几乎每个关键标签下面都可以带一行英文副标），18–24px，不透明度 0.35–0.6；图解组件按一组元素算，只计入每屏上限；元素加 `data-role="decor"`。**不是 HUD**：不放画面四角，不做时间码 / REC / 进度 / 电量这类界面元素。
+- **字体发光**（1.12，用户选「中」，横竖屏都用）：炭黑场的大字带两层光晕（12px · 42%、38px · 26%，颜色跟字色）——标题、动态大字、关键词、大数字、文字标签大字、重点色字。色块 / 朱橙卡 / 卡片白卡上的字、正文、字幕、装饰小字、奶油白场**不发光**。网页 `text-shadow: var(--glow-ts)`（`engine/base.css`），数值在 `brand.json` → `type.glow`；AE 里是原文字层下面两层同样的文字 + 高斯模糊，源文本和不透明度用表达式跟着原层。
 - 中英混排：等宽 / 数字字体里的中文按字符回退到 MiSans（网页由字体栈处理；AE 端由 `ae/lib/fontmap.py` 的字体覆盖表逐字设成同一个字体）。MiSans 网页分片缺的字（全角？～＝＋％等）由 `engine/fonts_patch.css` 用随包 .ttf 补上，网页和 AE 同一个字形。
 
 ## 4. 版式：空间利用率最大化（横屏 16:9；竖屏见 4.1）

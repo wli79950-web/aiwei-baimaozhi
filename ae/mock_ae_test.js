@@ -58,10 +58,12 @@ const VGROUP = () => grp('ADBE Vector Group', [grp('ADBE Vectors Group', [], VEC
 // 探测报告没覆盖、按官方文档补的（matchName 已在 1b 里和文档核对）
 const DOC_ONLY = {
   'ADBE Slider Control': () => grp('ADBE Slider Control', [leaf('ADBE Slider Control-0001', PVT.OneD, 0)]),
+  'ADBE Gaussian Blur 2': () => grp('ADBE Gaussian Blur 2', [leaf('ADBE Gaussian Blur 2-0001', PVT.OneD, 0), leaf('ADBE Gaussian Blur 2-0002', PVT.OneD, 1), leaf('ADBE Gaussian Blur 2-0003', PVT.OneD, 0)]),   // 1.12 字体发光
   'ADBE Vector Filter - Trim': () => grp('ADBE Vector Filter - Trim', [leaf('ADBE Vector Trim Start', PVT.OneD, 0), leaf('ADBE Vector Trim End', PVT.OneD, 100), leaf('ADBE Vector Trim Offset', PVT.OneD, 0)]),
 };
 const EFFECTS = {
   'ADBE Slider Control': DOC_ONLY['ADBE Slider Control'],
+  'ADBE Gaussian Blur 2': DOC_ONLY['ADBE Gaussian Blur 2'],
   'ADBE Ramp': () => grp('ADBE Ramp', [leaf('Start of Ramp', PVT.TwoD_SPATIAL, [0, 0]), leaf('Start Color', PVT.COLOR, [0, 0, 0, 1]), leaf('End of Ramp', PVT.TwoD_SPATIAL, [0, 100]), leaf('End Color', PVT.COLOR, [1, 1, 1, 1]), leaf('Ramp Shape', PVT.OneD, 1)]),
 };
 const TEXT_ANIM = () => grp('ADBE Text Animator', [
@@ -110,7 +112,7 @@ const PROBE = { loaded: false, fonts: {}, version: '' };
     if (START_EMPTY.has(n.mn)) n.children.forEach(c => { addable[c.mn] = () => toSchema(c); });
     if (n.mn === 'ADBE Vectors Group') addable['ADBE Vector Group'] = () => toSchema(find(shapeTree, 'ADBE Vector Group'));
     if (n.mn === 'ADBE Vectors Group' || n.mn === 'ADBE Root Vectors Group') addable['ADBE Vector Filter - Trim'] = DOC_ONLY['ADBE Vector Filter - Trim'];
-    if (n.mn === 'ADBE Effect Parade') addable['ADBE Slider Control'] = DOC_ONLY['ADBE Slider Control'];
+    if (n.mn === 'ADBE Effect Parade') { addable['ADBE Slider Control'] = DOC_ONLY['ADBE Slider Control']; addable['ADBE Gaussian Blur 2'] = DOC_ONLY['ADBE Gaussian Blur 2']; }
     const g = grp(n.mn, START_EMPTY.has(n.mn) && !keepChildren ? [] : n.children.map(c => toSchema(c)), addable); g.dn = n.name;
     if (n.mn === 'ADBE Text Animator Properties') g.addExisting = true; // AE lists all animator props; addProperty enables one
     return g;
@@ -315,7 +317,8 @@ for (const { prop, layer, expr } of allExprs) {
     const ctx = {
       time: t, value: prop._v instanceof TextDocument ? prop._v.text : prop._keys.length ? prop.valueAtTime(t) : prop._v, Math,
       effect: n => { const fx = layer._root._kids.find(k => k.matchName === 'ADBE Effect Parade'), e = fx && fx._kids.find(k => k.name === n); if (!e) throw new Error('表达式引用了不存在的效果: ' + n); return m => { const q = e._kids.find(k => k.matchName === m || k.name === m); if (!q) throw new Error('效果里没有属性 ' + m); return q.valueAtTime(t); }; },
-      thisComp: { layer: n => { const l = comp.layers._l.find(x => x.name === n); if (!l) throw new Error('表达式引用了不存在的图层: ' + n); return { sourceRectAtTime: (tt, e) => l.sourceRectAtTime(tt, e), transform: { position: l.property('ADBE Transform Group').property('ADBE Position').valueAtTime(t), opacity: l.property('ADBE Transform Group').property('ADBE Opacity').valueAtTime(t) } }; } },
+      thisComp: { layer: n => { const l = comp.layers._l.find(x => x.name === n); if (!l) throw new Error('表达式引用了不存在的图层: ' + n); return { sourceRectAtTime: (tt, e) => l.sourceRectAtTime(tt, e), transform: { position: l.property('ADBE Transform Group').property('ADBE Position').valueAtTime(t), opacity: l.property('ADBE Transform Group').property('ADBE Opacity').valueAtTime(t) },
+        text: l.kind === 'text' ? { sourceText: String(l.property('ADBE Text Properties').property('ADBE Text Document').value.text) } : undefined }; } },
     };
     try {
       // AE expressions: last statement value is the result. Emulate with an indirect eval in a sandbox.

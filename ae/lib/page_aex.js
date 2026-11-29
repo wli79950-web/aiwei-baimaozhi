@@ -115,7 +115,8 @@ window.AEX = (function () {
       var a = ls.length === 1 ? (align || 'left') : align, L0 = ls[0];
       var x = a === 'center' ? (L0.l + L0.r) / 2 : a === 'right' ? L0.r : L0.l;
       var op = opOf(ls[0].chars[0].el) * (alphas.every(function (v) { return Math.abs(v - alphas[0]) < 0.01; }) ? alphas[0] : 1);
-      return { text: text, align: a, x: r1(x), y: r1(L0.base), lead: ls.length > 1 ? r1(ls[1].base - ls[0].base) : 0, runs: runs, op: Math.round(op * 100) / 100,
+      var gl = (getComputedStyle(L0.chars[0].el).textShadow || 'none') !== 'none';   // 字体发光（1.12）：AE 里另建两层模糊文字
+      return { text: text, align: a, x: r1(x), y: r1(L0.base), lead: ls.length > 1 ? r1(ls[1].base - ls[0].base) : 0, runs: runs, op: Math.round(op * 100) / 100, glow: gl,
         box: [r1(Math.min.apply(null, ls.map(function (L) { return L.l; }))), r1(L0.base - L0.chars[0].size), r1(Math.max.apply(null, ls.map(function (L) { return L.r - L.l; }))), r1(ls[ls.length - 1].base - L0.base + L0.chars[0].size * 1.3)] };
     });
   }

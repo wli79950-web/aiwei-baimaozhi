@@ -1,4 +1,4 @@
-/* 自动生成：python3 tools/gen_tokens.py ← tokens/brand.json（v1.11.0）。不要手改。 */
+/* 自动生成：python3 tools/gen_tokens.py ← tokens/brand.json（v1.12.0）。不要手改。 */
 :root{
   --char:#16130F;  /* 炭黑 */
   --char-hi:#241F19;  /* 炭黑·中心 */
@@ -18,6 +18,7 @@
   --sz-M-w:528px; --sz-M-h:288px;
   --sz-L-w:720px; --sz-L-h:384px;
   --sz-XL-w:1104px; --sz-XL-h:576px;
+  --glow-ts:0 0 12px color-mix(in srgb,currentColor 42%,transparent),0 0 38px color-mix(in srgb,currentColor 26%,transparent);  /* 字体发光，只给炭黑场大字（engine/base.css） */
   --W:1920px; --H:1080px;  /* 画布（默认横屏）；竖屏见下面的 html.fmt-portrait */
   --corner:round; --r-card:44px; --r-win:36px; --r-sm:20px; --r-sub:18px;
   --r-block:0.22em; --r-bubble:0.72em;

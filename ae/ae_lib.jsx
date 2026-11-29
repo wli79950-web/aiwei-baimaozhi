@@ -86,6 +86,23 @@
         return L;
     }
 
+    /* 字体发光（1.12）：原文字层下面放两层同样的文字 + 高斯模糊（[模糊半径, 不透明度] 来自 brand.json → type.glow）。
+     * 发光层挂在原文字层下（父子），源文本、不透明度用表达式跟着原层：改字、改透明度只动原层。 */
+    function glowLayers(comp, L, t) {
+        var G = SPEC.glow || [], k, g, fx;
+        for (k = 0; k < G.length; k++) {
+            g = textLayer(comp, t, L.name + "·发光" + (k + 1));
+            g.moveAfter(L);
+            g.property("ADBE Effect Parade").addProperty("ADBE Gaussian Blur 2");
+            fx = g.property("ADBE Effect Parade");
+            fx.property(fx.numProperties).property(1).setValue(G[k][0]);
+            tr(g, "ADBE Opacity").setValue(Math.round(G[k][1] * 100));
+            tr(g, "ADBE Opacity").expression = 'value * thisComp.layer("' + L.name + '").transform.opacity / 100;';
+            textDoc(g).expression = 'thisComp.layer("' + L.name + '").text.sourceText;';
+            g.parent = L;
+        }
+    }
+
     /* ---------- 入场动效（BMAE，和网页同一份入场时间表） ---------- */
     var OPA_FX = { rise: 1, drop: 1, unfold: 1, pop: 1, growUp: 1, slide: 1, maskUp: 0, underline: 0, blockSweep: 0, countUp: 0 };
     // 锚点挪到 (ax, ay)（图层自身坐标），位置同步补偿，画面不动
@@ -136,7 +153,7 @@
         for (i = 0; i < u.nodes.length; i++) {
             n = u.nodes[i]; STEP = comp.name + " / " + n.name; Ls = [];
             if (n.png) { Ls.push(imageLayer(comp, n.png, n.layer)); }
-            for (j = 0; j < n.texts.length; j++) { Ls.push(textLayer(comp, n.texts[j], n.texts[j].layer)); }
+            for (j = 0; j < n.texts.length; j++) { Ls.push(textLayer(comp, n.texts[j], n.texts[j].layer)); if (n.texts[j].glow) { glowLayers(comp, Ls[Ls.length - 1], n.texts[j]); } }
             if (!Ls.length) { L = comp.layers.addNull(); L.name = n.layer; tr(L, "ADBE Position").setValue([n.box[0] + n.box[2] / 2, n.box[1] + n.box[3] / 2]); Ls.push(L); }
             lead = Ls[0];
             for (j = 1; j < Ls.length; j++) { Ls[j].parent = lead; }

@@ -71,6 +71,11 @@ html.fmt-portrait .chapter-zone{display:none}
 /* 程序化光效（类别 3 的另一半）：奶油白光斑，低不透明度，不用朱橙 */
 .bokeh{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(245,238,223,.16),rgba(245,238,223,0) 70%)}
 
+/* 字体发光（1.12，用户选「中」，横竖屏都用）：只给炭黑场的大字——标题、动态大字、关键词、大数字、文字标签大字、重点色字；
+   色块 / 朱橙卡上的字、正文、字幕、装饰小字、奶油白场不发光。光晕数值在 tokens/brand.json → type.glow（--glow-ts）。AE 里是文字层下面两层模糊的文字（ae/ae_lib.jsx） */
+.scene-A :is(.ic-title .ic-t, .ic-kl, .ic-word, .ic-num, .ic-fv, .lab.disp, .lab.num, .kw.big, .acc){text-shadow:var(--glow-ts)}
+.scene-A :is(.blk, .aux, .t-hot, .t-lit, .hot, .bm-sweep, .sub),.scene-A :is(.blk, .aux, .t-hot, .t-lit, .hot, .bm-sweep, .sub) *{text-shadow:none!important}
+
 /* 背景动态层（libs/backgrounds/layers/*.svg），铺满画面 */
 .bg-layer{position:absolute;left:0;top:0;width:var(--W,1920px);height:var(--H,1080px);pointer-events:none;transform:translateZ(0)}
 /* translateZ(0)：背景层固定成独立合成层。否则上面的卡片动起来时，背景线稿会按不同的渲染历史重新栅格化，

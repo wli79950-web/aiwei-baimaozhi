@@ -22,6 +22,9 @@ out += [
 for k, (w, h) in LY['size_class'].items():
     out.append(f'  --sz-{k}-w:{w}px; --sz-{k}-h:{h}px;')
 SP = B['spec']; OR = SP.get('orientations', {'landscape': {'w': SP['w'], 'h': SP['h']}})
+GL = T.get('glow')
+if GL:   # 字体发光（1.12）：两层 text-shadow，颜色跟字色（color-mix 里的 currentColor）
+    out.append('  --glow-ts:' + ','.join(f'0 0 {r}px color-mix(in srgb,currentColor {round(a * 100)}%,transparent)' for r, a in GL['layers']) + ';  /* 字体发光，只给炭黑场大字（engine/base.css） */')
 out.append(f'  --W:{SP["w"]}px; --H:{SP["h"]}px;  /* 画布（默认横屏）；竖屏见下面的 html.fmt-portrait */')
 SH = B.get('shape')
 if SH:   # 圆角：苹果式连续曲率（squircle）。卡片半径由 infocards.js 按 min(宽,高) × card_ratio 算，夹在 card_min–card_max 之间

@@ -112,7 +112,7 @@ for sh in X['shots']:
     if sh['recon']['bad'] > 0.02: warns.append(f"{sh['name']}：还原对比有 {sh['recon']['bad'] * 100:.1f}% 的像素明显不同，看一下 还原对比/{sh['name']}.jpg")
 
 SPEC = {'title': X['title'], 'prefix': PREFIX, 'mainName': PREFIX + '_主合成', 'dur': X['dur'], 'fps': BRAND['spec']['fps'],
-        'w': CW, 'h': CH, 'orientation': ORI, 'bar': BAR, 'ui': [r for _, r in UI],
+        'w': CW, 'h': CH, 'orientation': ORI, 'bar': BAR, 'ui': [r for _, r in UI], 'glow': BRAND['type'].get('glow', {}).get('layers', []),
         'fonts': sorted(fonts), 'shots': shots, 'voice': None, 'sfx': []}
 for L in SPEC['shots']:
     for b in L['bg']: b.pop('svg', None)

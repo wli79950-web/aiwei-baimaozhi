@@ -188,6 +188,7 @@ async function recon(b, shot, origPng, T) {
 <script>
 const FACES=${JSON.stringify(FACES.map(f => ({ ps: f.ps, family: f.family, weight: f.weight })))}, U=${JSON.stringify(shot.units.map(u => u.kind === 'sc' ? u.sc.labels.filter(l => T >= l.at + 0.6 && (l.out == null || T < l.out)).flatMap(l => l.texts.map(t => Object.assign({}, t, { x: t.x + u.sc.vx, y: t.y + u.sc.vy }))) : u.nodes.flatMap(n => n.texts)))};
 const face = ps => FACES.find(f => f.ps === ps) || FACES[0];
+const GLOW = ${JSON.stringify((BRAND.type.glow || {}).layers || [])};
 window.draw = async () => {
   const need = new Set(); U.flat().forEach(t => t.runs.forEach(r => { const f = face(r.font); need.add(f.weight + ' ' + r.size + 'px "' + f.family + '"|' + t.text.slice(r.s, r.e)); }));
   await Promise.all([...need].map(k => { const [fn, tx] = k.split('|'); return document.fonts.load(fn, tx).catch(() => {}); }));
@@ -198,6 +199,9 @@ window.draw = async () => {
         const setF = r => { const f = face(r.font); c.font = f.weight + ' ' + r.size + 'px "' + f.family + '"'; c.letterSpacing = (r.track * r.size / 1000) + 'px'; c.fillStyle = r.color; };
         let w = 0; segs.forEach(g => { setF(g.r); w += c.measureText(ln.slice(g.s, g.e)).width; });
         let x = t.align === 'center' ? t.x - w / 2 : t.align === 'right' ? t.x - w : t.x; const y = t.y + li * t.lead;
+        const rgba = (h, a) => { const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})/i.exec(h); return m ? 'rgba(' + [1, 2, 3].map(i => parseInt(m[i], 16)) + ',' + a + ')' : h; };
+        if (t.glow) GLOW.forEach(([r, a]) => { let gx = x; segs.forEach(g => { setF(g.r); const s = ln.slice(g.s, g.e); c.shadowColor = rgba(g.r.color, a); c.shadowBlur = r; c.fillText(s, gx, y); gx += c.measureText(s).width; }); });
+        c.shadowColor = 'transparent'; c.shadowBlur = 0;
         segs.forEach(g => { setF(g.r); const s = ln.slice(g.s, g.e); c.fillText(s, x, y); x += c.measureText(s).width; });
         off += ln.length + 1; }); }); });
 };
