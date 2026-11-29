@@ -14,7 +14,7 @@
 
 ## 用法
 ```js
-// rect 直接用排版槽位的 rect；也可以写 size: 'S' | 'M' | 'L' | 'XL'
+// rect 直接用排版槽位的 rect；也可以写 size: 'S' | 'M' | 'L' | 'XL'（横竖屏共用这一套；竖屏页面里 XL 自动是 952×576，IC.sizeOf('XL') 可查）
 const slot = layout.slots.find(s => s.id === 'c1');
 const el = IC.render('keyword', { word: '提示词注入', exp: '让 AI [[听错话]]', img: 'assets/chip.png' }, { rect: slot.rect, tone: 'card' });
 scene.appendChild(el);

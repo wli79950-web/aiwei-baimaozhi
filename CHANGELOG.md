@@ -1,5 +1,9 @@
 # 更新记录
 
+## 1.18.2 · 2026-11-29 · 排版总览横竖分开；信息卡横竖共用
+- 排版线框总览分成两张：`docs/previews/layouts/sheet.jpg` 只放横屏 50 个（恢复成 1.10 之前那张），竖屏 8 个单独出 `sheet_v.jpg`（`layout_preview.js` 按方向分组出板）。
+- 信息卡库横竖屏共用同一套组件、样式、字号和动效。唯一跟画布有关的是 `size: 'XL'`：`IC.render` 改为按页面的 `--sz-*` 变量取尺寸档（新增 `IC.sizeOf`），竖屏页面里 XL 是 952×576，横屏仍是 1104×576。`infocard_check.js` 全部通过，横屏预览无变化；竖屏配方 8/8 通过。
+
 ## 1.18.1 · 2026-11-29 · 预览图补上视觉系统 1.9 的质感
 - 信息卡预览（`docs/previews/infocards/`：A / B 场样例页、演示帧 D1–D10 和入场途中帧、手机模拟 phone_1 / 2，共 70 张）和录屏 B 场预览（`docs/previews/screencast/S3`、`S3_mid`）按 1.9 重出：卡片顶光微渐变 + 顶边高光 + 双层阴影，B 场「图纸工作台」背景（暖白顶光 + 暗角 + 极淡点阵 + 十字基准标）。这些图以前停在 1.9 之前的样子。`infocard_check.js`、`screencast_check.js` 全部通过。
 - 背景板预览 `sheet_backgrounds.jpg`：BG2 说明改成「奶油白 · 图纸工作台（1.9 升级）」。

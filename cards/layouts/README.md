@@ -59,7 +59,7 @@
 | `L-N25` | 噪音 → 收束 | N25 噪音堆 → 圆形收束 | 一堆噪音，最后只剩一个结论 | B |  |
 
 ### 竖屏排版（1.10，1080×1920）
-竖屏期只能用这一组（`"canvas": [1080, 1920]`）。版式规则见 `STYLE.md` 4.1：不留章节进度条区、字幕底边 y = 1500、底部 380px 和右侧按钮列（x ≥ 952、y 880–1540）不放文字。编号 `L-V01` 起；需要的叙事功能没有竖屏版时，照横屏那张的构图新增一个 `L-V` 排版，过 `layout_lint` 再用。配方和预览：`cards/recipes/`（`L-V01`–`L-V08`）、`docs/previews/cards/sheet_v1.jpg`、手机模拟 `phone_v.jpg`。
+竖屏期只能用这一组（`"canvas": [1080, 1920]`）。版式规则见 `STYLE.md` 4.1：不留章节进度条区、字幕底边 y = 1500、底部 380px 和右侧按钮列（x ≥ 952、y 880–1540）不放文字。编号 `L-V01` 起；需要的叙事功能没有竖屏版时，照横屏那张的构图新增一个 `L-V` 排版，过 `layout_lint` 再用。线框总览 `docs/previews/layouts/sheet_v.jpg`（和横屏的 `sheet.jpg` 分开）；配方和预览：`cards/recipes/`（`L-V01`–`L-V08`）、`docs/previews/cards/sheet_v1.jpg`、手机模拟 `phone_v.jpg`。
 
 | id | 排版 | 用来讲什么 | 场景 | 对应横屏 |
 |---|---|---|---|---|
@@ -77,7 +77,8 @@
 |---|---|
 | `L-xxx.json` | 一个排版一个文件，文件名 = id |
 | `previews/L-xxx.jpg` | 线框预览（`node tools/layout_preview.js` 生成，960×540） |
-| `../../docs/previews/layouts/sheet.jpg` | 全部排版的总览板 |
+| `../../docs/previews/layouts/sheet.jpg` | 横屏排版的总览板 |
+| `../../docs/previews/layouts/sheet_v.jpg` | 竖屏排版的总览板（横竖分开出） |
 
 ## `layout.json` 写法
 ```json

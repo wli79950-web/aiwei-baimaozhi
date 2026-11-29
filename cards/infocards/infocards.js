@@ -585,6 +585,11 @@
 
   /* ---------- 渲染 ---------- */
   var SIZE = { S: [336, 192], M: [528, 288], L: [720, 384], XL: [1104, 576] };
+  // 尺寸档按当前画布取（engine/tokens.css 的 --sz-*-w / -h）：横竖屏共用同一套信息卡，只有竖屏的 XL 是 952×576（1.10）；读不到用上面的横屏值
+  function sizeOf(k) {
+    try { var cs = getComputedStyle(document.documentElement), w = parseFloat(cs.getPropertyValue('--sz-' + k + '-w')), h = parseFloat(cs.getPropertyValue('--sz-' + k + '-h')); if (w > 0 && h > 0) return [w, h]; } catch (e) {}
+    return SIZE[k];
+  }
   // 圆角半径：min(宽,高) × 比例，夹在上下限之间（数值来自 tokens/brand.json → shape，经 engine/tokens.css 注入）
   function radius(w, h) {
     var cs = typeof getComputedStyle !== 'undefined' ? getComputedStyle(document.documentElement) : null;
@@ -594,7 +599,7 @@
   function render(type, d, o) {
     var c = C[type]; if (!c) throw new Error('IC：没有这个信息卡 ' + type);
     o = o || {}; d = d || {};
-    var rect = o.rect || [0, 0].concat(SIZE[o.size || 'L']);
+    var rect = o.rect || [0, 0].concat(sizeOf(o.size || 'L'));
     var w = rect[2], h = rect[3], tone = o.tone || (type === 'skill' ? ({ now: 'hot', lock: 'ghost' }[d.state] || 'card') : c.tone);
     var pad = tone === 'none' ? 0 : r8(clamp(Math.min(w, h) * 0.1, 24, 48));
     var el = document.createElement('div');
@@ -686,5 +691,5 @@
     return out;
   }
 
-  return { render: render, fit: fit, animate: animate, plan: plan, spec: spec, types: Object.keys(C), SIZE: SIZE, MIN: MIN, rich: rich, callout: callout };
+  return { render: render, fit: fit, animate: animate, plan: plan, spec: spec, types: Object.keys(C), SIZE: SIZE, sizeOf: sizeOf, MIN: MIN, rich: rich, callout: callout };
 });
