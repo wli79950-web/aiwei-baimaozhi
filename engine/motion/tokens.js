@@ -1,7 +1,7 @@
-/* 自动生成：python3 tools/gen_tokens.py ← tokens/motion.json（v1.0.0）。不要手改。 */
+/* 自动生成：python3 tools/gen_tokens.py ← tokens/motion.json（v1.1.0）。不要手改。 */
 window.BM_MOTION = {
  "name": "艾唯白帽志 · 动效参数",
- "version": "1.0.0",
+ "version": "1.1.0",
  "note": "动效库唯一的数值来源：网页（engine/motion/motion.js）和 AE（ae/motion_ae.jsx）都从这里读。缓动一律用三次贝塞尔曲线，AE 里能用关键帧缓动精确还原。改完运行 python3 tools/gen_tokens.py 和 node tools/test_motion.js。",
  "fps": 60,
  "ease": {
@@ -98,6 +98,30 @@ window.BM_MOTION = {
    "scale_from": 0.86,
    "fade": 0.25,
    "use": "卡片展开：从顶部展开（缩放 Y）"
+  },
+  "pop": {
+   "kind": "入场",
+   "dur": "m",
+   "ease": "settle",
+   "scale_from": 0.6,
+   "fade": 0.12,
+   "use": "弹出（1.10）：从 60% 放大到 100%，落定回弹 2%，前 0.12s 线性淡入。动态大字逐词出现、关键词强调、模型节点出现；锚点在元素中心"
+  },
+  "growUp": {
+   "kind": "入场",
+   "dur": "m",
+   "ease": "out",
+   "scale_from": 0,
+   "fade": 0.12,
+   "use": "自下而上长出（1.10）：缩放 Y 0→1，锚点在底边。柱状对比、漏斗层、进度柱等图形变换"
+  },
+  "slide": {
+   "kind": "入场",
+   "dur": "m",
+   "ease": "out",
+   "dx": -64,
+   "dy": 0,
+   "use": "滑入 / 移位（1.10）：从 (dx, dy) 偏移处滑到位并淡入；默认从左侧 64px 外横向滑入。图形变换用：如四象限里的点从一格移到另一格"
   },
   "underline": {
    "kind": "强调",

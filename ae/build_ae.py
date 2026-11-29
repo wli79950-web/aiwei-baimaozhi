@@ -24,7 +24,7 @@ EP = json.load(open(EPF, encoding='utf-8'))
 PREFIX = EP.get('prefix') or EP['id']
 BUILD = os.path.join(EPDIR, 'build'); WORK = os.path.join(BUILD, 'ae_work'); os.makedirs(WORK, exist_ok=True)
 BRAND = json.load(open(os.path.join(ROOT, 'tokens', 'brand.json'), encoding='utf-8'))
-OPA_FX = {'rise', 'drop', 'unfold'}
+OPA_FX = {'rise', 'drop', 'unfold', 'pop', 'growUp', 'slide'}
 errs, warns = [], []
 
 def run(cmd, **kw):

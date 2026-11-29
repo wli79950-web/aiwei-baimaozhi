@@ -87,7 +87,7 @@
     }
 
     /* ---------- 入场动效（BMAE，和网页同一份入场时间表） ---------- */
-    var OPA_FX = { rise: 1, drop: 1, unfold: 1, maskUp: 0, underline: 0, blockSweep: 0, countUp: 0 };
+    var OPA_FX = { rise: 1, drop: 1, unfold: 1, pop: 1, growUp: 1, slide: 1, maskUp: 0, underline: 0, blockSweep: 0, countUp: 0 };
     // 锚点挪到 (ax, ay)（图层自身坐标），位置同步补偿，画面不动
     function setAnchor(L, ax, ay) {
         var a = tr(L, "ADBE Anchor Point").value, p = tr(L, "ADBE Position").value, s = tr(L, "ADBE Scale").value;
@@ -98,7 +98,8 @@
         var rc = L.sourceRectAtTime(0, false);
         if (fx === "unfold") { setAnchor(L, rc.left + rc.width / 2, rc.top); }
         else if (fx === "underline" || fx === "blockSweep") { setAnchor(L, rc.left, rc.top + rc.height / 2); }
-        else if (fx === "drop") { setAnchor(L, rc.left + rc.width / 2, rc.top + rc.height / 2); }
+        else if (fx === "drop" || fx === "pop") { setAnchor(L, rc.left + rc.width / 2, rc.top + rc.height / 2); }
+        else if (fx === "growUp") { setAnchor(L, rc.left + rc.width / 2, rc.top + rc.height); }
     }
     // 数字滚动：滑块控制做关键帧，源文本用表达式取整（原数字带千分位就保留千分位）
     function countUp(L, at, to) {

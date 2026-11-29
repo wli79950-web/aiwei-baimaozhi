@@ -872,6 +872,188 @@
     "label": "这一个",
     "en": "REAL ONE"
    }
+  },
+  {
+   "type": "kinetic",
+   "label": "动态大字（1.10）",
+   "wh": [
+    1200,
+    520
+   ],
+   "data": {
+    "en": "TRAFFIC ≠ MONEY",
+    "lines": [
+     "流量|不等于|**钱**",
+     "转化|才是|[[关键]]"
+    ]
+   }
+  },
+  {
+   "type": "formula",
+   "label": "公式 · 横排（1.10）",
+   "wh": [
+    1720,
+    260
+   ],
+   "data": {
+    "items": [
+     "流量",
+     "×",
+     "转化率",
+     "×",
+     "客单价",
+     "=",
+     {
+      "t": "收入",
+      "en": "REVENUE",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "formula",
+   "label": "公式 · 竖排（1.10）",
+   "wh": [
+    520,
+    900
+   ],
+   "data": {
+    "items": [
+     "曝光",
+     "×",
+     "点击率",
+     "=",
+     {
+      "t": "有效流量",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "funnel",
+   "label": "漏斗（1.10）",
+   "wh": [
+    960,
+    720
+   ],
+   "data": {
+    "stages": [
+     {
+      "name": "曝光",
+      "value": "100万"
+     },
+     {
+      "name": "点击",
+      "value": "8万"
+     },
+     {
+      "name": "咨询",
+      "value": "6000"
+     },
+     {
+      "name": "成交",
+      "value": "900",
+      "hot": true
+     }
+    ]
+   }
+  },
+  {
+   "type": "matrix",
+   "label": "四象限（1.10）",
+   "wh": [
+    820,
+    820
+   ],
+   "data": {
+    "x": {
+     "name": "难度",
+     "hi": "HARD →"
+    },
+    "y": {
+     "name": "赏金",
+     "hi": "HIGH"
+    },
+    "cells": [
+     {
+      "t": "先挖这里",
+      "en": "SWEET SPOT"
+     },
+     {
+      "t": "进阶再挑",
+      "en": "HARD MODE"
+     },
+     {
+      "t": "练手用",
+      "en": "PRACTICE"
+     },
+     {
+      "t": "别碰",
+      "en": "SKIP"
+     }
+    ],
+    "pick": 0,
+    "dot": {
+     "from": 2
+    }
+   }
+  },
+  {
+   "type": "cycle",
+   "label": "飞轮（1.10）",
+   "wh": [
+    820,
+    820
+   ],
+   "data": {
+    "center": "赏金飞轮",
+    "centerEn": "FLYWHEEL",
+    "nodes": [
+     {
+      "name": "挖到洞",
+      "icon": "bug"
+     },
+     {
+      "name": "写报告",
+      "icon": "file-text"
+     },
+     {
+      "name": "拿赏金",
+      "icon": "coins",
+      "hot": true
+     },
+     {
+      "name": "升级工具",
+      "icon": "wrench"
+     }
+    ]
+   }
+  },
+  {
+   "type": "bars",
+   "label": "柱状对比（1.10）",
+   "wh": [
+    1000,
+    760
+   ],
+   "data": {
+    "items": [
+     {
+      "name": "纯手工",
+      "value": "3",
+      "unit": "个/月"
+     },
+     {
+      "name": "AI 辅助",
+      "value": "12",
+      "unit": "个/月",
+      "hot": true
+     }
+    ],
+    "note": "示意数据"
+   }
   }
  ]
 }

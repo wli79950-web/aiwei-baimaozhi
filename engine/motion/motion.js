@@ -104,6 +104,15 @@
     var p = pp('unfold', t, at, o), f = opt(o, 'fade', 'unfold');
     return { o: clamp((t - at) / f), sy: lerp(opt(o, 'scale_from', 'unfold'), 1, p) };
   }
+  function pop(t, at, o) {            // 1.10：锚点在元素中心（CSS 默认 transform-origin）
+    var p = pp('pop', t, at, o), f = opt(o, 'fade', 'pop');
+    return { o: clamp((t - at) / f), s: lerp(opt(o, 'scale_from', 'pop'), 1, p) };
+  }
+  function growUp(t, at, o) {         // 1.10：元素自己设 transform-origin: bottom
+    var p = pp('growUp', t, at, o), f = opt(o, 'fade', 'growUp');
+    return { o: clamp((t - at) / f), sy: lerp(opt(o, 'scale_from', 'growUp'), 1, p) };
+  }
+  function slide(t, at, o) { var p = pp('slide', t, at, o); return { o: clamp(p), x: (1 - p) * opt(o, 'dx', 'slide'), y: (1 - p) * opt(o, 'dy', 'slide') }; }
   // 强调
   function underline(t, at, o) { return { clipR: 1 - clamp(pp('underline', t, at, o)) }; }
   function blockSweep(t, at, o) { return { size: clamp(pp('blockSweep', t, at, o)) }; }
@@ -182,7 +191,7 @@
   var api = {
     init: init, tokens: tok,
     bezier: bezier, ease: ease, dur: dur, clamp: clamp, lerp: lerp, prog: prog, tween: tween, keys: keys, frame: frame, inRange: inRange,
-    rise: rise, maskUp: maskUp, drop: drop, unfold: unfold,
+    rise: rise, maskUp: maskUp, drop: drop, unfold: unfold, pop: pop, growUp: growUp, slide: slide,
     underline: underline, blockSweep: blockSweep, countUp: countUp, ringDraw: ringDraw,
     sink: sink, maskDown: maskDown,
     flash: flash, fieldWipe: fieldWipe, radarSweep: radarSweep, stickerPush: stickerPush,

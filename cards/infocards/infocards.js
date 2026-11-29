@@ -584,6 +584,146 @@
   }
 
   /* ---------- 渲染 ---------- */
+  /* ---------- 1.10 动态字体 + 营销模型（横竖屏通用；竖屏专属排版 cards_v/ 先用起来）----------
+   * kinetic 动态大字 · formula 公式 · funnel 漏斗 · matrix 四象限 · cycle 飞轮 · bars 柱状对比
+   * 图形变换用 1.10 新预设：pop（弹出）、growUp（自下而上长出）、slide（滑入 / 移位）。会动的部件一律用 left / top / flex 定位，
+   * 不用 transform 定位（动效会写 transform）。 */
+  var OPS = { '×': 1, '+': 1, '−': 1, '-': 1, '=': 1, '÷': 1, '→': 1, '≈': 1, '>': 1, '<': 1 };
+  function ktoks(s) { s = String(s == null ? '' : s); return (s.indexOf('|') >= 0 ? s.split('|') : s.split(/\s+/)).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function item(x) { return typeof x === 'string' ? { t: x } : (x || {}); }
+
+  C.kinetic = {
+    name: '动态大字', tone: 'none', sizes: '任意宽槽位；竖屏 952 宽一行约 6 个字（字号随槽位，下限 52）',
+    fields: { lines: '行数组；每行按「|」（没有就按空格）切成词，逐词弹出。**词** = 放大（不变色）；{{词}} = 放大 + 重点色；[[词]] = 色块扫入；~~词~~ = 变灰划掉。一屏一个朱橙：{{ }} 和 [[ ]] 只用一处',
+              times: '每个词相对入场的出现时间（秒，按顺序，可省；卡口播逐字用）', gap: '没写 times 时词与词的间隔（默认 0.18s）', align: 'left（默认）/ center', en: '顶部装饰小字（可省）' },
+    beats: { in: '逐词 pop（卡口播）', emph: '色块词在自己出现后 0.22s 扫入', out: 'sink' },
+    html: function (d, w, h) {
+      var L = d.lines || [], gap = d.gap || 0.18, T = d.times || [], k = 0, n = Math.max(1, L.length);
+      var mu = Math.max.apply(null, L.map(function (l) { return units(ktoks(l).join('').replace(/\{\{|\}\}|\[\[|\]\]|~~|\*\*/g, '')); }).concat([2]));
+      var fs = clamp(Math.min((h - (d.en ? 60 : 0)) / (n * 1.22), w / (mu * 1.12)), MIN, 260);
+      var out = d.en ? '<div class="ic-khead">' + enl(d.en) + '</div>' : '';
+      L.forEach(function (l, li) {
+        var toks = ktoks(l).map(function (tk) {
+          var dt = T[k] != null ? T[k] : k * gap + li * 0.1, cls = 'kw', body;
+          k++;
+          var m;
+          if ((m = tk.match(/^\{\{(.+)\}\}$/))) { cls += ' big acc'; body = esc(m[1]); }
+          else if ((m = tk.match(/^\*\*(.+)\*\*$/))) { cls += ' big'; body = esc(m[1]); }
+          else if ((m = tk.match(/^~~(.+)~~$/))) { cls += ' dim strk'; body = esc(m[1]); }
+          else if ((m = tk.match(/^\[\[(.+)\]\]$/))) { body = '<span class="blk bm-sweep" data-role="khl" data-dt="' + dt + '">' + esc(m[1]) + '</span>'; }
+          else body = rich(tk);
+          return '<span class="' + cls + '" data-role="word" data-dt="' + dt + '">' + body + '</span>';
+        }).join('');
+        out += part('ic-kl ic-heavy', toks, fs, MIN, ' data-role="kline"');
+      });
+      return '<div class="ic-kin' + (d.align === 'center' ? ' c' : '') + '">' + out + '</div>';
+    }
+  };
+
+  C.formula = {
+    name: '公式', tone: 'none', sizes: '宽条（横排）或竖条（竖排，竖屏常用）；3–7 项',
+    fields: { items: '项数组：字符串或 {t, en, hot}；单个运算符（× + − = ÷ → ≈）画成圆形符号。例：["流量", "×", "转化率", "×", "客单价", "=", {t: "收入", hot: true}]', dir: 'row / col（可省：宽 ≥ 高 × 1.3 时横排）' },
+    beats: { in: '按顺序逐项 pop（项 0.16s、符号 0.1s 错开）', emph: 'hot 那一项朱橙（唯一焦点）', out: 'sink' },
+    html: function (d, w, h) {
+      var it = (d.items || []).map(item), row = d.dir ? d.dir === 'row' : w >= h * 1.3, terms = it.filter(function (x) { return !OPS[x.t]; }).length || 1;
+      var fs = row ? clamp(Math.min(h * 0.3, (w - 60 * it.length) / Math.max(4, it.reduce(function (s, x) { return s + (OPS[x.t] ? 1 : units(x.t) + 1.2); }, 0))), MIN, 110)
+                   : clamp(Math.min((h - 90 * (it.length - terms)) / (terms * 2.1), w / 8), MIN, 120);
+      var out = it.map(function (x) {
+        if (OPS[x.t]) { var os = Math.max(MIN, fs * 0.8); return '<div class="ic-op" data-role="fop" style="width:' + r8(os * 1.5) + 'px;height:' + r8(os * 1.5) + 'px;font-size:' + r8(os) + 'px">' + esc(x.t) + '</div>'; }
+        return '<div class="ic-fterm' + (x.hot ? ' hot' : '') + '" data-role="fterm">' + part('ic-heavy', rich(x.t), fs, MIN) + enl(x.en) + '</div>';
+      }).join('');
+      return '<div class="ic-fx' + (row ? '' : ' col') + '">' + out + '</div>';
+    }
+  };
+
+  C.funnel = {
+    name: '漏斗', tone: 'none', sizes: '高 ≥ 600（3–5 层，每层约 140–220px 高）；最窄一层宽 ≥ 槽位 42%',
+    fields: { stages: '[{name, value, en, hot}]，自上而下；value = 这一层的数（可省，如 10,000 / 12%）；hot = 本期要讲的那层（朱橙）' },
+    beats: { in: '自上而下逐层 pop（错开 0.14s）', emph: 'hot 那层朱橙', out: 'sink' },
+    html: function (d, w, h) {
+      var S = d.stages || [], n = Math.max(1, S.length), g = 14, sh = (h - g * (n - 1)) / n, minw = 0.42, out = '';
+      var wid = function (i) { return w * (1 - (1 - minw) * i / n); };
+      S.forEach(function (s, i) {
+        var y = i * (sh + g), wt = wid(i), wb = wid(i + 1), a = (w - wt) / 2, b = (w - wb) / 2;
+        var fs = clamp(sh * 0.36, MIN, 84);
+        out += '<div class="ic-fs' + (s.hot ? ' hot' : '') + '" data-role="fstage" style="left:0;top:' + r8(y) + 'px;width:' + r8(w) + 'px;height:' + r8(sh) + 'px;clip-path:polygon(' +
+          r8(a) + 'px 0,' + r8(w - a) + 'px 0,' + r8(w - b) + 'px 100%,' + r8(b) + 'px 100%)"><div class="ic-fsr">' + part('ic-heavy', esc(s.name), fs, MIN) +
+          (s.value != null ? part('ic-fv', esc(s.value), fs, MIN) : '') + '</div>' + (s.en ? enl(s.en) : '') + '</div>';
+      });
+      return '<div class="ic-dia">' + out + '</div>';
+    }
+  };
+
+  C.matrix = {
+    name: '四象限', tone: 'none', sizes: '接近正方形，≥ 640×640',
+    fields: { x: '横轴 {name, lo, hi}（name 有意义 ≥ 52px；lo / hi 是两端装饰小字）', y: '纵轴 {name, lo, hi}', cells: '四格 [左上, 右上, 左下, 右下]：字符串或 {t, en}', pick: '焦点格序号（0–3，朱橙）',
+              dot: '移位的点 {from: 格序号}（可省）：强调拍从 from 格滑到 pick 格（图形变换）' },
+    beats: { in: '轴 rise → 四格依次 pop', emph: '点从 from 格滑到 pick 格；pick 格朱橙', out: 'sink' },
+    html: function (d, w, h) {
+      var X = d.x || {}, Y = d.y || {}, top = 84, bot = 96, gx = 0, gy = top, gw = w, gh = h - top - bot, gap = 16, cw = (gw - gap) / 2, ch = (gh - gap) / 2, out = '', svg = '';
+      var cell = function (i) { return [gx + (i % 2) * (cw + gap), gy + Math.floor(i / 2) * (ch + gap)]; };
+      (d.cells || []).slice(0, 4).forEach(function (c, i) {
+        c = item(c); var p = cell(i), hot = i === d.pick;
+        out += '<div class="ic-cell' + (hot ? ' hot' : '') + '" data-role="mcell" style="left:' + r8(p[0]) + 'px;top:' + r8(p[1]) + 'px;width:' + r8(cw) + 'px;height:' + r8(ch) + 'px">' +
+          part('ic-heavy', rich(c.t), clamp(Math.min(ch * 0.2, cw / (units(c.t) + 1)), MIN, 88), MIN) + enl(c.en) + '</div>';
+      });
+      svg += '<path class="ln" d="M' + r8(gx - 2) + ' ' + r8(gy + gh + 22) + ' L' + r8(gx + gw) + ' ' + r8(gy + gh + 22) + '"/><path class="ln hd" d="' + head(r8(gx + gw), r8(gy + gh + 22), 0) + '"/>' +
+             '<path class="ln" d="M' + r8(gx + 2) + ' ' + r8(gy + gh + 22) + ' L' + r8(gx + 2) + ' ' + r8(gy - 26) + '"/><path class="ln hd" d="' + head(r8(gx + 2), r8(gy - 26), -Math.PI / 2) + '"/>';
+      out += '<div class="ic-ax y" style="left:' + r8(gx + 24) + 'px;top:0">' + part('ic-heavy', esc(Y.name || ''), MIN, MIN, ' data-role="text"') + (Y.hi ? enl(Y.hi) : '') + '</div>';
+      out += '<div class="ic-ax x" style="right:0;top:' + r8(gy + gh + 34) + 'px">' + part('ic-heavy', esc(X.name || ''), MIN, MIN, ' data-role="text"') + (X.hi ? enl(X.hi) : '') + '</div>';
+      if (d.dot && d.pick != null) {
+        var r = 34, to = cell(d.pick), fr = cell(d.dot.from), cxy = function (p) { return [p[0] + cw / 2, p[1] + ch * 0.68]; }, a = cxy(to), b = cxy(fr);
+        out += '<div class="ic-mdot" data-role="mdot" data-dx="' + r8(b[0] - a[0]) + '" data-dy="' + r8(b[1] - a[1]) + '" style="left:' + r8(a[0] - r) + 'px;top:' + r8(a[1] - r) + 'px;width:' + 2 * r + 'px;height:' + 2 * r + 'px"></div>';
+      }
+      return '<div class="ic-dia">' + svgWrap(w, h, svg) + out + '</div>';
+    }
+  };
+
+  C.cycle = {
+    name: '飞轮', tone: 'none', sizes: '接近正方形，≥ 760×760（3–5 个节点绕一圈）',
+    fields: { center: '中心名词（可省）', centerEn: '中心英文（可省）', nodes: '[{name, en, icon, hot}]，顺时针', },
+    beats: { in: '中心 pop → 节点顺时针依次 pop', emph: 'hot 节点朱橙', out: 'sink' },
+    html: function (d, w, h) {
+      var N = d.nodes || [], n = Math.max(1, N.length), cx = w / 2, cy = h / 2, r = clamp(Math.min(w, h) * 0.16, 110, 170), R = Math.min(w, h) / 2 - r - 8, svg = '', out = '';
+      var pos = function (i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a), a]; };
+      N.forEach(function (_, i) {   // 节点之间的弧形箭头（顺时针）
+        var a0 = -Math.PI / 2 + i * 2 * Math.PI / n + (r + 22) / R, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / n - (r + 22) / R;
+        if (a1 <= a0) return;
+        var P = function (a) { return [r8(cx + R * Math.cos(a)), r8(cy + R * Math.sin(a))]; }, p0 = P(a0), p1 = P(a1);
+        svg += '<path class="ln" d="M' + p0 + ' A' + r8(R) + ' ' + r8(R) + ' 0 0 1 ' + p1 + '"/><path class="ln hd" d="' + head(p1[0], p1[1], a1 + Math.PI / 2) + '"/>';
+      });
+      if (d.center) out += '<div class="ic-hub" data-role="hub" style="left:' + r8(cx - R * 0.42) + 'px;top:' + r8(cy - R * 0.3) + 'px;width:' + r8(R * 0.84) + 'px;height:' + r8(R * 0.6) + 'px">' +
+        part('ic-heavy', esc(d.center), clamp(R * 0.16, MIN, 80), MIN) + enl(d.centerEn) + '</div>';
+      N.forEach(function (x, i) {
+        var p = pos(i), is = r * 0.36;
+        out += '<div class="ic-node' + (x.hot ? ' hot' : '') + '" data-role="cnode" style="left:' + r8(p[0] - r) + 'px;top:' + r8(p[1] - r) + 'px;width:' + r8(2 * r) + 'px;height:' + r8(2 * r) + 'px">' +
+          (x.icon ? '<div class="ic-icon ic-inl" style="width:' + r8(is) + 'px;height:' + r8(is) + 'px">' + svgOf(x.icon) + '</div>' : '') +
+          part('ic-heavy', esc(x.name), clamp(r * 0.36, MIN, 64), MIN) + enl(x.en) + '</div>';
+      });
+      return '<div class="ic-dia">' + svgWrap(w, h, svg) + out + '</div>';
+    }
+  };
+
+  C.bars = {
+    name: '柱状对比', tone: 'none', sizes: '高 ≥ 560；2–5 根柱（每根宽 ≥ 140）',
+    fields: { items: '[{name, value, unit, hot}]；value 是数字（字符串，如 "3" "12.5" "1,200"），柱高按比例；unit 单位（可省）', note: '底部一句说明（可省；示意数据要标）' },
+    beats: { in: '柱子依次 growUp（自下而上长出）+ 数字滚动', emph: 'hot 那根朱橙', out: 'sink' },
+    html: function (d, w, h) {
+      var I = d.items || [], n = Math.max(1, I.length), num = function (v) { return parseFloat(String(v).replace(/,/g, '')) || 0; };
+      var mx = Math.max.apply(null, I.map(function (x) { return num(x.value); }).concat([1])), nameH = 96, valH = 104, noteH = d.note ? 80 : 0, area = h - nameH - valH - noteH;
+      var slot = w / n, bw = clamp(slot * 0.58, 120, 260), out = '';
+      I.forEach(function (x, i) {
+        var bh = Math.max(24, area * num(x.value) / mx), bx = slot * i + (slot - bw) / 2, by = valH + area - bh;
+        out += '<div class="ic-col' + (x.hot ? ' hot' : '') + '" data-role="grow" style="left:' + r8(bx) + 'px;top:' + r8(by) + 'px;width:' + r8(bw) + 'px;height:' + r8(bh) + 'px"></div>';
+        out += '<div class="ic-colv" style="left:' + r8(slot * i) + 'px;top:' + r8(by - valH) + 'px;width:' + r8(slot) + 'px;height:' + valH + 'px">' +
+          part('ic-num' + (x.hot ? ' now' : ''), esc(x.value), clamp(valH * 0.7, MIN, 84), MIN, ' data-role="num" data-to="' + esc(x.value) + '"') + (x.unit ? part('ic-cu', esc(x.unit), MIN, MIN) : '') + '</div>';
+        out += '<div class="ic-coln" style="left:' + r8(slot * i) + 'px;top:' + r8(valH + area + 16) + 'px;width:' + r8(slot) + 'px">' + part('ic-heavy', esc(x.name), clamp(Math.min(64, slot / (units(x.name) + 0.4)), MIN, 64), MIN, ' data-role="text"') + '</div>';
+      });
+      if (d.note) out += '<div class="ic-coln note" style="left:0;top:' + r8(h - noteH + 16) + 'px;width:' + r8(w) + 'px">' + part('ic-text dim', rich(d.note), MIN, MIN, ' data-role="text"') + '</div>';
+      return '<div class="ic-dia">' + out + '</div>';
+    }
+  };
+
   var SIZE = { S: [336, 192], M: [528, 288], L: [720, 384], XL: [1104, 576] };
   // 尺寸档按当前画布取（engine/tokens.css 的 --sz-*-w / -h）：横竖屏共用同一套信息卡，只有竖屏的 XL 是 952×576（1.10）；读不到用上面的横屏值
   function sizeOf(k) {
@@ -672,6 +812,18 @@
     add('[data-role="bar"]', 'underline', te);
     add('[data-role="hl"]', 'blockSweep', function (i) { return te + i * 0.15; });
     add('[data-role="num"]', 'countUp', lt + 0.1);
+    // 1.10 动态字体 + 营销模型
+    var dt = function (e) { return +(e.dataset.dt || 0); };
+    q('[data-role="word"]').forEach(function (e, i) { P.push({ el: e, fx: 'pop', at: t0 + dt(e), o: null, i: i }); });
+    q('[data-role="khl"]').forEach(function (e, i) { P.push({ el: e, fx: 'blockSweep', at: t0 + dt(e) + 0.22, o: null, i: i }); });
+    var seq = 0;   // 公式：项和符号按顺序
+    q('[data-role="fterm"],[data-role="fop"]').forEach(function (e, i) { P.push({ el: e, fx: 'pop', at: lt + 0.05 + seq, o: null, i: i }); seq += e.dataset.role === 'fop' ? 0.1 : 0.16; });
+    add('[data-role="fstage"]', 'pop', function (i) { return lt + i * 0.14; }, { scale_from: 0.86 });
+    add('[data-role="mcell"]', 'pop', function (i) { return lt + 0.1 + i * 0.1; }, { scale_from: 0.9 });
+    q('[data-role="mdot"]').forEach(function (e, i) { P.push({ el: e, fx: 'slide', at: te, o: { dx: +e.dataset.dx, dy: +e.dataset.dy }, i: i }); });
+    add('[data-role="hub"]', 'pop', lt);
+    add('[data-role="cnode"]', 'pop', function (i) { return lt + 0.2 + i * 0.14; });
+    add('[data-role="grow"]', 'growUp', function (i) { return lt + i * 0.12; });
     return P;
   }
   function animate(el, t, cue) {

@@ -33,6 +33,11 @@ var BMAE = (function () {
     var fx = layer.property("ADBE Effect Parade");
     return fx.property(fx.numProperties);
   }
+  function posX(layer) {
+    var pos = tr(layer, "ADBE Position");
+    if (!pos.dimensionsSeparated) { pos.dimensionsSeparated = true; }
+    return tr(layer, "ADBE Position_0");
+  }
   function posY(layer) {
     var pos = tr(layer, "ADBE Position");
     if (!pos.dimensionsSeparated) { pos.dimensionsSeparated = true; }
@@ -95,6 +100,24 @@ var BMAE = (function () {
     var s0 = opt(o, "scale_from", "unfold") * 100, f = opt(o, "fade", "unfold");
     key(tr(layer, "ADBE Scale"), at, [100, s0, 100], at + d, [100, 100, 100], e);
     key(tr(layer, "ADBE Opacity"), at, 0, at + f, 100, "linear");
+  }
+
+  function pop(layer, at, o) {          // 1.10：锚点请先放在图层中心
+    var d = dur(opt(o, "dur", "pop")), e = opt(o, "ease", "pop"), s0 = opt(o, "scale_from", "pop") * 100, f = opt(o, "fade", "pop");
+    key(tr(layer, "ADBE Scale"), at, [s0, s0, 100], at + d, [100, 100, 100], e);
+    key(tr(layer, "ADBE Opacity"), at, 0, at + f, 100, "linear");
+  }
+  function growUp(layer, at, o) {       // 1.10：锚点请先放在图层底边
+    var d = dur(opt(o, "dur", "growUp")), e = opt(o, "ease", "growUp"), s0 = opt(o, "scale_from", "growUp") * 100, f = opt(o, "fade", "growUp");
+    key(tr(layer, "ADBE Scale"), at, [100, s0, 100], at + d, [100, 100, 100], e);
+    key(tr(layer, "ADBE Opacity"), at, 0, at + f, 100, "linear");
+  }
+  function slide(layer, at, o) {        // 1.10：横向滑入
+    var d = dur(opt(o, "dur", "slide")), e = opt(o, "ease", "slide"), dx = opt(o, "dx", "slide"), dy = opt(o, "dy", "slide");
+    var px = posX(layer), x = px.valueAtTime(at, false), py, y;
+    key(px, at, x + dx, at + d, x, e);
+    if (dy) { py = posY(layer); y = py.valueAtTime(at, false); key(py, at, y + dy, at + d, y, e); }
+    key(tr(layer, "ADBE Opacity"), at, 0, at + d, 100, e);
   }
 
   /* ---------- 强调 ---------- */
@@ -179,7 +202,7 @@ var BMAE = (function () {
 
   return {
     data: M, dur: dur, key: key,
-    rise: rise, maskUp: maskUp, drop: drop, unfold: unfold,
+    rise: rise, maskUp: maskUp, drop: drop, unfold: unfold, pop: pop, growUp: growUp, slide: slide,
     underline: underline, blockSweep: blockSweep, ringDraw: ringDraw, countUp: countUp,
     sink: sink, maskDown: maskDown,
     flash: flash, fieldWipe: fieldWipe, radarSweep: radarSweep, stickerPush: stickerPush,

@@ -128,6 +128,18 @@ for (const k of Object.keys(M.ease)) {           // 每条缓动：一维关键�
   cmp('drop 不透明度', t => tp(L, 'ADBE Opacity').valueAtTime(t), t => BM.drop(t, at).o * 100, 1e-4); }
 { const L = mkLayer(); AE.unfold(L, at);
   cmp('unfold 缩放 Y', t => tp(L, 'ADBE Scale').valueAtTime(t)[1], t => BM.unfold(t, at).sy * 100, 1e-4); }
+{ const L = mkLayer(); AE.pop(L, at);   // 1.10
+  cmp('pop 缩放', t => tp(L, 'ADBE Scale').valueAtTime(t)[0], t => BM.pop(t, at).s * 100, 1e-4);
+  cmp('pop 不透明度', t => tp(L, 'ADBE Opacity').valueAtTime(t), t => BM.pop(t, at).o * 100, 1e-4); }
+{ const L = mkLayer(); AE.growUp(L, at);
+  cmp('growUp 缩放 Y', t => tp(L, 'ADBE Scale').valueAtTime(t)[1], t => BM.growUp(t, at).sy * 100, 1e-4);
+  cmp('growUp 不透明度', t => tp(L, 'ADBE Opacity').valueAtTime(t), t => BM.growUp(t, at).o * 100, 1e-4); }
+{ const L = mkLayer(); AE.slide(L, at);
+  cmp('slide 位置 X', t => tp(L, 'ADBE Position_0').valueAtTime(t), t => 960 + BM.slide(t, at).x, 1e-4);
+  cmp('slide 不透明度', t => tp(L, 'ADBE Opacity').valueAtTime(t), t => BM.slide(t, at).o * 100, 1e-4); }
+{ const L = mkLayer(), o = { dx: 220, dy: -180 }; AE.slide(L, at, o);
+  cmp('slide 位置 X（dx = 220）', t => tp(L, 'ADBE Position_0').valueAtTime(t), t => 960 + BM.slide(t, at, o).x, 1e-4);
+  cmp('slide 位置 Y（dy = -180）', t => tp(L, 'ADBE Position_1').valueAtTime(t), t => 500 + BM.slide(t, at, o).y, 1e-4); }
 { const L = mkLayer(); AE.sink(L, at);
   cmp('sink 不透明度', t => tp(L, 'ADBE Opacity').valueAtTime(t), t => BM.sink(t, at).o * 100, 1e-4);
   cmp('sink 位置 Y', t => tp(L, 'ADBE Position_1').valueAtTime(t), t => 500 + BM.sink(t, at).y, 1e-4); }
