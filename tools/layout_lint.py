@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """排版库检查：逐个核对 cards/layouts/*.json 是否符合白帽志的版式硬规则。
 
+横屏（默认，canvas 不写或 [1920, 1080]）和竖屏（canvas [1080, 1920]，1.10）各按自己的规则查：
+竖屏不留章节进度条区、字幕在 y = 1500 上方、平台界面区（底部 380px + 右侧按钮列）不放文字，参数在 brand.json → layout.portrait。
 用法：python3 tools/layout_lint.py                 检查 cards/layouts/ 下全部排版
       python3 tools/layout_lint.py a.json b.json   只检查指定文件
       python3 tools/layout_lint.py --json …        结果按 JSON 输出（给预览 / 测试用）
@@ -28,11 +30,28 @@ PIP_MAX = 0.25         # 人物槽位小于画面 25% 视为人物小窗（白�
 INSIDE_MIN = 0.5       # 出血槽位至少一半留在画面内
 
 
-def subtitle_zone(W, H):
-    """字幕安全区：底部居中，距底 subtitle.bottom，高 = 字号 + 上下内边距；宽按一行约 30 字留出。"""
-    s = LY['subtitle']; pt, pr, pb, pl = s['padding']
-    h = T['subtitle'] + pt + pb
-    w = min(W - 2 * MX, 30 * T['subtitle'] + pl + pr)
+SP = B['spec']
+ORIENT = {k: [v['w'], v['h']] for k, v in SP.get('orientations', {'landscape': {'w': SP['w'], 'h': SP['h']}}).items()}
+PT = LY.get('portrait', {})
+
+
+def params(W, H):
+    """按画布方向取版式参数：横屏用 layout 本身；竖屏用 layout.portrait 覆盖（章节进度条区、字幕、尺寸档、平台界面区）。"""
+    if H > W and PT:
+        bar = PT.get('chapter_bar', BAR); sub = dict(LY['subtitle'], **{k: v for k, v in PT.get('subtitle', {}).items() if k in ('bottom',)})
+        fs = PT.get('subtitle', {}).get('font', T['subtitle'])
+        size = dict(SIZE, **{k: tuple(v) for k, v in PT.get('size_class', {}).items()})
+        ui = [(z['id'], z['rect']) for z in PT.get('platform_ui', [])]
+        return {'portrait': True, 'bar': bar, 'top': bar['h'] + bar['gap'], 'sub': sub, 'sub_fs': fs, 'size': size, 'ui': ui,
+                'ui_top': min([r[1] for _, r in ui if r[0] <= 0 and r[0] + r[2] >= W] or [H])}
+    return {'portrait': False, 'bar': BAR, 'top': TOP, 'sub': LY['subtitle'], 'sub_fs': T['subtitle'], 'size': SIZE, 'ui': [], 'ui_top': H}
+
+
+def subtitle_zone(W, H, PR=None):
+    """字幕安全区：底部居中，距底 subtitle.bottom，高 = 字号 + 上下内边距；宽按一行约 30 字留出（竖屏就是整行宽）。"""
+    PR = PR or params(W, H); s = PR['sub']; fs = PR['sub_fs']; pt, pr, pb, pl = s['padding']
+    h = fs + pt + pb
+    w = min(W - 2 * MX, 30 * fs + pl + pr)
     return [(W - w) // 2, H - s['bottom'] - h, w, h]
 
 
@@ -110,17 +129,18 @@ def lint(path):
     if lid and not re.fullmatch(r'L-[A-Z][A-Z0-9]*(-[A-Z0-9]+)*', lid): E(f'id「{lid}」格式应为 L-K08 / L-N04 / L-W01 这类')
     stem = os.path.splitext(os.path.basename(path))[0]
     if lid and stem != lid and not stem.startswith('_'): E(f'文件名 {stem}.json 应与 id「{lid}」一致')
-    SP = B['spec']; land = [SP['w'], SP['h']]
+    land = ORIENT.get('landscape', [SP['w'], SP['h']])
     W, H = L.get('canvas', land)
-    if [W, H] != land: E(f'canvas 只能是 {land[0]}×{land[1]}（本仓库只出横屏），实际 {W}×{H}')
+    if [W, H] not in ORIENT.values(): E(f'canvas 只能是 ' + ' / '.join(f'{w}×{h}' for w, h in ORIENT.values()) + f'（横屏 / 竖屏），实际 {W}×{H}'); W, H = land
+    PR = params(W, H); BARL, TOPL, SIZEL = PR['bar'], PR['top'], PR['size']
     scenes = L.get('scene', [])
     if not scenes or any(s not in ('A', 'B') for s in scenes): E(f'scene 只能取 A / B，实际 {scenes}')
     scenes = [s for s in scenes if s in ('A', 'B')]
     slots = L.get('slots', [])
     if not isinstance(slots, list) or not slots: E('slots 不能为空'); slots = []
 
-    safe = [MX, TOP, W - 2 * MX, H - TOP - MY]
-    subz = subtitle_zone(W, H)
+    safe = [MX, TOPL, W - 2 * MX, H - TOPL - MY]
+    subz = subtitle_zone(W, H, PR)
     ids, by_id = set(), {}
     for i, s in enumerate(slots):
         sid = s.get('id', f'#{i}')
@@ -147,12 +167,15 @@ def lint(path):
             if inside < INSIDE_MIN: E(P + f'出血过多：只有 {inside:.0%} 在画面内（至少 {INSIDE_MIN:.0%}）')
         else:
             if r[0] < safe[0] or r[1] < safe[1] or r[0] + r[2] > safe[0] + safe[2] or r[1] + r[3] > safe[1] + safe[3]:
-                E(P + f'超出页边距（左右 {MX} / 顶部从 {TOP} 起 / 底部 {MY}px）；要出血就写 "bleed": true')
-        if r[1] < BAR['h']: E(P + f'压到顶部章节进度条区（y < {BAR["h"]}），出血也不行')
+                E(P + f'超出页边距（左右 {MX} / 顶部从 {TOPL} 起 / 底部 {MY}px）；要出血就写 "bleed": true')
+        if r[1] < BARL['h']: E(P + f'压到顶部章节进度条区（y < {BARL["h"]}），出血也不行')
 
         # 字幕安全区：带字的槽位不许压
         ov = inter(r, subz)
         if ov and ty in TEXT_TYPES: E(P + f'{ty} 压到字幕安全区 {subz}')
+        # 竖屏：平台界面区（底部标题文案、右侧按钮列）会被盖住，带字的槽位不许进
+        for zid, zr in PR['ui']:
+            if ty in TEXT_TYPES and inter(r, zr): E(P + f'{ty} 压到平台界面区（{zid} {zr}），竖屏这里会被平台的标题 / 按钮盖住')
 
         # 组：一组元素（如图解的各个节点）的范围，可作主体；子槽位必须在组内
         if ty == 'group':
@@ -188,8 +211,8 @@ def lint(path):
             if sz is None: E(P + '信息卡要写 size（S / M / L / XL / custom）')
             elif sz == 'custom':
                 if r[2] % 8 or r[3] % 8: E(P + f'custom 尺寸的宽高要是 8 的倍数，实际 {r[2]}×{r[3]}')
-            elif sz in SIZE:
-                if (r[2], r[3]) != SIZE[sz]: E(P + f'size {sz} 应为 {SIZE[sz][0]}×{SIZE[sz][1]}，实际 {r[2]}×{r[3]}')
+            elif sz in SIZEL:
+                if (r[2], r[3]) != SIZEL[sz]: E(P + f'size {sz} 应为 {SIZEL[sz][0]}×{SIZEL[sz][1]}，实际 {r[2]}×{r[3]}')
             else: E(P + f'size「{sz}」不在 S / M / L / XL / custom 里')
         elif 'size' in s: Wn(P + 'size 只对 card 有意义')
 
@@ -253,13 +276,16 @@ def lint(path):
 
     # ---- 利用率 ----
     subj = [s['rect'] for s in good if s.get('subject')]
-    full = W * (H - BAR['h'])   # 1.6：去掉顶部章节进度条区后的画面
+    VIEW = [0, BARL['h'], W, PR['ui_top'] - BARL['h']]   # 算利用率的画面：去掉顶部章节进度条区（1.6）；竖屏再去掉底部平台界面区（1.10）
+    full = VIEW[2] * VIEW[3]
     # 主体 = 主体槽位的并集面积；内容 = 全部槽位铺开的范围（外接矩形，裁到画面内），另记一个并集面积备查
-    sa = union_area(subj, W, H) / full
-    cu = union_area([s['rect'] for s in good], W, H) / full
+    inview = lambda rs: [[x0, y0, x1 - x0, y1 - y0] for x0, y0, x1, y1 in
+                         ((max(r[0], VIEW[0]), max(r[1], VIEW[1]), min(r[0] + r[2], VIEW[0] + VIEW[2]), min(r[1] + r[3], VIEW[1] + VIEW[3])) for r in rs) if x1 > x0 and y1 > y0]
+    sa = union_area(inview(subj), W, H) / full
+    cu = union_area(inview([s['rect'] for s in good]), W, H) / full
     cb = 0
     if good:
-        cl = [clip(s['rect'], W, H) for s in good]; cl = [c for c in cl if area(c)]
+        cl = inview([s['rect'] for s in good])
         if cl:
             x0, y0 = min(c[0] for c in cl), min(c[1] for c in cl)
             x1, y1 = max(c[0] + c[2] for c in cl), max(c[1] + c[3] for c in cl)
@@ -269,11 +295,12 @@ def lint(path):
     if cb < UT['content_min_area']: E(f'全部内容只铺开了画面的 {cb:.1%}，至少 {UT["content_min_area"]:.0%}')
 
     # 色块面积：朱橙块 + 蓝块合计不超过单屏上限
-    blk = union_area([s['rect'] for s in good if s.get('fill') in ('accent', 'aux')], W, H) / full
+    blk = union_area(inview([s['rect'] for s in good if s.get('fill') in ('accent', 'aux')]), W, H) / full
     if blk > B['area']['klein_max_per_frame']: E(f'朱橙块 + 蓝块占画面 {blk:.1%}，单屏上限 {B["area"]["klein_max_per_frame"]:.0%}')
 
     return {'file': os.path.relpath(path, ROOT) if os.path.isabs(path) else path, 'id': lid, 'errors': errs, 'warnings': warns,
-            'stats': {'subject': round(sa, 4), 'content': round(cb, 4), 'content_union': round(cu, 4), 'blocks': round(blk, 4), 'subtitle_zone': subz}}
+            'stats': {'subject': round(sa, 4), 'content': round(cb, 4), 'content_union': round(cu, 4), 'blocks': round(blk, 4), 'subtitle_zone': subz,
+                      'orientation': 'portrait' if PR['portrait'] else 'landscape'}}
 
 
 def main(argv):

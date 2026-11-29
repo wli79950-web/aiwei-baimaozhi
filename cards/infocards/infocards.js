@@ -563,10 +563,15 @@
     }
   };
 
+  // 画布尺寸：读页面的 --W / --H（engine/tokens.css；竖屏页面 <html class="fmt-portrait"> 是 1080×1920），读不到按横屏 1920×1080
+  function canvasWH() {
+    try { var cs = getComputedStyle(document.documentElement), w = parseFloat(cs.getPropertyValue('--W')), h = parseFloat(cs.getPropertyValue('--H')); if (w > 0 && h > 0) return [w, h]; } catch (e) {}
+    return [1920, 1080];
+  }
   // 引线标注：从画面里的一个点拉折线到标签胶囊（不是卡片，直接挂到镜头上）。o = { from: [x, y], to: [x, y], label, en, hot }
   function callout(frame, o) {
     var f = o.from, t = o.to, right = t[0] >= f[0], knee = [t[0] - (right ? 40 : -40), t[1]], hot = !!o.hot;
-    var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'ic-co-svg'); s.setAttribute('width', 1920); s.setAttribute('height', 1080);
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'ic-co-svg'); var WH = canvasWH(); s.setAttribute('width', WH[0]); s.setAttribute('height', WH[1]);
     s.innerHTML = '<polyline class="ln' + (hot ? ' hot' : '') + '" points="' + f[0] + ',' + f[1] + ' ' + knee[0] + ',' + knee[1] + ' ' + t[0] + ',' + t[1] + '"/><circle class="dt' + (hot ? ' hot' : '') + '" cx="' + f[0] + '" cy="' + f[1] + '" r="6"/>';
     frame.appendChild(s);
     var p = document.createElement('div');

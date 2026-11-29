@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <pattern id="d2" x="-24" y="-24" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="24" cy="24" r="1.35" fill="#16130F" fill-opacity="0.075"/></pattern>
+    <radialGradient id="f2" gradientUnits="userSpaceOnUse" cx="540" cy="883.2" r="810" gradientTransform="translate(540 883.2) scale(1 1.6593) translate(-540 -883.2)"><stop offset="0.3" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="m2"><rect width="1080" height="1920" fill="url(#f2)"/></mask>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#d2)" mask="url(#m2)"/>
+  <g fill="none" stroke="#16130F" stroke-width="2" opacity="0.06">
+    <circle cx="540" cy="1040" r="170"/>
+    <circle cx="540" cy="1040" r="270"/>
+    <circle cx="540" cy="1040" r="370"/>
+    <circle cx="540" cy="1040" r="470"/>
+    <line x1="-20" y1="1040" x2="1100" y2="1040"/>
+    <line x1="540" y1="540" x2="540" y2="1540"/>
+  </g>
+  <g stroke="#16130F" stroke-opacity="0.14" stroke-width="1.5">
+    <line x1="101" y1="216" x2="123" y2="216"/><line x1="112" y1="205" x2="112" y2="227"/>
+    <line x1="957" y1="216" x2="979" y2="216"/><line x1="968" y1="205" x2="968" y2="227"/>
+    <line x1="957" y1="1192" x2="979" y2="1192"/><line x1="968" y1="1181" x2="968" y2="1203"/>
+    <line x1="101" y1="1384" x2="123" y2="1384"/><line x1="112" y1="1373" x2="112" y2="1395"/>
+    <line x1="529" y1="1776" x2="551" y2="1776"/><line x1="540" y1="1765" x2="540" y2="1787"/>
+  </g>
+</svg>

@@ -2,7 +2,9 @@
 
 由 `node tools/make_backgrounds.js` 根据 `tokens/brand.json` 生成，不要手改图片。预览：`docs/previews/sheet_backgrounds.jpg`。
 
-| 编号 | 底板（`plates/`，1920×1080 PNG） | 动态层（`layers/`，透明 SVG） | 场景 |
+竖屏（1.10）：每张底板和动态层另有 1080×1920 的 `_v` 版（`BG3_bench_plate_v.png`、`BG3_dots_v.svg`、`BG3_marks_v.svg`、`BG2_radar_lines_v.svg`……，雷达中心 (540, 1040)、十字标位置见 `brand.json` → `background.portrait`），焦点组件横竖共用。页面是 `<html class="fmt-portrait">` 时 `BGLIB.mount` 自动换成 `_v` 版（也可以传 `{ portrait: true }`）。
+
+| 编号 | 底板（`plates/`，1920×1080 PNG；竖屏 `_v` 1080×1920） | 动态层（`layers/`，透明 SVG） | 场景 |
 |---|---|---|---|
 | **BG3 炭黑·工作台**（1.5 起 A 场默认） | `BG3_bench_plate.png` | `BG3_dots.svg`（点阵，奶油白 17%）、`BG3_marks.svg`（十字标）；焦点组件 `BG3_focus_glow.svg`（朱橙光晕）、`BG3_focus_rings.svg`（刻度环）、`BG3_focus_ticks.svg`（刻度，每秒转 4°），1000×1000，中心 (500,500) | A 炭黑场 |
 | BG1 炭黑·雷达（备用） | `BG1_char_plate.png` | `BG1_radar_lines.svg`（奶油白 13%）、`BG1_radar_sweep.svg`（朱橙扇区 38%） | A 炭黑场 |

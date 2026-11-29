@@ -2,14 +2,14 @@
  * 由 ae/build_ae.py 拼进每一期的 .jsx：SPEC（本期数据）+ motion_data.jsx + motion_ae.jsx（BMAE 动效库）+ 本文件。
  * 全新编写（白帽志自有代码），不含 lieflat code video 的代码。
  *
- * 一个镜头 = 一个 1920×1080 合成：
+ * 一个镜头 = 一个画面大小的合成（横屏 1920×1080；竖屏期 1080×1920）：
  *   背景板_BG3（库里的 PNG）→ 背景动态_点阵 / 十字标 / 焦点光晕 / 焦点刻度环 / 焦点刻度（每秒转 4°）
  *   → 每个画面元素：透明 PNG 图层（底卡、描边、图标、贴纸）+ AE 文字层（可改字）+ 入场关键帧（BMAE，和网页同一条曲线）
  *     卡片这类有多个部件的元素放进预合成（倾斜在预合成图层上转）；部件 = PNG 为主层，文字层挂在主层下（父子 + 透明度跟随表达式）
  *   → 录屏窗口：窗口边框 PNG + 录屏预合成（原片素材 + 时间重映射 + 推镜关键帧 + 标注 / 打码形状层）
- * 画面顶部 76px 是章节进度条区：这里只有背景层（build_ae.py 会查）。 */
+ * 横屏：画面顶部 76px 是章节进度条区，这里只有背景层；竖屏：没有章节进度条区，底部 380px 和右侧按钮列不放文字（build_ae.py 会查）。 */
 (function () {
-    var FPS = SPEC.fps, W = 1920, H = 1080;
+    var FPS = SPEC.fps, W = SPEC.w || 1920, H = SPEC.h || 1080;   // 横屏 1920×1080；竖屏期 1080×1920（1.10）
     var ROOT = new File($.fileName).parent.fsName + "/assets/";
     var CACHE = {}, WARN = [], STEP = "", FOLDER = null, FOLDER_SHOTS = null, FOLDER_PARTS = null;
 

@@ -11,7 +11,7 @@
 .bm-sweep.aux{--sweep:var(--s-aux)}
 
 /* 新场景层：转场时叠在旧场景上，用 BM.fieldWipe / BM.radarSweep 控制露出范围 */
-.bm-layer{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.bm-layer{position:absolute;inset:0;width:var(--W,1920px);height:var(--H,1080px);overflow:hidden}
 
 /* 镜头：整个画面包一层，BM.slowPush 以画面中心缩放 */
 .bm-camera{position:absolute;inset:0;transform-origin:960px 540px}

@@ -1,0 +1,356 @@
+{
+ "id": "DEMOV",
+ "prefix": "DEMOV",
+ "title": "竖屏 AE 包示例（1.10 演示，不是正片）",
+ "orientation": "portrait",
+ "note": "竖屏演示：5 个镜头（封面钩子、步骤纵列、上下对比、录屏 + 讲解卡、反转大字）。内容为示意，图片是风格样张（不进正片）。录屏原片先运行 node tools/make_demo_recording.js 生成到 out/screencast/demo_rec/。",
+ "shots": [
+  {
+   "layout": "L-V01",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "AI 挖洞，\n先跑通流程",
+      "fs": 120
+     }
+    },
+    "k1": {
+     "t": "AI BUG HUNTING · PIPELINE",
+     "fs": 22,
+     "cls": "mic"
+    },
+    "m1": {
+     "img": "cards/images/samples/bmz_aichip.png"
+    },
+    "c1": {
+     "ic": "stat",
+     "data": {
+      "value": "3",
+      "unit": "步",
+      "label": "跑通一条流水线"
+     },
+     "tone": "card"
+    }
+   },
+   "deco": [
+    [
+     736,
+     1300,
+     "STEP 01 → 03"
+    ]
+   ],
+   "bokeh": [
+    [
+     900,
+     560,
+     120
+    ],
+    [
+     180,
+     1460,
+     90
+    ]
+   ],
+   "amb": [
+    [
+     "cable",
+     760,
+     1330,
+     260,
+     200,
+     "far"
+    ]
+   ],
+   "id": "S01",
+   "dur": 4,
+   "sub": "后台跑一晚，<em>自动</em>挖洞"
+  },
+  {
+   "layout": "L-V03",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "AI 挖洞，按顺序来",
+      "fs": 112
+     }
+    },
+    "k1": {
+     "t": "WORKFLOW · 04 STEPS",
+     "fs": 22,
+     "cls": "mic"
+    },
+    "c1": {
+     "ic": "step",
+     "data": {
+      "idx": "01",
+      "name": "确认授权",
+      "en": "AUTHORIZE",
+      "icon": "file-check",
+      "step": 4
+     },
+     "tone": "card"
+    },
+    "c2": {
+     "ic": "step",
+     "data": {
+      "idx": "02",
+      "name": "信息收集",
+      "en": "RECON",
+      "icon": "radar",
+      "step": 4
+     },
+     "tone": "card"
+    },
+    "c3": {
+     "ic": "step",
+     "data": {
+      "idx": "03",
+      "name": "AI 扫描",
+      "en": "AI SCAN",
+      "icon": "cpu",
+      "step": 4,
+      "img": "cards/images/samples/bmz_aichip.png"
+     },
+     "tone": "hot"
+    },
+    "c4": {
+     "ic": "step",
+     "data": {
+      "idx": "04",
+      "name": "人工复核",
+      "en": "VERIFY",
+      "icon": "search-check",
+      "step": 4
+     },
+     "tone": "card"
+    }
+   },
+   "id": "S02",
+   "dur": 4,
+   "out": 3.55
+  },
+  {
+   "layout": "L-V04",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "AI 能挖洞，\n但得人来判",
+      "fs": 112
+     }
+    },
+    "c1": {
+     "ic": "chip",
+     "data": {
+      "name": "AI 能做",
+      "en": "MACHINE",
+      "sub": "批量扫接口",
+      "icon": "bot",
+      "img": "cards/images/samples/bmz_aichip.png"
+     },
+     "tone": "card"
+    },
+    "l1": {
+     "t": "VS",
+     "fs": 72,
+     "cls": "num c"
+    },
+    "c2": {
+     "ic": "chip",
+     "data": {
+      "name": "必须人来",
+      "en": "HUMAN",
+      "sub": "判断真假",
+      "icon": "user-round",
+      "img": "cards/images/samples/bmz_shield.png"
+     },
+     "tone": "hot"
+    }
+   },
+   "amb": [
+    [
+     "screws",
+     780,
+     1420,
+     220,
+     170,
+     "far"
+    ]
+   ],
+   "id": "S03",
+   "dur": 4,
+   "sub": "AI 负责快，<em>人</em>负责准"
+  },
+  {
+   "id": "S04",
+   "layout": "L-V05",
+   "dur": 6,
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "改个号，\n就看到别人的",
+      "fs": 112
+     }
+    },
+    "k1": {
+     "t": "IDOR · 教学示例",
+     "fs": 22,
+     "cls": "mic"
+    },
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "越权",
+      "en": "IDOR",
+      "exp": "改个号，就看到了",
+      "icon": "key-round",
+      "img": "cards/images/samples/bmz_key.png"
+     },
+     "tone": "card"
+    }
+   },
+   "sub": "改个数字，看到<em>别人的订单</em>",
+   "sc": {
+    "slot": "s1",
+    "spec": {
+     "rect": [
+      64,
+      368,
+      952,
+      600
+     ],
+     "src": {
+      "type": "frames",
+      "url": "../../../out/screencast/demo_rec/%05d.jpg",
+      "fps": 30,
+      "count": 150,
+      "w": 1920,
+      "h": 1080
+     },
+     "enter": {
+      "at": 0
+     },
+     "push": [
+      {
+       "at": 2.2,
+       "rect": [
+        1110,
+        380,
+        780,
+        220
+       ],
+       "dur": 0.8
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        1140,
+        458,
+        300,
+        44
+       ],
+       "at": 3.05,
+       "label": "别人的订单",
+       "side": "left",
+       "leader": true
+      }
+     ],
+     "cursor": [
+      {
+       "at": 0.5,
+       "x": 700,
+       "y": 400
+      },
+      {
+       "at": 1,
+       "x": 560,
+       "y": 136,
+       "click": true
+      },
+      {
+       "at": 1.9,
+       "x": 1500,
+       "y": 640
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        1124,
+        300,
+        600,
+        40
+       ],
+       "mode": "blur"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "layout": "L-V08",
+   "fill": {
+    "l1": {
+     "t": "~~挖洞靠运气~~",
+     "fs": 120,
+     "cls": "c"
+    },
+    "k1": {
+     "t": "LUCK?",
+     "fs": 20,
+     "cls": "mic"
+    },
+    "l2": {
+     "t": "找对\n方法<small>METHOD, NOT LUCK</small>",
+     "fs": 320,
+     "cls": "disp c wrap"
+    }
+   },
+   "lines": [
+    [
+     160,
+     368,
+     920,
+     368,
+     1
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     96,
+     "MYTH vs REALITY · 认知反转"
+    ]
+   ],
+   "bokeh": [
+    [
+     880,
+     1300,
+     130
+    ],
+    [
+     160,
+     500,
+     100
+    ]
+   ],
+   "amb": [
+    [
+     "keycaps",
+     700,
+     1400,
+     300,
+     220,
+     "far"
+    ]
+   ],
+   "id": "S05",
+   "dur": 4
+  }
+ ]
+}

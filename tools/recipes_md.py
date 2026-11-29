@@ -11,7 +11,7 @@ for r in D['recipes']:
 L += ['', '## 动效节奏', '']
 for r in D['recipes']:
     L.append(f"- **`{r['id']}` {r['name']}**：{r['motion']}")
-L += ['', '## 怎么用', '', '```bash', 'node tools/cards_preview.js L-K08 R-AI-CHAT   # 只出这几条的预览', 'node tools/cards_preview.js                  # 全部 + 总览板 docs/previews/cards/sheet_*.jpg', '```',
+L += ['', '## 怎么用', '', '```bash', 'node tools/cards_preview.js L-K08 R-AI-CHAT   # 只出这几条的预览', 'node tools/cards_preview.js                  # 全部横屏 + 总览板 docs/previews/cards/sheet_*.jpg', 'node tools/cards_preview.js --portrait       # 全部竖屏（L-V…）+ sheet_v*.jpg + 手机模拟 phone_v.jpg', '```', '- 竖屏配方（`L-V…`，1.10）只能用在竖屏期（episode.json 写 `"orientation": "portrait"`）。',
       '- 一期的镜头表（episode.json）里每个镜头写 `recipe: "L-K08"`，再覆盖 `fill` / `cue` 等字段；`ae/build_ae.py` 和网页渲染读同一份镜头描述。', '']
 open(os.path.join(ROOT, 'cards/recipes/recipes.md'), 'w', encoding='utf-8').write('\n'.join(L))
 print('cards/recipes/recipes.md：', len(D['recipes']), '条')

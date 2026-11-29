@@ -17,7 +17,8 @@ const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`
     let html = shotPage(ROOT, s, LAYOUT(s.layout), { chapterZone: true, idtag: `${s.id} · ${s.layout} · ${fmt(s.t0)}–${fmt(s.t0 + s.dur)}` });
     html = html.replace(/<base href="[^"]*">/, `<base href="${pathToFileURL(ROOT).href}/">`);
     const f = path.join(TMP, s.id + '.html'); fs.writeFileSync(f, html);
-    const p = await b.newPage({ viewport: { width: 1920, height: 1080 } }), pe = [], fails = [];
+    const [VW, VH] = shotPage.canvas(LAYOUT(s.layout));   // 横屏 1920×1080；竖屏排版 1080×1920（1.10）
+    const p = await b.newPage({ viewport: { width: VW, height: VH } }), pe = [], fails = [];
     p.on('pageerror', e => pe.push(e.message));
     p.on('requestfailed', r => fails.push(decodeURIComponent(r.url()).slice(-90)));
     await p.goto(pathToFileURL(f).href); await p.evaluate(() => window.ready());

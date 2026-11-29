@@ -1,7 +1,7 @@
 // 排版库线框预览：把 layout.json 画成线框图（A 炭黑场配色），并拼一张总览板。
 // 用法：node tools/layout_preview.js                       全部 cards/layouts/*.json → cards/layouts/previews/<id>.jpg + docs/previews/layouts/sheet.jpg
 //       node tools/layout_preview.js a.json b.json --out 目录   只画指定文件，输出到指定目录（不生成总览板时加 --no-sheet）
-// 先跑 python3 tools/layout_lint.py；预览里每个槽位标 id、类型和 need，主体槽位四角加朱橙括角，字幕安全区画斜线。
+// 先跑 python3 tools/layout_lint.py；预览里每个槽位标 id、类型和 need，主体槽位四角加朱橙括角，字幕安全区画斜线；竖屏排版另画平台界面区。
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
@@ -55,9 +55,12 @@ function slotHTML(s) {
 }
 
 function pageHTML(L, R) {
-  const [W, H] = L.canvas || [BRAND.spec.w, BRAND.spec.h], mx = LY.margin_x, my = LY.margin_y ?? mx, cb = LY.chapter_bar || { h: 0, gap: 0 }, top = cb.h + cb.gap;
+  const [W, H] = L.canvas || [BRAND.spec.w, BRAND.spec.h], V = H > W, PT = LY.portrait || {};
+  const mx = LY.margin_x, my = LY.margin_y ?? mx, cb = (V ? PT.chapter_bar : null) || LY.chapter_bar || { h: 0, gap: 0 }, top = cb.h + cb.gap;
   const [sx, sy, sw, sh] = R.stats.subtitle_zone || [0, 0, 0, 0];
-  return `<!doctype html><html><head><meta charset="utf-8">
+  // 竖屏（1.10）：没有章节进度条区，改画平台界面区（底部标题文案 + 右侧按钮列，不放文字）
+  const ui = V ? (PT.platform_ui || []).map(z => { const [x, y, w, h] = z.rect; return `<div class="ui-zone${h > w ? ' v' : ''}" data-label="${h > w ? 'UI · ' : 'PLATFORM UI · '}${esc(z.id.toUpperCase())} · 不放文字" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div>`; }).join('') : '';
+  return `<!doctype html><html${V ? ' class="fmt-portrait"' : ''}><head><meta charset="utf-8">
 <link rel="stylesheet" href="file://${ROOT}/engine/tokens.css"><link rel="stylesheet" href="file://${ROOT}/engine/base.css">
 <style>
 html,body{width:${W}px;height:${H}px;overflow:hidden}
@@ -85,7 +88,7 @@ body{background:radial-gradient(ellipse at 60% 45%,var(--char-hi),var(--char) 60
 .cn{position:absolute;width:40px;height:40px;border:0 solid var(--orange);z-index:55}
 .tl{left:-6px;top:-6px;border-width:6px 0 0 6px}.tr{right:-6px;top:-6px;border-width:6px 6px 0 0}
 .bl{left:-6px;bottom:-6px;border-width:0 0 6px 6px}.br{right:-6px;bottom:-6px;border-width:0 6px 6px 0}
-</style></head><body><div class="chapter-zone"></div><div class="guide"></div><div class="subz">字幕安全区</div>${(L.slots || []).map(slotHTML).join('')}</body></html>`;
+</style></head><body><div class="chapter-zone"></div>${ui}<div class="guide"></div><div class="subz">字幕安全区</div>${(L.slots || []).map(slotHTML).join('')}</body></html>`;
 }
 
 (async () => {
@@ -104,16 +107,16 @@ body{background:radial-gradient(ellipse at 60% 45%,var(--char-hi),var(--char) 60
   }
   if (!noSheet) {
     fs.mkdirSync(path.dirname(SHEET), { recursive: true });
-    const cells = done.map(({ L, R, out }) => `<figure><img src="file://${out}"><figcaption><b>${esc(L.id)}</b> ${esc(L.name)}<br>
+    const cells = done.map(({ L, R, out }) => `<figure><img src="file://${out}"${R.stats.orientation === 'portrait' ? ' class="v"' : ''}><figcaption><b>${esc(L.id)}</b> ${esc(L.name)}<br>
       <span>${esc(L.function)} · 场景 ${esc((L.scene || []).join('/'))} · 主体 ${Math.round(R.stats.subject * 100)}% · 内容 ${Math.round(R.stats.content * 100)}%${R.errors.length ? ' · <em>✗ lint</em>' : ''}</span><br>
       <span class="from">迁自：${esc(L.from)}</span></figcaption></figure>`).join('');
     const sh = path.join(OUT, '_sheet.html');
     fs.writeFileSync(sh, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="file://${ROOT}/engine/tokens.css"><link rel="stylesheet" href="file://${ROOT}/engine/base.css">
 <style>html,body{width:2040px;height:auto;overflow:visible;background:var(--cream)}body{padding:56px 64px;font-family:var(--f-cn);color:var(--char)}
 h1{font:400 72px var(--f-disp);margin-bottom:36px}.g{display:grid;grid-template-columns:repeat(3,608px);gap:40px 28px}
-figure img{width:608px;display:block;box-shadow:0 10px 24px rgba(90,40,10,.14)}figcaption{font-size:22px;line-height:1.45;margin-top:12px;font-weight:700}
+figure img{width:608px;display:block;box-shadow:0 10px 24px rgba(90,40,10,.14)}figure img.v{width:342px;margin:0 auto}figcaption{font-size:22px;line-height:1.45;margin-top:12px;font-weight:700}
 figcaption span{font-weight:500;font-size:19px;opacity:.8}figcaption .from{opacity:.55}figcaption em{font-style:normal;background:var(--orange);padding:0 6px}</style></head>
-<body><h1>排版库 · ${done.length} 个</h1><div class="g">${cells}</div></body></html>`);
+<body><h1>排版库 · ${done.length} 个${done.some(d => d.R.stats.orientation === 'portrait') ? `（竖屏 ${done.filter(d => d.R.stats.orientation === 'portrait').length} 个）` : ''}</h1><div class="g">${cells}</div></body></html>`);
     const s = await b.newPage({ viewport: { width: 2040, height: 800 } });
     await s.goto('file://' + sh); await s.evaluate(() => document.fonts.ready);
     await s.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))); await s.waitForTimeout(200);

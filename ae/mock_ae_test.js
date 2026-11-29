@@ -334,11 +334,11 @@ function fixArith(e) { return e.replace(/__adds\(Math\.sin\(time\*([\d.]+)\)\*([
 // ---------- 5. 结构检查 ----------
 if (MISSING.length) notes.push('按名称查找未命中（已由备用路径处理）: ' + [...new Set(MISSING)].join('; '));
 const spec = sandbox.SPEC || vm.runInNewContext(src.slice(0, src.indexOf('\n', src.indexOf('var SPEC = '))) + ';SPEC');
-const BAR = 76;
+const BAR = spec.bar != null ? spec.bar : 76, CW = spec.w || 1920, CH = spec.h || 1080, UI = spec.ui || [];   // 竖屏期（1.10）：1080×1920、没有章节进度条区、平台界面区不放文字
 const main = comps.find(c => c.name === spec.mainName);
 if (!main) fail('缺少主合成'); else {
   if (Math.abs(main.duration - spec.dur) > 1e-6) fail('主合成时长不等于本期时长 ' + spec.dur + 's');
-  if (main.width !== 1920 || main.height !== 1080) fail('主合成尺寸错误');
+  if (main.width !== CW || main.height !== CH) fail(`主合成尺寸错误：应为 ${CW}×${CH}，实际 ${main.width}×${main.height}`);
 }
 let keyTotal = 0, layerTotal = 0, textTotal = 0;
 const rootPos = (L, t) => { const T = L.property('ADBE Transform Group'); if (L._sep) return [T.property('ADBE Position_0').valueAtTime(t), T.property('ADBE Position_1').valueAtTime(t)]; return T.property('ADBE Position').valueAtTime(t); };
@@ -356,11 +356,12 @@ for (const sh of spec.shots) {
       const walk = g => g._kids.forEach(k => { if (k instanceof Group) walk(k); else { keyTotal += k._keys.length; k._keys.forEach(kk => { if (kk.t < -0.001 || kk.t > cc.duration + 0.001) fail(`关键帧超出合成时长 ${cc.name}/${L.name}/${k.matchName} t=${kk.t}`); }); } });
       walk(L._root);
       if (L.kind === 'precomp') { if (L.startTime > 1e-6 || L.startTime + L.source.duration < cc.duration - 1e-6) fail(`预合成没有覆盖整个镜头 ${cc.name}/${L.name}`); }
-      if (L.kind === 'footage' && /\.(mp4|mov)$/i.test(L.source.file) && L.source.width >= 1920 && cc.width === 1920 && !/^背景动态_/.test(L.name)) fail(`${cc.name}/${L.name}：镜头合成里出现整帧视频层（背景和窗口必须分层）`);
-      // 章节进度条区：1920 画面里，没有父层的文字层，静止时字顶不能进顶部 76px
+      if (L.kind === 'footage' && /\.(mp4|mov)$/i.test(L.source.file) && L.source.width >= CW && L.source.height >= CH && cc.width === CW && !/^背景动态_/.test(L.name)) fail(`${cc.name}/${L.name}：镜头合成里出现整帧视频层（背景和窗口必须分层）`);
+      // 章节进度条区：画面大小的合成里，没有父层的文字层，静止时字顶不能进顶部 BAR（横屏 76px）；竖屏：字的基线不能落进平台界面区
       if (L.kind === 'text') { textTotal++;
-        if (cc.width === 1920 && cc.height === 1080 && !L.parent) { const td = L.property('ADBE Text Properties').property('ADBE Text Document').value, p = rootPos(L, cc.duration - 0.01);
-          if (p[1] - td.fontSize * 0.95 < BAR - 1) fail(`文字压到章节进度条区：${cc.name}/${L.name}（基线 y=${p[1].toFixed(1)}，字号 ${td.fontSize}）`); } }
+        if (cc.width === CW && cc.height === CH && !L.parent) { const td = L.property('ADBE Text Properties').property('ADBE Text Document').value, p = rootPos(L, cc.duration - 0.01);
+          if (BAR > 0 && p[1] - td.fontSize * 0.95 < BAR - 1) fail(`文字压到章节进度条区：${cc.name}/${L.name}（基线 y=${p[1].toFixed(1)}，字号 ${td.fontSize}）`);
+          UI.forEach(r => { if (p[0] >= r[0] && p[0] <= r[0] + r[2] && p[1] >= r[1] + 1 && p[1] <= r[1] + r[3]) fail(`文字进了竖屏平台界面区：${cc.name}/${L.name}（基线 ${p[0].toFixed(0)}, ${p[1].toFixed(0)}）`); }); } }
     }
   }
 }

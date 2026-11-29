@@ -38,6 +38,8 @@ mkdir -p models && curl -sSL -o /tmp/p.tar.bz2 https://github.com/k2-fsa/sherpa-
 | 动效样片 | 3 个进程：`node engine/render_mb.js docs/previews/src/motion_demo.html 0 5 out/motion 5 <0/1/2> 3`，再 `bash engine/mb_encode.sh out/motion 5 out/motion_demo.mp4` |
 | 排版检查 | `python3 tools/layout_lint.py`（全部排版）；改了检查规则后跑 `python3 tools/test_layouts.py` |
 | 排版线框预览 | `node tools/layout_preview.js`（→ `cards/layouts/previews/` + `docs/previews/layouts/sheet.jpg`） |
+| 配方预览 | `node tools/cards_preview.js`（横屏）· `node tools/cards_preview.js --portrait`（竖屏 + 手机模拟 `phone_v.jpg`） |
+| 竖屏期 | `episode.json` 写 `"orientation": "portrait"`，只用 `L-V…` 排版；AE 包 `python3 ae/build_ae.py <期目录>` 同一条命令（演示 `ae/examples/demo_v`） |
 | 信息卡自检 + 预览 | `node tools/infocard_check.js`（→ `docs/previews/infocards/`；只检查加 `--no-preview`） |
 | 录屏转帧序列 | `ffmpeg -i 录屏.mp4 -vf fps=30 -q:v 2 episodes/X/footage/rec1/%05d.jpg`（录屏组件读帧序列） |
 | 录屏组件自检 + 预览 | `node tools/screencast_check.js`（加 `--video` 渲染 6 秒样片；示意录屏由 `tools/make_demo_recording.js` 生成） |

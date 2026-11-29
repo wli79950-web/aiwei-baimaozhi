@@ -7,7 +7,8 @@
   · assets/：背景板、背景动态层（PNG，SVG 原件在 assets/svg/）、每个画面元素的透明 PNG、录屏原片
   · fonts/：随包字体（得意黑 / MiSans / Archivo / IBM Plex Mono）· 还原对比/：用导出的图层拼回去和原画面的对比
   · 模拟测试报告.txt：按你的 AE 24.6.2 探测报告模拟运行的结果（没有在真 AE 里跑过）
-episode.json：{id, title, prefix, voice?, sfx?: [{name, file, t}], shots: [{id, layout, dur, …镜头描述（engine/shot.js）}]}
+episode.json：{id, title, prefix, orientation?, voice?, sfx?: [{name, file, t}], shots: [{id, layout, dur, …镜头描述（engine/shot.js）}]}
+  orientation：不写 / "landscape" = 横屏 1920×1080；"portrait" = 竖屏 1080×1920（1.10，竖屏期只能用竖屏排版）
 """
 import json, os, re, shutil, subprocess, sys, zipfile
 from PIL import Image
@@ -23,7 +24,6 @@ EP = json.load(open(EPF, encoding='utf-8'))
 PREFIX = EP.get('prefix') or EP['id']
 BUILD = os.path.join(EPDIR, 'build'); WORK = os.path.join(BUILD, 'ae_work'); os.makedirs(WORK, exist_ok=True)
 BRAND = json.load(open(os.path.join(ROOT, 'tokens', 'brand.json'), encoding='utf-8'))
-BAR = BRAND['layout']['chapter_bar']['h']
 OPA_FX = {'rise', 'drop', 'unfold'}
 errs, warns = [], []
 
@@ -38,6 +38,13 @@ run([sys.executable, '-I', os.path.join(ROOT, 'ae', 'lib', 'fontmap.py'), cover]
 if os.environ.get('AE_SKIP_EXPORT') != '1':     # 调试打包步骤时可跳过导出（复用上次的 ae_work）
     print(run(['node', os.path.join(ROOT, 'ae', 'export_shots.js'), EPF, WORK, cover]).strip())
 X = json.load(open(os.path.join(WORK, 'export.json'), encoding='utf-8'))
+# 画布方向（1.10）：横屏查顶部章节进度条区；竖屏没有章节进度条区，改查平台界面区（底部 380px + 右侧按钮列）不放文字
+ORI, CW, CH = X.get('orientation', 'landscape'), X.get('w', 1920), X.get('h', 1080)
+LYO = BRAND['layout'].get('portrait', {}) if ORI == 'portrait' else {}
+BAR = (LYO.get('chapter_bar') or BRAND['layout']['chapter_bar'])['h']
+UI = [(z['id'], z['rect']) for z in LYO.get('platform_ui', [])]
+def in_ui(b):
+    return next((zid for zid, r in UI if min(b[0] + b[2], r[0] + r[2]) > max(b[0], r[0]) and min(b[1] + b[3], r[1] + r[3]) > max(b[1], r[1])), None)
 A = os.path.join(WORK, 'assets'); TR = os.path.join(WORK, 'trimmed'); shutil.rmtree(TR, ignore_errors=True); os.makedirs(TR)
 
 # 2) 裁 PNG：去掉透明边（抠图时外扩了 120px 留投影），记下「实心」范围用来查章节进度条区
@@ -92,6 +99,7 @@ for sh in X['shots']:
                 t['layer'] = n['layer'] if (not n['png'] and k == 0) else uniq(base + '·字' + str(k + 1) + '：' + clean(t['text'])[:10], scope)
                 for r in t['runs']: fonts.add(r['font'])
                 if t['box'][1] < BAR - 1: errs.append(f"{sh['name']} / {u['name']}：文字「{t['text'][:10]}」压到章节进度条区（顶 y={t['box'][1]}）")
+                if UI and in_ui(t['box']): errs.append(f"{sh['name']} / {u['name']}：文字「{t['text'][:10]}」进了竖屏平台界面区（{in_ui(t['box'])}），会被平台的标题 / 按钮盖住")
             if n['png']:
                 used.add(n['png']['file'])
                 if n['png']['solid_top'] < BAR - 1 and u['kind'] not in ('bokeh',): errs.append(f"{sh['name']} / {u['name']}：画面压到章节进度条区（顶 y={n['png']['solid_top']}）")
@@ -104,6 +112,7 @@ for sh in X['shots']:
     if sh['recon']['bad'] > 0.02: warns.append(f"{sh['name']}：还原对比有 {sh['recon']['bad'] * 100:.1f}% 的像素明显不同，看一下 还原对比/{sh['name']}.jpg")
 
 SPEC = {'title': X['title'], 'prefix': PREFIX, 'mainName': PREFIX + '_主合成', 'dur': X['dur'], 'fps': BRAND['spec']['fps'],
+        'w': CW, 'h': CH, 'orientation': ORI, 'bar': BAR, 'ui': [r for _, r in UI],
         'fonts': sorted(fonts), 'shots': shots, 'voice': None, 'sfx': []}
 for L in SPEC['shots']:
     for b in L['bg']: b.pop('svg', None)
@@ -114,7 +123,7 @@ for sh in shots:
     for u in sh['units']:
         for n in u.get('nodes', []):
             p = n['png']
-            if p and p['x'] <= 0 and p['y'] <= 0 and p['w'] >= 1920 and p['h'] >= 1080 and u['kind'] not in ('bokeh',):
+            if p and p['x'] <= 0 and p['y'] <= 0 and p['w'] >= CW and p['h'] >= CH and u['kind'] not in ('bokeh',):
                 errs.append(f"{sh['name']} / {u['name']}：整帧大小的图层（背景和内容没有分开？）")
 if errs:
     print('✗ 拒绝打包：'); [print('  -', e) for e in errs]; sys.exit(1)

@@ -76,9 +76,14 @@
     }
     return pos;
   }
+  // 画布尺寸：读页面的 --W / --H（engine/tokens.css；竖屏页面 <html class="fmt-portrait"> 是 1080×1920），读不到按横屏 1920×1080
+  function canvasWH() {
+    try { var cs = getComputedStyle(document.documentElement), w = parseFloat(cs.getPropertyValue('--W')), h = parseFloat(cs.getPropertyValue('--H')); if (w > 0 && h > 0) return [w, h]; } catch (e) {}
+    return [1920, 1080];
+  }
   // 检查：窗口宽度、一个镜头同一时刻最多一处强调、关键帧按时间排好、坐标在原片内
   function validate(spec, frameW) {
-    var errs = [], W = frameW || 1920, fr = spec.rect[2] / W;
+    var errs = [], W = frameW || canvasWH()[0], fr = spec.rect[2] / W;
     if (spec.narrow ? fr < 0.68 : (fr < 0.85 || fr > 0.94)) errs.push('录屏窗口宽 ' + Math.round(fr * 100) + '%：核心录屏 85–94%（和信息卡同框写 narrow，≥ 68%）');
     var A = (spec.ann || []).map(function (a) { return [a.at, a.out == null ? Infinity : a.out]; }).sort(function (a, b) { return a[0] - b[0]; });
     for (var i = 1; i < A.length; i++) if (A[i][0] < A[i - 1][1]) errs.push('同一时刻有两处强调（' + A[i - 1][0] + 's 和 ' + A[i][0] + 's 的标注重叠）：一个镜头最多一处，前一处写 out');
@@ -121,7 +126,7 @@
     }
     frame.appendChild(win);
     if ((spec.links || []).length) {
-      var ls = h.lsvg = el('svg', 'sc-links', frame, true); ls.setAttribute('width', 1920); ls.setAttribute('height', 1080);
+      var ls = h.lsvg = el('svg', 'sc-links', frame, true); var WH = canvasWH(); ls.setAttribute('width', WH[0]); ls.setAttribute('height', WH[1]);
       h.links = spec.links.map(function (k) { var o = { k: k, path: el('path', '', ls, true), dot: el('path', '', ls, true) }; o.dot.style.fill = 'var(--orange)'; return o; });
     }
     return h;

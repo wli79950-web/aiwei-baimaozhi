@@ -21,12 +21,23 @@ out += [
 ]
 for k, (w, h) in LY['size_class'].items():
     out.append(f'  --sz-{k}-w:{w}px; --sz-{k}-h:{h}px;')
+SP = B['spec']; OR = SP.get('orientations', {'landscape': {'w': SP['w'], 'h': SP['h']}})
+out.append(f'  --W:{SP["w"]}px; --H:{SP["h"]}px;  /* 画布（默认横屏）；竖屏见下面的 html.fmt-portrait */')
 SH = B.get('shape')
 if SH:   # 圆角：苹果式连续曲率（squircle）。卡片半径由 infocards.js 按 min(宽,高) × card_ratio 算，夹在 card_min–card_max 之间
     out += [f'  --corner:{SH["corner"]}; --r-card:{SH["card"]}px; --r-win:{SH["window"]}px; --r-sm:{SH["small"]}px; --r-sub:{SH["subtitle"]}px;',
             f'  --r-block:{SH["block_em"]}em; --r-bubble:{SH["bubble_em"]}em;',
             f'  --r-card-ratio:{SH["card_ratio"]}; --r-card-min:{SH["card_min"]}; --r-card-max:{SH["card_max"]};']
 out.append('}')
+# 竖屏（1.10）：页面 <html class="fmt-portrait">（tools/lib/shotpage.js 按排版的 canvas 自动加），只覆盖和横屏不同的变量
+PT = LY.get('portrait')
+if PT and 'portrait' in OR:
+    pw, ph = OR['portrait']['w'], OR['portrait']['h']; cb = PT.get('chapter_bar', LY.get('chapter_bar', {}))
+    pv = [f'--W:{pw}px', f'--H:{ph}px', f'--chapter-h:{cb.get("h", 0)}px', f'--content-top:{cb.get("h", 0) + cb.get("gap", 0)}px',
+          f'--sub-bottom:{PT["subtitle"]["bottom"]}px', f'--t-subtitle:{PT["subtitle"]["font"]}px']
+    pv += [f'--sz-{k}-w:{w}px; --sz-{k}-h:{h}px' for k, (w, h) in PT.get('size_class', {}).items()]
+    out.append('/* 竖屏 %d×%d（<html class="fmt-portrait">）：不留章节进度条区、字幕上移并放大；页面尺寸、背景板、排版都按这组变量走 */' % (pw, ph))
+    out.append('html.fmt-portrait{' + ';'.join(pv) + '}')
 
 
 def var(name): return f'var(--{name.replace("_", "-")})'

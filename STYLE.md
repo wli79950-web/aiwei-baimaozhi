@@ -1,9 +1,9 @@
-# 艾唯白帽志 · 视觉系统 1.9
+# 艾唯白帽志 · 视觉系统 1.10
 
 所有数值以 `tokens/brand.json` 为准（本文件是说明）。网页用 `engine/tokens.css`（由 `tools/gen_tokens.py` 生成）+ `engine/base.css`。
-预览：`docs/previews/`（`sheet_palette.jpg` 配色、`sheet_backgrounds.jpg` 背景板、`sheet_stickers.jpg` 陶瓷贴纸样张（1.4 起停用，仅作历史参考）、`demo_F1–F4.jpg` 演示关键帧、`phone_demo.jpg` 手机竖屏模拟）。各图片风格的样张预览在 `docs/previews/styles/`；`toy` / `tone` 样张和演示帧 F5 / F6 在提交 `adbbc35`（`main` 历史中）。
+预览：`docs/previews/`（`sheet_palette.jpg` 配色、`sheet_backgrounds.jpg` 背景板、`sheet_stickers.jpg` 陶瓷贴纸样张（1.4 起停用，仅作历史参考）、`demo_F1–F4.jpg` 演示关键帧、`phone_demo.jpg` 手机竖屏模拟）；竖屏配方预览和手机模拟在 `docs/previews/cards/sheet_v1.jpg`、`phone_v.jpg`。各图片风格的样张预览在 `docs/previews/styles/`；`toy` / `tone` 样张和演示帧 F5 / F6 在提交 `adbbc35`（`main` 历史中）。
 
-规格：**只出横屏** 1920×1080（2026-11-27 用户确认，本仓库暂不出竖屏）· 60fps · MP4 · 时长与口播严格一致。
+规格：**横屏 1920×1080**（默认）和 **竖屏 1080×1920**（1.10，2026-11-29 用户确认；竖屏单独成期，见 4.1）· 60fps · MP4 · 时长与口播严格一致。
 
 ---
 
@@ -52,14 +52,14 @@
 | 用途 | 字体 | 规格 | 授权 |
 |---|---|---|---|
 | 标题、章节大字、金句 | **得意黑** Smiley Sans Oblique（`--f-disp`，`.disp`） | 章节 240–280 · 金句 120–150 · 小节标题 96–112 · 最小 104 | SIL OFL 1.1，TTF 在 `fonts/` |
-| 正文、字幕、标签 | **MiSans** Medium / Bold / Heavy（`--f-cn`，`.cn`） | 有意义的文字 ≥ 52 · 字幕 50 Bold | 小米 MiSans 许可（2026-11-26 用户确认商用），TTF 在 `fonts/`，网页用 npm 包 |
+| 正文、字幕、标签 | **MiSans** Medium / Bold / Heavy（`--f-cn`，`.cn`） | 有意义的文字 ≥ 52 · 字幕 50 Bold（竖屏 56） | 小米 MiSans 许可（2026-11-26 用户确认商用），TTF 在 `fonts/`，网页用 npm 包 |
 | 英文大字、数字 | **Archivo** Black 900（`--f-num`，`.num`） | 40–300 | SIL OFL 1.1（可变字体固定为 wght 900），TTF 在 `fonts/` |
 | 装饰小字、代码、终端 | **IBM Plex Mono** Medium / SemiBold（`--f-mono`，`.mic` `.kick` `.en`） | 装饰 18–24 · 字距 0.16–0.2em · 大写 | SIL OFL 1.1，TTF 在 `fonts/` |
 
 - **装饰小字层**（1.5，用户确认）：等宽小字，依附在物件、窗口、构造线上——窗口标题、栏名、行号、步骤编号、字段名、坐标（`.mic`，19px，不透明度 0.42；标题上方的 kicker 用 `.kick`）。不承载理解所需的信息，去掉也不影响看懂；**每屏 ≤ 16 处、每张卡 ≤ 6 处**（1.8 起，用户确认；几乎每个关键标签下面都可以带一行英文副标），18–24px，不透明度 0.35–0.6；图解组件按一组元素算，只计入每屏上限；元素加 `data-role="decor"`。**不是 HUD**：不放画面四角，不做时间码 / REC / 进度 / 电量这类界面元素。
 - 中英混排：等宽 / 数字字体里的中文按字符回退到 MiSans（网页由字体栈处理；AE 端由 `ae/lib/fontmap.py` 的字体覆盖表逐字设成同一个字体）。MiSans 网页分片缺的字（全角？～＝＋％等）由 `engine/fonts_patch.css` 用随包 .ttf 补上，网页和 AE 同一个字形。
 
-## 4. 版式：16:9 空间利用率最大化
+## 4. 版式：空间利用率最大化（横屏 16:9；竖屏见 4.1）
 - **顶部章节进度条区**（1.6，用户要求）：画面顶部 7% = **76px** 留给章节进度条，由用户剪辑时放置；内容和出血都不进这一条，背景板照常铺满。内容从 **y = 104**（76 + 28）开始。参数在 `brand.json` → `layout.chapter_bar`；预览和检查页用 `.chapter-zone` 画出这一条（正片、AE 包里不放）。
 - 网格：1920×1080，页边距左右 64px、底部 56px、顶部从 104 起（章节进度条区 76 + 间距 28），最小单位 48px；贴纸、录屏窗口、色块可以出血到画面外（顶部除外）。
 - **全画布可用**：不留左上角角标位，不做人物小窗，不放时间码；只保留底部字幕安全区。
@@ -70,13 +70,33 @@
 - **圆角（1.3，苹果式）**：信息卡半径 = 短边 × 12%，夹在 28–64px（接近 iOS 小组件比例）；窗口 / 终端 36px；小块（箭头、VS、占位框）20px；字幕底板 18px；行内色块 0.22em；对话气泡 0.72em。用圆弧圆角（`corner: round`）：Chromium 的连续曲率 squircle 逐帧渲染不稳定，AE 圆角矩形也是圆弧，用 round 网页和 AE 一致。数值在 `tokens/brand.json` → `shape`。贴纸、录屏原片、背景板不加圆角。
 - 不做：HUD、时间码、编号角标、（章节进度条以外的）进度条、手持晃动。装饰小字层依附在物件上，不算 HUD。
 
+### 4.1 竖屏 1080×1920（1.10，用户确认）
+竖屏**单独成期**：`episode.json` 写 `"orientation": "portrait"`，镜头只能用竖屏排版（`cards/layouts/L-V…`，`"canvas": [1080, 1920]`）；横竖不混在一期里。色板、字体、信息卡、背景板风格、动效、图片三类、丰富度规则和横屏完全一样，只有下面这些版式参数不同（`brand.json` → `layout.portrait`、`background.portrait`）：
+
+| 项 | 横屏 | 竖屏 |
+|---|---|---|
+| 顶部 | 章节进度条区 76px，内容从 y = 104 起 | **不留**章节进度条区，内容从 y = 56（页边距）起 |
+| 字幕 | 距底 104px，50px | **底边 y = 1500**（距底 420px），**56px**；一行约 15 字，更长的拆句 |
+| 平台界面区 | — | **底部 380px**（y ≥ 1540：账号名、标题文案、进度条）+ **右侧按钮列**（x ≥ 952、y 880–1540：头像、点赞、评论、收藏、分享）。这里只放背景、贴纸和出血，**不放任何文字**（标题、信息卡、标签、装饰小字、引线标注都不行） |
+| 页边距 | 左右 64、底部 56 | 同左；右侧按钮列那段高度里，带字的元素右沿到 x = 952 |
+| 利用率 | 去掉章节进度条区后的画面 | 平台界面区以上的画面（1080 × 1540）；主体 ≥ 45%、内容 ≥ 70% 不变 |
+| 信息卡尺寸档 | S / M / L / XL 1104×576 | S / M / L 同横屏，**XL 952×576** |
+| 录屏窗口 | 画面宽 85–94% | 同（918–1015px）；16:9 原片在窗口里约 952×536，竖屏一般要推镜到关键区域；窗口右下角会被按钮列挡一点，关键处别推到那里 |
+| 背景板 | `BG3_bench_plate.png`… | 同一套，文件名加 `_v`（`BG3_bench_plate_v.png`、`BG3_dots_v.svg`……）；焦点组件横竖共用 |
+
+- 网页：页面 `<html class="fmt-portrait">`（`tools/lib/shotpage.js` 按排版的 `canvas` 自动加），`engine/tokens.css` 里的 `--W` / `--H` / `--sub-bottom` / `--t-subtitle` / `--chapter-h` 跟着换；`BGLIB.mount` 自动用 `_v` 背景板；渲染脚本用 `engine/canvas.js` 按页面尺寸开视口。
+- 检查：`python3 tools/layout_lint.py`（竖屏规则一起查）、`node tools/cards_preview.js --portrait`（配方预览 + 手机模拟 `docs/previews/cards/phone_v.jpg`）、`python3 ae/build_ae.py`（竖屏期查平台界面区文字）。
+- 手机模拟：横屏成片是「手机竖着拿看横屏」；竖屏成片是「画面铺满手机 + 平台界面示意」（`tools/lib/phonemock.js`），交付竖屏关键帧时附这一张。
+
 ## 5. 背景板库（`libs/backgrounds/`，由 `node tools/make_backgrounds.js` 生成）
 | 编号 | 底板（单独图片） | 动态层（透明 SVG） | 场景 |
 |---|---|---|---|
 | **BG3 炭黑·工作台**（1.5 起 A 场默认） | `plates/BG3_bench_plate.png`（炭黑椭圆渐变，中心偏上） | `layers/BG3_dots.svg`（48px 点阵，奶油白 17%，椭圆淡出）· `layers/BG3_marks.svg`（十字标，奶油白 32%）· **焦点组件**（按镜头放在主体后面，可移动 / 缩放 / 隐藏）：`BG3_focus_glow.svg`（朱橙光晕）· `BG3_focus_rings.svg`（刻度环）· `BG3_focus_ticks.svg`（刻度，每秒转 4°） | A |
-| BG1 炭黑·雷达（备用） | `plates/BG1_char_plate.png`（炭黑径向渐变） | `layers/BG1_radar_lines.svg`（奶油白 13%）· `layers/BG1_radar_sweep.svg`（朱橙扇区 38%，绕 (1440,540) 旋转做扫掠） | A |
+| BG1 炭黑·雷达（备用） | `plates/BG1_char_plate.png`（炭黑径向渐变） | `layers/BG1_radar_lines.svg`（奶油白 13%）· `layers/BG1_radar_sweep.svg`（朱橙扇区 38%，绕 (1440,540) 旋转做扫掠；竖屏绕 (540,1040)） | A |
 | BG2 奶油白·图纸工作台（1.9 升级） | `plates/BG2_cream_plate.png`（暖白顶光径向渐变 + 边缘柔和暗角） | `layers/BG2_radar_lines.svg`（雷达线 + 与 BG3 呼应的极淡炭黑 48px 点阵与十字基准标） | B |
 | FX 朱橙 / 蓝闪切 | `plates/FX_orange.png` · `plates/FX_klein.png` | — | 转场 ≤ 6 帧 |
+
+竖屏（1.10）：每张底板和动态层都有 1080×1920 的 `_v` 版（同一套参数生成，只是雷达中心和十字标位置按竖屏摆），焦点组件横竖共用。
 
 网页里一律用 `libs/backgrounds/backgrounds.js`（`BGLIB.mount` / `BGLIB.animate`）挂背景板，演示和预览也一样。BG3 的焦点组件：`BGLIB.mount(section, 'BG3', base, { focus: [x, y, scale] })`，(x, y) 是主体中心，scale 1 约配 420px 宽的主体；焦点光晕就是这一屏的朱橙焦点，不再另放朱橙色块。
 
@@ -86,9 +106,9 @@
 | 部分 | 位置 | 内容 | 状态 |
 |---|---|---|---|
 | 图片 | `cards/images/` | 风格提示词 `styles.json` + 后期处理 + 风格样张；图片每期现生成 | ✅ 风格提示词，持续扩充 |
-| 排版 | `cards/layouts/` | 构图 + 槽位，由挖洞号 49 张卡的构图迁来（50 个，总览 `docs/previews/layouts/sheet.jpg`） | ✅ P3，持续扩充 |
+| 排版 | `cards/layouts/` | 构图 + 槽位：横屏由挖洞号 49 张卡的构图迁来（50 个）；竖屏 `L-V01–L-V08`（8 个，1.10）。总览 `docs/previews/layouts/sheet.jpg` | ✅ P3，持续扩充 |
 | 信息卡 | `cards/infocards/` | 承载信息的组件 × A/B 场景 × S–XL（`IC.render` + `IC.fit` + `IC.animate`） | ✅ P4：20 个，持续扩充 |
-| 配方 | `cards/recipes/` | 叙事功能 → 排版 + 信息卡 + 图片 + 动效（`recipes.json`，示例镜头由 `engine/shot.js` 挂出，网页 / MP4 / AE 同一份） | ✅ P6：58 条，持续扩充 |
+| 配方 | `cards/recipes/` | 叙事功能 → 排版 + 信息卡 + 图片 + 动效（`recipes.json`，示例镜头由 `engine/shot.js` 挂出，网页 / MP4 / AE 同一份） | ✅ P6：横屏 58 条 + 竖屏 8 条，持续扩充 |
 
 ### 6.1 图片：三类素材（1.7，用户确认）
 **不设品牌素材层，每期的图片都不一样。** 库里只放风格提示词和后期处理方法，每期按口播现生成，或用用户交来的图。**不得使用挖洞号的 SC-01、黑白雕塑或任何挖洞号素材。** **素材尽量透明底**：手持手机就是「手 + 手机」，不带桌面和环境。

@@ -1,0 +1,102 @@
+{
+  "id": "L-V03",
+  "name": "竖屏 · 步骤纵列",
+  "from": "白帽志新增（竖屏）",
+  "function": "步骤、流程（3–4 步），自上而下读",
+  "scene": [
+    "A",
+    "B"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "t1",
+      "type": "title",
+      "rect": [
+        64,
+        56,
+        952,
+        256
+      ],
+      "font_px": 112,
+      "need": "小节标题"
+    },
+    {
+      "id": "k1",
+      "type": "label",
+      "rect": [
+        64,
+        320,
+        600,
+        32
+      ],
+      "font_px": 22,
+      "need": "英文小标注（可省）",
+      "decor": true
+    },
+    {
+      "id": "c1",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        360,
+        872,
+        232
+      ],
+      "font_px": 56,
+      "need": "步骤卡 1：编号 + 名称 + 一句说明",
+      "subject": true,
+      "count": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        616,
+        872,
+        232
+      ],
+      "font_px": 56,
+      "need": "步骤卡 2",
+      "subject": true
+    },
+    {
+      "id": "c3",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        872,
+        872,
+        232
+      ],
+      "font_px": 56,
+      "need": "步骤卡 3（讲到的那张换 hot）",
+      "subject": true
+    },
+    {
+      "id": "c4",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        1128,
+        872,
+        232
+      ],
+      "font_px": 56,
+      "need": "步骤卡 4（3 步时省掉，前三张等分 360–1360 的高度）",
+      "subject": true
+    }
+  ],
+  "notes": "卡片宽 872（右沿 936）让开右侧按钮列；贴纸用步骤卡自带的 img（放卡片右侧）。"
+}

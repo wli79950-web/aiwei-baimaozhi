@@ -1,5 +1,16 @@
 # 更新记录
 
+## 1.18.0 · 2026-11-29 · 视觉系统 1.10：横屏、竖屏都能出
+用户要仓库既能做横屏也能做竖屏（2026-11-29 确认：竖屏单独成期；竖屏不留章节进度条区；字幕放在画面约 3/4 高处；竖屏字幕 56px，其余字号沿用横屏）。
+- **规格**（`tokens/brand.json` 1.10.0）：`spec.orientations` 加 `portrait` 1080×1920；`layout.portrait`：章节进度条区 0、内容从 y = 56 起、字幕底边 y = 1500（距底 420）字号 56、平台界面区（底部 380px + 右侧按钮列 x ≥ 952 / y 880–1540，不放文字）、XL 尺寸档 952×576；`background.portrait`：雷达中心 (540, 1040)、竖屏十字标位置。`gen_tokens.py` 生成 `--W` / `--H` 和 `html.fmt-portrait` 一组覆盖变量。`contrast_check.py` 17/17 通过（配色没变）。
+- **页面和渲染**：`base.css` / `motion.css` 的画布尺寸改用 `--W` / `--H`；`engine/shot.js`、`libs/screencast/screencast.js`、`cards/infocards/infocards.js` 的 SVG 尺寸按页面画布取；`tools/lib/shotpage.js` 按排版 `canvas` 给竖屏页面加 `fmt-portrait`，预览页画出平台界面区（`.ui-zone`）；新增 `engine/canvas.js`（`fitViewport`），`render.js` / `render_mb.js` / `render_alpha.js` / `shots_v2.js` 打开页面后按画布开视口。
+- **背景板库**：`make_backgrounds.js` 同时生成横屏和竖屏（`_v`）底板 + 动态层，焦点组件横竖共用；`BGLIB.mount` 在竖屏页面自动用 `_v` 版。横屏文件没有变化。
+- **排版库**：新增竖屏排版 `L-V01`–`L-V08`（封面钩子、英雄物件 + 标签、步骤纵列、上下对比、录屏 + 讲解卡、大数字、手机屏幕、反转大字）。`layout_lint.py` 支持竖屏规则（平台界面区不放文字、字幕区、利用率按平台界面区以上算、竖屏 XL），横屏 50 个排版的检查结果逐项不变；`test_layouts.py` 新增竖屏夹具 `L-T02` 和 11 项竖屏检查（连同 58 个正式排版共 110 项通过）；`layout_preview.js` 画竖屏线框。
+- **配方表** 1.3.0：新增 8 条竖屏配方（`"orientation": "portrait"`）。`cards_preview.js --portrait` 出竖屏预览 `sheet_v1.jpg`、`report_v.txt` 和手机模拟 `phone_v.jpg`（新增 `tools/lib/phonemock.js`：画面铺满手机 + 通用平台界面示意，灰色占位，不仿真实平台），并按文字本身的范围检查有没有文字进平台界面区。8/8 通过。
+- **AE 包**：`episode.json` 的 `orientation` 决定合成尺寸（竖屏 1080×1920）；排版方向和本期不一致时 `export_shots.js` 一开始就停；`build_ae.py` 竖屏查平台界面区文字、整帧图层按本期尺寸查；`ae_lib.jsx` 合成尺寸读 `SPEC.w / h`；`mock_ae_test.js` 按本期尺寸查主合成和章节进度条区 / 平台界面区。新增竖屏演示期 `ae/examples/demo_v/`（5 个镜头，含录屏）：模拟测试全部通过，还原对比平均差异 ≤ 0.31 色阶。横屏演示期重新打包，结果和以前一致。**都没有在真 AE 里运行过。**
+- BM01 的 `storyboard.js` / `render_mp4.js`（新一期的模板）视口按排版 `canvas` 取。
+- 文档：`CLAUDE.md`、`STYLE.md`（新增 4.1 竖屏）、`docs/rules/制作流程.md`、`AE包规范.md`、`素材与视觉系统.md`、`用户要求汇总.md`（7q）、`cards/layouts/README.md`、`cards/recipes/README.md`、`libs/backgrounds/README.md`、`ae/README.md`、`README.md`、`SETUP.md`。
+
 ## 1.17.0 · 2026-11-28 · 知识卡片库 1.2.0（58 条配方）与 BM01 实战沉淀
 - **新增 2 条配方**（`cards/recipes/recipes.json` v1.2.0、`recipes.md`、`docs/previews/cards/sheet_1–6.jpg`）：
   - `R-STEP3`（三步大卡片流转 · 配贴纸）：大号 `step` 步骤卡强制内嵌透明实物贴纸（`img`），杜绝大卡片只放小图标显得空洞；

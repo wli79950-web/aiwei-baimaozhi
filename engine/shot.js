@@ -29,6 +29,11 @@
   function add(frame, tag, cls, css, html) {
     var e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; frame.appendChild(e); return e;
   }
+  // 画布尺寸：读页面的 --W / --H（engine/tokens.css；竖屏页面 <html class="fmt-portrait"> 是 1080×1920），读不到按横屏 1920×1080
+  function canvasWH() {
+    try { var cs = getComputedStyle(document.documentElement), w = parseFloat(cs.getPropertyValue('--W')), h = parseFloat(cs.getPropertyValue('--H')); if (w > 0 && h > 0) return [w, h]; } catch (e) {}
+    return [1920, 1080];
+  }
 
   function mount(frame, spec, layout, opts) {
     var IC = g('IC'), BGLIB = g('BGLIB'), SC = g('SC'); opts = opts || {};
@@ -57,7 +62,7 @@
       e.src = (spec.ambBase || opts.imgBase || 'cards/images/samples/ambient/') + 'amb_' + a[0] + '.png'; reg(e, 'amb', 'amb' + (i + 1), 0, { name: a[0] });
     });
     if (spec.lines && spec.lines.length) {
-      var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'lines'); sv.setAttribute('width', 1920); sv.setAttribute('height', 1080);
+      var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('class', 'lines'); var WH = canvasWH(); sv.setAttribute('width', WH[0]); sv.setAttribute('height', WH[1]);
       sv.innerHTML = spec.lines.map(function (l) { var lc = l[4] === 'aux' ? 'aux' : l[4] ? 'hot' : ''; return '<line class="' + lc + '" x1="' + l[0] + '" y1="' + l[1] + '" x2="' + l[2] + '" y2="' + l[3] + '"/><circle class="' + lc + '" cx="' + l[0] + '" cy="' + l[1] + '" r="5"/>'; }).join('');
       frame.appendChild(sv); reg(sv, 'lines', 'lines', last + 0.15);
     }

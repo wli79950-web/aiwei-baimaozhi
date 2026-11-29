@@ -11,10 +11,10 @@
 @import "../node_modules/@fontsource/ibm-plex-mono/600.css";
 
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1920px;height:1080px;overflow:hidden;background:var(--char)}
+html,body{width:var(--W,1920px);height:var(--H,1080px);overflow:hidden;background:var(--char)}
 
 /* 画面：一个 section 一个镜头，加场景类 scene-A / scene-B */
-.frame{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+.frame{position:absolute;inset:0;width:var(--W,1920px);height:var(--H,1080px);overflow:hidden}
 .abs{position:absolute}
 
 /* 文字 */
@@ -48,11 +48,18 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--char)}
 
 /* 顶部章节进度条区（1.6）：画面顶部 76px（7%）留给章节进度条，由用户剪辑时放置；内容从 y = 104 开始。
    .chapter-zone 只在预览 / 检查页里画出这一条，正片和 AE 包里不放 */
-.chapter-zone{position:absolute;left:0;top:0;width:1920px;height:var(--chapter-h,76px);z-index:60;pointer-events:none;
+.chapter-zone{position:absolute;left:0;top:0;width:var(--W,1920px);height:var(--chapter-h,76px);z-index:60;pointer-events:none;
   background:repeating-linear-gradient(135deg,rgba(245,238,223,.06) 0 10px,transparent 10px 20px);border-bottom:1.5px dashed rgba(245,238,223,.28)}
 .chapter-zone::after{content:'CHAPTER BAR · 76PX · 剪辑时放置';position:absolute;left:64px;top:28px;font:500 18px/1 var(--f-mono);letter-spacing:.18em;color:var(--cream);opacity:.45}
 .scene-B .chapter-zone{background:repeating-linear-gradient(135deg,rgba(22,19,15,.05) 0 10px,transparent 10px 20px);border-bottom-color:rgba(22,19,15,.25)}
 .scene-B .chapter-zone::after{color:var(--char)}
+/* 竖屏（1.10）：不留章节进度条区；预览 / 检查页改画平台界面区 .ui-zone（底部 380px + 右侧按钮列，位置由 shotpage 按 brand.json → layout.portrait.platform_ui 写），正片和 AE 包里不放 */
+html.fmt-portrait .chapter-zone{display:none}
+.ui-zone{position:absolute;z-index:60;pointer-events:none;background:repeating-linear-gradient(135deg,rgba(245,238,223,.06) 0 10px,transparent 10px 20px);outline:1.5px dashed rgba(245,238,223,.28);outline-offset:-1.5px}
+.ui-zone::after{content:attr(data-label);position:absolute;left:24px;top:22px;font:500 18px/1 var(--f-mono);letter-spacing:.18em;color:var(--cream);opacity:.45;white-space:nowrap}
+.ui-zone.v::after{writing-mode:vertical-rl;left:50%;top:24px;transform:translateX(-50%)}
+.scene-B .ui-zone{background:repeating-linear-gradient(135deg,rgba(22,19,15,.05) 0 10px,transparent 10px 20px);outline-color:rgba(22,19,15,.25)}
+.scene-B .ui-zone::after{color:var(--char)}
 
 /* 图片三类（1.7）：类别 1 实物贴纸 .stk（写实，主体）· 类别 2 意象插画 .stk.diecut（SC02 模切贴纸，主体）· 类别 3 氛围装饰 .amb（不讲内容，只加质感）
    .amb：写实虚化道具，每屏 ≤ 3 个，不带朱橙，不抢焦点，不进章节进度条区；模糊 / 压暗在渲染时加（AE：高斯模糊 + 曝光），素材本身是清晰的透明 PNG */
@@ -65,7 +72,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:var(--char)}
 .bokeh{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(245,238,223,.16),rgba(245,238,223,0) 70%)}
 
 /* 背景动态层（libs/backgrounds/layers/*.svg），铺满画面 */
-.bg-layer{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;transform:translateZ(0)}
+.bg-layer{position:absolute;left:0;top:0;width:var(--W,1920px);height:var(--H,1080px);pointer-events:none;transform:translateZ(0)}
 /* translateZ(0)：背景层固定成独立合成层。否则上面的卡片动起来时，背景线稿会按不同的渲染历史重新栅格化，
    同一时间点乱序渲染差 1–8 个色阶（P4 自检实际踩到）。只给静态层用；会动的层由 BM.set 写行内 transform 覆盖。 */
 

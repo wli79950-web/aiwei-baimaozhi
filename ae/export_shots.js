@@ -16,6 +16,15 @@ const ASSETS = path.join(OUT, 'assets'), TMP = path.join(OUT, 'tmp'), RECON = pa
 [ASSETS, path.join(ASSETS, 'svg'), TMP, RECON].forEach(d => fs.mkdirSync(d, { recursive: true }));
 const BGNAME = { plate: '背景板', dots: '背景动态_点阵', marks: '背景动态_十字标', lines: '背景动态_雷达线', sweep: '背景动态_扫描扇区', 'focus-glow': '背景动态_焦点光晕', 'focus-rings': '背景动态_焦点刻度环', 'focus-ticks': '背景动态_焦点刻度' };
 const FOCUS_RES = 1500;   // 焦点组件栅格化边长（scale 最大 1.5 × 画布 1000）
+// 画布方向（1.10）：episode.json 写 "orientation": "portrait" 就是竖屏期（1080×1920），不写是横屏（1920×1080）；每个镜头的排版方向必须和本期一致
+const BRAND = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens/brand.json'), 'utf8'));
+const ORIENT = BRAND.spec.orientations || { landscape: { w: 1920, h: 1080 } }, ORI = EP.orientation || 'landscape';
+if (!ORIENT[ORI]) { console.log(`✗ episode.json 的 orientation「${ORI}」只能是 ${Object.keys(ORIENT).join(' / ')}`); process.exit(1); }
+const CW = ORIENT[ORI].w, CH = ORIENT[ORI].h, MX2 = 480;   // 抠图页四周各外扩 240（ae/lib/page_aex.js 的 M）
+
+// 先查方向：每个镜头的排版画布必须和本期一致，不一致直接停（不往下渲染）
+const MISMATCH = EP.shots.map((s, i) => { const c = shotPage.canvas(LAYOUT(s.layout)); return c[0] === CW && c[1] === CH ? null : `${s.id || 'S' + String(i + 1).padStart(2, '0')}：排版 ${s.layout} 是 ${c[0]}×${c[1]}`; }).filter(Boolean);
+if (MISMATCH.length) { console.log(`✗ 本期是${ORI === 'portrait' ? '竖屏' : '横屏'} ${CW}×${CH}（episode.json 的 orientation），这些镜头的排版方向不对（竖屏期只能用竖屏排版 L-V…，横屏期只能用横屏排版）：\n  - ` + MISMATCH.join('\n  - ')); process.exit(1); }
 
 (async () => {
   const b = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH } : {}), errs = [], shots = [], bgDone = {};
@@ -23,10 +32,10 @@ const FOCUS_RES = 1500;   // 焦点组件栅格化边长（scale 最大 1.5 × �
   for (const [si, s0] of EP.shots.entries()) {
     const spec = Object.assign({}, s0), name = (EP.prefix || EP.id) + '_' + (spec.id || 'S' + String(si + 1).padStart(2, '0'));
     if (spec.sc && spec.sc.spec && spec.sc.base == null) spec.sc = Object.assign({}, spec.sc, { base: path.relative(ROOT, EPDIR) + '/' });
-    const html = path.join(TMP, name + '.html');
-    fs.writeFileSync(html, shotPage(ROOT, spec, LAYOUT(spec.layout), {}));
+    const html = path.join(TMP, name + '.html'), LY = LAYOUT(spec.layout);
+    fs.writeFileSync(html, shotPage(ROOT, spec, LY, {}));
     // 1) 原画面（还原对比的基准）
-    const p0 = await b.newPage({ viewport: { width: 1920, height: 1080 } }), pe = [];
+    const p0 = await b.newPage({ viewport: { width: CW, height: CH } }), pe = [];
     p0.on('pageerror', e => pe.push(e.message));
     await p0.goto('file://' + html); await p0.evaluate(() => window.ready());
     const fit = await p0.evaluate(() => window.ERRS); fit.forEach(e => errs.push(name + '：' + e));
@@ -36,7 +45,7 @@ const FOCUS_RES = 1500;   // 焦点组件栅格化边长（scale 最大 1.5 × �
     const bgInfo = await p0.evaluate(() => ({ id: H.bg.id, focus: H.focus, layers: H.bg.els.map(e => ({ role: e.dataset.bg, src: e.getAttribute('src'), style: e.getAttribute('style') || '' })) }));
     await p0.close();
     // 2) 抠图页：画面外扩、2 倍像素
-    const p = await b.newPage({ viewport: { width: 2400, height: 1560 }, deviceScaleFactor: 2 });
+    const p = await b.newPage({ viewport: { width: CW + MX2, height: CH + MX2 }, deviceScaleFactor: 2 });
     p.on('pageerror', e => pe.push(e.message));
     await p.goto('file://' + html); await p.evaluate(() => window.ready());
     await p.evaluate(t => window.renderAt(t), T);
@@ -61,13 +70,13 @@ const FOCUS_RES = 1500;   // 焦点组件栅格化边长（scale 最大 1.5 × �
     const bg = { id: bgInfo.id, layers: [] };
     for (const L of bgInfo.layers) {
       const src = path.join(ROOT, L.src), base = path.basename(L.src), role = L.role;
-      if (role === 'plate') { fs.copyFileSync(src, path.join(ASSETS, base)); bg.layers.push({ name: '背景板_' + bgInfo.id, file: base, x: 0, y: 0, w: 1920, h: 1080 }); continue; }
+      if (role === 'plate') { fs.copyFileSync(src, path.join(ASSETS, base)); bg.layers.push({ name: '背景板_' + bgInfo.id, file: base, x: 0, y: 0, w: CW, h: CH }); continue; }
       const focus = /^focus-/.test(role), png = base.replace(/\.svg$/, '.png');
-      if (!bgDone[png]) { await rasterSvg(b, src, path.join(ASSETS, png), focus ? FOCUS_RES : 1920, focus ? FOCUS_RES : 1080); fs.copyFileSync(src, path.join(ASSETS, 'svg', base)); bgDone[png] = 1; }
+      if (!bgDone[png]) { await rasterSvg(b, src, path.join(ASSETS, png), focus ? FOCUS_RES : CW, focus ? FOCUS_RES : CH); fs.copyFileSync(src, path.join(ASSETS, 'svg', base)); bgDone[png] = 1; }
       if (focus) {
         const [fx, fy, fsc] = bgInfo.focus; const side = 1000 * (fsc || 1);
         bg.layers.push({ name: BGNAME[role] || '背景动态_' + role, file: png, x: fx - side / 2, y: fy - side / 2, w: side, h: side, spin: role === 'focus-ticks' ? 4 : 0, svg: 'svg/' + base });
-      } else bg.layers.push({ name: BGNAME[role] || '背景动态_' + role, file: png, x: 0, y: 0, w: 1920, h: 1080, svg: 'svg/' + base, spin: role === 'sweep' ? 'radar' : 0 });
+      } else bg.layers.push({ name: BGNAME[role] || '背景动态_' + role, file: png, x: 0, y: 0, w: CW, h: CH, svg: 'svg/' + base, spin: role === 'sweep' ? 'radar' : 0 });
     }
     const shot = { name, id: spec.id || name, layout: spec.layout, start: +start.toFixed(3), dur: spec.dur, settled: T, out: D.out, bg, units: D.units, sc, sub: spec.sub || null };
     shots.push(shot); start += spec.dur;
@@ -78,7 +87,7 @@ const FOCUS_RES = 1500;   // 焦点组件栅格化边长（scale 最大 1.5 × �
     const r = await recon(b, shot, orig, T); delete shot.scFrame;
     shot.recon = r; console.log(`${name}：${D.units.length} 个元素，${D.units.reduce((a, u) => a + u.nodes.length, 0)} 个 node，还原差异 ${r.mean.toFixed(2)} 色阶 / 明显不同像素 ${(r.bad * 100).toFixed(2)}%`);
   }
-  fs.writeFileSync(path.join(OUT, 'export.json'), JSON.stringify({ id: EP.id, title: EP.title, prefix: EP.prefix || EP.id, dur: +start.toFixed(3), shots, errs }, null, 1));
+  fs.writeFileSync(path.join(OUT, 'export.json'), JSON.stringify({ id: EP.id, title: EP.title, prefix: EP.prefix || EP.id, orientation: ORI, w: CW, h: CH, dur: +start.toFixed(3), shots, errs }, null, 1));
   await b.close();
   if (errs.length) { console.log('✗ 导出问题 ' + errs.length + ' 项：\n  - ' + errs.join('\n  - ')); process.exit(1); }
   console.log('✓ 导出完成 → ' + path.join(OUT, 'export.json'));
@@ -162,7 +171,7 @@ function reconSc(sc, shot, T, k) {
   const masks = sc.mask.map(m => `<div style="position:absolute;left:${m.r[0]}px;top:${m.r[1]}px;width:${m.r[2]}px;height:${m.r[3]}px;background:${m.fill}"></div>`).join('');
   const labs = sc.labels.filter(l => T >= l.at + 0.6 && (l.out == null || T < l.out)).map(l => `<img src="${url(l.png.file)}" style="position:absolute;left:${l.png.x}px;top:${l.png.y}px;width:${l.png.w}px;height:${l.png.h}px">`).join('');
   return `<div class="u"><img src="${url(sc.chrome.file)}" style="position:absolute;left:${sc.chrome.x}px;top:${sc.chrome.y}px;width:${sc.chrome.w}px;height:${sc.chrome.h}px">
-<div style="position:absolute;left:${sc.vx}px;top:${sc.vy}px;width:${sc.vw}px;height:${sc.vh}px;overflow:hidden;border-radius:${sc.radius}px"><div style="position:absolute;left:0;top:0;transform-origin:0 0;transform:translate(${cam.tx}px,${cam.ty}px) scale(${cam.s})">${frame}${masks}</div>${labs}</div><canvas id="c${k}" width="1920" height="1080"></canvas></div>`;
+<div style="position:absolute;left:${sc.vx}px;top:${sc.vy}px;width:${sc.vw}px;height:${sc.vh}px;overflow:hidden;border-radius:${sc.radius}px"><div style="position:absolute;left:0;top:0;transform-origin:0 0;transform:translate(${cam.tx}px,${cam.ty}px) scale(${cam.s})">${frame}${masks}</div>${labs}</div><canvas id="c${k}" width="${CW}" height="${CH}"></canvas></div>`;
 }
 
 // 用导出的图层拼回去：背景板 + 动态层 + 焦点（刻度按 settled 时刻的角度）+ 每个 unit（倾斜按 pivot 转）+ 文字（canvas 从基线画，和 AE 点文字同一个定位方式）
@@ -172,10 +181,10 @@ async function recon(b, shot, origPng, T) {
   const units = shot.units.map((u, k) => {
     if (u.kind === 'sc') return reconSc(u.sc, shot, T, k);
     const imgs = u.nodes.filter(n => n.png).map(n => `<img src="${url(n.png.file)}" style="position:absolute;left:${n.png.x}px;top:${n.png.y}px;width:${n.png.w}px;height:${n.png.h}px">`).join('');
-    return `<div class="u" style="transform-origin:${u.pivot[0]}px ${u.pivot[1]}px;rotate:${u.tilt}deg">${imgs}<canvas id="c${k}" width="1920" height="1080"></canvas></div>`;
+    return `<div class="u" style="transform-origin:${u.pivot[0]}px ${u.pivot[1]}px;rotate:${u.tilt}deg">${imgs}<canvas id="c${k}" width="${CW}" height="${CH}"></canvas></div>`;
   }).join('');
   const html = `<!doctype html><html><head><meta charset="utf-8"><base href="file://${ROOT}/"><link rel="stylesheet" href="engine/tokens.css"><link rel="stylesheet" href="engine/base.css">
-<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}.u{position:absolute;inset:0}.u canvas{position:absolute;left:0;top:0}#o{display:none}</style></head><body>${layers}${units}
+<style>html,body{margin:0;width:${CW}px;height:${CH}px;overflow:hidden;background:#000}.u{position:absolute;inset:0}.u canvas{position:absolute;left:0;top:0}#o{display:none}</style></head><body>${layers}${units}
 <script>
 const FACES=${JSON.stringify(FACES.map(f => ({ ps: f.ps, family: f.family, weight: f.weight })))}, U=${JSON.stringify(shot.units.map(u => u.kind === 'sc' ? u.sc.labels.filter(l => T >= l.at + 0.6 && (l.out == null || T < l.out)).flatMap(l => l.texts.map(t => Object.assign({}, t, { x: t.x + u.sc.vx, y: t.y + u.sc.vy }))) : u.nodes.flatMap(n => n.texts)))};
 const face = ps => FACES.find(f => f.ps === ps) || FACES[0];
@@ -194,24 +203,24 @@ window.draw = async () => {
 };
 </script></body></html>`;
   const f = path.join(TMP, shot.name + '_recon.html'); fs.writeFileSync(f, html);
-  const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+  const p = await b.newPage({ viewport: { width: CW, height: CH } });
   await p.goto('file://' + f); await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));
   await p.evaluate(() => window.draw()); await p.waitForTimeout(80);
   const rec = path.join(TMP, shot.name + '_recon.png'); await p.screenshot({ path: rec });
   // 比较 + 出对比图（左原画面 · 中还原 · 右差异）
-  const cmp = await p.evaluate(async ([a, c]) => {
+  const cmp = await p.evaluate(async ([a, c, W, H]) => {
     const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
-    const [A, C] = await Promise.all([load(a), load(c)]), cv = document.createElement('canvas'); cv.width = 1920; cv.height = 1080;
-    const x = cv.getContext('2d'); x.drawImage(A, 0, 0); const da = x.getImageData(0, 0, 1920, 1080).data; x.drawImage(C, 0, 0); const dc = x.getImageData(0, 0, 1920, 1080).data;
-    const out = x.createImageData(1920, 1080); let sum = 0, bad = 0;
+    const [A, C] = await Promise.all([load(a), load(c)]), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const x = cv.getContext('2d'); x.drawImage(A, 0, 0); const da = x.getImageData(0, 0, W, H).data; x.drawImage(C, 0, 0); const dc = x.getImageData(0, 0, W, H).data;
+    const out = x.createImageData(W, H); let sum = 0, bad = 0;
     for (let i = 0; i < da.length; i += 4) { const d = (Math.abs(da[i] - dc[i]) + Math.abs(da[i + 1] - dc[i + 1]) + Math.abs(da[i + 2] - dc[i + 2])) / 3; sum += d; if (d > 40) bad++;
       const v = Math.min(255, d * 4); out.data[i] = v; out.data[i + 1] = v * 0.45; out.data[i + 2] = 0; out.data[i + 3] = 255; }
     x.putImageData(out, 0, 0); const diff = cv.toDataURL('image/png');
-    const big = document.createElement('canvas'); big.width = 1920 * 3 / 2; big.height = 1080 / 2 + 40; const g = big.getContext('2d'); g.fillStyle = '#111'; g.fillRect(0, 0, big.width, big.height);
-    const Dimg = await load(diff); g.drawImage(A, 0, 40, 960, 540); g.drawImage(C, 960, 40, 960, 540); g.drawImage(Dimg, 1920, 40, 960, 540);
-    g.fillStyle = '#eee'; g.font = '22px sans-serif'; g.fillText('原画面（网页）', 16, 28); g.fillText('用导出的图层拼回去（AE 同一套位置）', 976, 28); g.fillText('差异（越亮越不同）', 1936, 28);
+    const big = document.createElement('canvas'); big.width = W * 3 / 2; big.height = H / 2 + 40; const g = big.getContext('2d'); g.fillStyle = '#111'; g.fillRect(0, 0, big.width, big.height);
+    const Dimg = await load(diff); g.drawImage(A, 0, 40, W / 2, H / 2); g.drawImage(C, W / 2, 40, W / 2, H / 2); g.drawImage(Dimg, W, 40, W / 2, H / 2);
+    g.fillStyle = '#eee'; g.font = '22px sans-serif'; g.fillText('原画面（网页）', 16, 28); g.fillText(W > H ? '用导出的图层拼回去（AE 同一套位置）' : '导出图层拼回', W / 2 + 16, 28); g.fillText(W > H ? '差异（越亮越不同）' : '差异', W + 16, 28);
     return { mean: sum / (da.length / 4), bad: bad / (da.length / 4), jpg: big.toDataURL('image/jpeg', 0.85) };
-  }, [origPng, rec].map(f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64')));
+  }, [...[origPng, rec].map(f => 'data:image/png;base64,' + fs.readFileSync(f).toString('base64')), CW, CH]);
   fs.writeFileSync(path.join(RECON, shot.name + '.jpg'), Buffer.from(cmp.jpg.split(',')[1], 'base64'));
   await p.close();
   return { mean: cmp.mean, bad: cmp.bad };

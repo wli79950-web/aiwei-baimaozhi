@@ -72,7 +72,8 @@ async function captureShotFrames(browser, task) {
   const htmlPath = path.join(TMP_HTML, `${s.id}.html`);
   fs.writeFileSync(htmlPath, html, 'utf8');
 
-  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const [VW, VH] = shotPage.canvas(LAYOUT(spec.layout));   // 横屏 1920×1080；竖屏排版 1080×1920（1.10）
+  const page = await browser.newPage({ viewport: { width: VW, height: VH } });
   const pageErrs = [];
   page.on('pageerror', e => pageErrs.push(e.message));
   await page.goto(pathToFileURL(htmlPath).href);

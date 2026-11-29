@@ -36,7 +36,7 @@ r = run(GOOD)
 ok(not r['errors'], f'L-T01 应全部通过，实际 {r["errors"]}')
 ok(r['stats']['subject'] >= 0.45 and r['stats']['content'] >= 0.70, f'利用率 {r["stats"]}')
 P = copy.deepcopy(GOOD); P['canvas'] = [1080, 1920]
-ok(any('只出横屏' in e for e in run(P, '竖屏')['errors']), '竖屏 canvas 应报错（本仓库只出横屏）')
+ok(any('超出页边距' in e for e in run(P, 'L-T01')['errors']), '横屏排版直接改成竖屏画布，槽位应超出页边距')
 
 print('2. 每条规则都能拦住')
 expect('标题字号', lambda L: slot(L, 't1').update(font_px=96), '标题字号')
@@ -80,6 +80,30 @@ for s in L['slots']:
     if s['id'] in ('c1', 'c2', 'c3'): s.pop('subject')
 r = run(L); ok(not r['errors'] and r['stats']['subject'] >= 0.45, f'用 group 当主体应通过：{r["errors"]} {r["stats"]}')
 ok(not any('重叠' in w for w in r['warnings'] if 'g1' in w), f'组和组内槽位重叠不该提醒：{r["warnings"]}')
+
+print('2b. 竖屏规则（1.10）')
+GOODV = json.load(open(os.path.join(ROOT, 'tools/fixtures/layouts/L-T02.json'), encoding='utf-8'))
+
+
+def expectv(desc, mutate, needle):
+    L = copy.deepcopy(GOODV); mutate(L); r = run(L, 'L-T02')
+    ok(any(needle in e for e in r['errors']), f'竖屏 {desc}：应报「{needle}」，实际 {r["errors"]}')
+
+
+r = run(GOODV, 'L-T02')
+ok(not r['errors'], f'L-T02 应全部通过，实际 {r["errors"]}')
+ok(r['stats']['orientation'] == 'portrait', f'L-T02 应识别为竖屏：{r["stats"]}')
+ok(r['stats']['subtitle_zone'] == [64, 1410, 952, 90], f'竖屏字幕区应为 [64, 1410, 952, 90]（底边 y = 1500，字号 56），实际 {r["stats"]["subtitle_zone"]}')
+ok(r['stats']['subject'] >= 0.45 and r['stats']['content'] >= 0.70, f'竖屏利用率 {r["stats"]}')
+ok(not any('平台界面区' in e for e in r['errors']), '贴纸进右侧按钮列不该报错')
+expectv('文字进底部平台界面区', lambda L: L['slots'].append({'id': 'l9', 'type': 'label', 'rect': [64, 1560, 600, 64], 'font_px': 52, 'need': 'x'}), '平台界面区（bottom')
+expectv('卡片压右侧按钮列', lambda L: slot(L, 'c2').update(rect=[64, 696, 952, 320]), '平台界面区（right')
+expectv('压竖屏字幕区', lambda L: slot(L, 'c3').update(rect=[64, 1040, 872, 400]), '字幕安全区')
+expectv('超出顶部页边距', lambda L: slot(L, 't1').update(rect=[64, 40, 952, 232]), '超出页边距')
+expectv('竖屏 XL 尺寸档', lambda L: slot(L, 'c1').update(size='XL', rect=[64, 352, 1104, 576]), 'size XL 应为 952×576')
+L = copy.deepcopy(GOODV); slot(L, 'c1').update(size='XL', rect=[64, 352, 952, 576]); [L['slots'].remove(slot(L, x)) for x in ('c2', 'c3', 'm2')]
+r = run(L, 'L-T02'); ok(not any('size' in e for e in r['errors']), f'竖屏 XL = 952×576 应通过尺寸档检查：{r["errors"]}')
+expectv('其他画布尺寸', lambda L: L.update(canvas=[720, 1280]), 'canvas 只能是')
 
 print('3. 正式排版 cards/layouts/')
 d = os.path.join(ROOT, 'cards/layouts')

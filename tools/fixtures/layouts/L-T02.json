@@ -1,0 +1,17 @@
+{
+  "id": "L-T02",
+  "name": "测试用 · 竖屏三层卡",
+  "from": "测试夹具（不是正式排版，不进 cards/layouts/）",
+  "function": "layout_lint 竖屏规则自检用的合格样例",
+  "scene": ["A", "B"],
+  "canvas": [1080, 1920],
+  "slots": [
+    { "id": "t1", "type": "title", "rect": [64, 56, 952, 232], "font_px": 112, "need": "标题（两行）" },
+    { "id": "k1", "type": "label", "rect": [64, 304, 600, 32], "decor": true, "font_px": 22, "need": "英文小标注（可省）" },
+    { "id": "c1", "type": "card", "size": "custom", "rect": [64, 352, 952, 320], "font_px": 56, "subject": true, "need": "卡 1" },
+    { "id": "c2", "type": "card", "size": "custom", "rect": [64, 696, 872, 320], "font_px": 56, "subject": true, "need": "卡 2（右边让开按钮列）" },
+    { "id": "c3", "type": "card", "size": "custom", "rect": [64, 1040, 872, 336], "font_px": 56, "subject": true, "need": "卡 3" },
+    { "id": "m1", "type": "media", "rect": [760, 312, 240, 240], "over": ["c1"], "need": "贴纸：卡 1 的物件" },
+    { "id": "m2", "type": "media", "rect": [720, 1064, 280, 280], "over": ["c3"], "need": "贴纸：卡 3 的物件（贴纸可以进按钮列）" }
+  ]
+}

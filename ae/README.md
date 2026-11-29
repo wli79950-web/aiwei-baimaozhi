@@ -8,6 +8,7 @@ cd ae && npm i && cd ..
 
 ```bash
 python3 ae/build_ae.py ae/examples/demo
+python3 ae/build_ae.py ae/examples/demo_v     # 竖屏演示
 ```
 
 第一条只需跑一次（装模拟测试要用的 acorn）。演示包需要的录屏原片先用 `node tools/make_demo_recording.js` 生成。产物在 `<期目录>/build/<前缀>_AE重建包/` 和同名 `.zip`（`build/` 不进 git）。
@@ -41,11 +42,12 @@ python3 ae/build_ae.py ae/examples/demo
 | `mock_ae_test.js` | 模拟 AE 对象模型测试（用户 AE 24.6.2 的探测报告 + 官方文档副本） |
 | `README_AE包模板.txt` | 包里的 README |
 | `examples/demo/` | 演示期：5 个配方镜头 + 1 个录屏镜头 |
+| `examples/demo_v/` | 竖屏演示期（1.10）：4 个竖屏配方镜头 + 1 个录屏镜头 |
 | `probe/AE_probe_24.6.2.txt` | 用户 AE 24.6.2 的接口探测报告，核对属性名以它为准 |
 | `aedocs/` | 官方脚本文档副本（不进 git：`git clone https://github.com/docsforadobe/after-effects-scripting-guide.git ae/aedocs`） |
 
 ## AE 里的图层结构
-- 镜头合成（1920×1080，60fps）从下往上：`背景板_BG3` → `背景动态_点阵 / 十字标 / 焦点光晕 / 焦点刻度环 / 焦点刻度`（刻度每秒转 4°）→ 画面元素 → 录屏窗口 → 字幕。
+- 镜头合成（横屏 1920×1080；竖屏期 1080×1920，`episode.json` 写 `"orientation": "portrait"`；60fps）从下往上：`背景板_BG3` → `背景动态_点阵 / 十字标 / 焦点光晕 / 焦点刻度环 / 焦点刻度`（刻度每秒转 4°）→ 画面元素 → 录屏窗口 → 字幕。
 - 画面元素：单部件的（贴纸、文字标签、装饰小字）直接放在镜头合成里；多部件的（信息卡、图解、引线标注）或倾斜的放进「部件预合成」，预合成图层的锚点 = 倾斜中心。
 - 部件：PNG 是主层，文字层挂在主层下面（父子关系），透明度用表达式跟主层；子部件的主层挂在父部件的主层下面。父子关系全部挂好之后才加关键帧。
 - 入场：`rise` / `drop` / `unfold` / `underline` / `blockSweep` 直接调 BMAE；`maskUp` 用一个矩形形状层做轨道遮罩（遮罩层自动隐藏）；`countUp` 用滑块控制 + 源文本表达式（只对纯整数，千分位保留）。统一退场 `out` → `BMAE.sink`。

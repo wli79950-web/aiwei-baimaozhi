@@ -4,12 +4,15 @@
  *   unit（镜头运行时登记的每个画面元素）→ 若干 node：unit 本身 + 卡片里每个会单独入场的元素（data-role）
  *   每个 node = 一张透明 PNG（它自己的底卡 / 描边 / 图标 / 图片，文字抠掉，子 node 藏掉）+ 若干 AE 文字层
  *   文字层：一段文字一层，逐字记录实际渲染的字体（按字体覆盖表判断回退）、字号、颜色、字距，基线坐标
- * 坐标一律是 1920×1080 画面坐标；倾斜（CSS rotate）先去掉再量，AE 里由预合成图层转回去。
+ * 坐标一律是画面坐标（横屏 1920×1080 / 竖屏 1080×1920）；倾斜（CSS rotate）先去掉再量，AE 里由预合成图层转回去。
  * 抠图时画面外扩 M px（画面边上的投影、出血不被截断）。
  */
 window.AEX = (function () {
   'use strict';
   var M = 240, PAD = 120, FACES = [], cv = null, ASC = {};
+  // 画布：读页面的 --W / --H（横屏 1920×1080；竖屏页面 <html class="fmt-portrait"> 是 1080×1920）
+  var CW = 1920, CH = 1080;
+  (function () { var cs = getComputedStyle(document.documentElement), w = parseFloat(cs.getPropertyValue('--W')), h = parseFloat(cs.getPropertyValue('--H')); if (w > 0 && h > 0) { CW = w; CH = h; } })();
   var GRAPHIC_FX = { blockSweep: 1, underline: 1 };          // 只动底色 / 线条，里面的字不跟着动
   var ROLE_CN = { decor: '装饰字', line: '行', text: '文字', tline: '行', msg: '消息', stk: '贴纸', row: '行', pill: '胶囊', mk: '标记', box: '框', rule: '色条', bar: '进度', hl: '色块', num: '数字' };
   var KIND_CN = { ic: '卡', title: '标题', img: '贴纸', photo: '图片', lab: '文字', deco: '装饰字', amb: '氛围', bokeh: '氛围_光斑', lines: '引线', co: '标注', box: '底卡', sub: '字幕', todo: '待补', sc: '录屏' };
@@ -55,7 +58,7 @@ window.AEX = (function () {
   // ---------- 抠图模式：画面外扩 M，背景透明 ----------
   function captureMode() {
     var st = document.createElement('style'); st.id = 'aex-mode';
-    st.textContent = 'html,body{width:' + (1920 + 2 * M) + 'px!important;height:' + (1080 + 2 * M) + 'px!important;background:transparent!important}' +
+    st.textContent = 'html,body{width:' + (CW + 2 * M) + 'px!important;height:' + (CH + 2 * M) + 'px!important;background:transparent!important}' +
       '.frame{left:' + M + 'px!important;top:' + M + 'px!important;right:auto!important;bottom:auto!important;overflow:visible!important;background:transparent!important}';
     document.head.appendChild(st);
   }
@@ -172,7 +175,7 @@ window.AEX = (function () {
         if (!rs.length) { n.clip = null; return; }
         var x0 = Math.min.apply(null, rs.map(function (R) { return R.left; })) - PAD, y0 = Math.min.apply(null, rs.map(function (R) { return R.top; })) - PAD;
         var x1 = Math.max.apply(null, rs.map(function (R) { return R.right; })) + PAD, y1 = Math.max.apply(null, rs.map(function (R) { return R.bottom; })) + PAD;
-        x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(1920 + 2 * M, Math.ceil(x1)); y1 = Math.min(1080 + 2 * M, Math.ceil(y1));
+        x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(CW + 2 * M, Math.ceil(x1)); y1 = Math.min(CH + 2 * M, Math.ceil(y1));
         n.clip = x1 > x0 && y1 > y0 ? { x: x0, y: y0, width: x1 - x0, height: y1 - y0 } : null;
       });
       var rb = box(root), z = parseInt(cs.zIndex, 10) || 0;
@@ -200,8 +203,8 @@ window.AEX = (function () {
     el.dataset.aexn = id; var errs = [];
     var texts = textsOf([el], function () { return id; }, errs).map(function (t) { delete t.node; return t; });
     var R = el.getBoundingClientRect();
-    var x0 = Math.max(0, Math.floor(R.left - PAD)), y0 = Math.max(0, Math.floor(R.top - PAD)), x1 = Math.min(1920 + 2 * M, Math.ceil(R.right + PAD)), y1 = Math.min(1080 + 2 * M, Math.ceil(R.bottom + PAD));
+    var x0 = Math.max(0, Math.floor(R.left - PAD)), y0 = Math.max(0, Math.floor(R.top - PAD)), x1 = Math.min(CW + 2 * M, Math.ceil(R.right + PAD)), y1 = Math.min(CH + 2 * M, Math.ceil(R.bottom + PAD));
     return { texts: texts, clip: { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, box: box(el).map(r1), errs: errs };
   }
-  return { describe: describe, isolate: isolate, restore: restore, single: single, box: box, M: M };
+  return { describe: describe, isolate: isolate, restore: restore, single: single, box: box, M: M, W: CW, H: CH };
 })();
