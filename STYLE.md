@@ -1,4 +1,4 @@
-# 艾唯白帽志 · 视觉系统 1.10
+# 艾唯白帽志 · 视觉系统 1.11
 
 所有数值以 `tokens/brand.json` 为准（本文件是说明）。网页用 `engine/tokens.css`（由 `tools/gen_tokens.py` 生成）+ `engine/base.css`。
 预览：`docs/previews/`（`sheet_palette.jpg` 配色、`sheet_backgrounds.jpg` 背景板、`sheet_stickers.jpg` 陶瓷贴纸样张（1.4 起停用，仅作历史参考）、`demo_F1–F4.jpg` 演示关键帧、`phone_demo.jpg` 手机竖屏模拟）；竖屏配方预览和手机模拟在 `docs/previews/cards/sheet_v1.jpg`、`phone_v.jpg`。各图片风格的样张预览在 `docs/previews/styles/`；`toy` / `tone` 样张和演示帧 F5 / F6 在提交 `adbbc35`（`main` 历史中）。
@@ -71,7 +71,7 @@
 - 不做：HUD、时间码、编号角标、（章节进度条以外的）进度条、手持晃动。装饰小字层依附在物件上，不算 HUD。
 
 ### 4.1 竖屏 1080×1920（1.10，用户确认）
-竖屏**单独成期**：`episode.json` 写 `"orientation": "portrait"`，镜头只能用竖屏排版（`cards/layouts/L-V…`，`"canvas": [1080, 1920]`）；横竖不混在一期里。色板、字体、信息卡、背景板风格、动效、图片三类、丰富度规则和横屏完全一样，只有下面这些版式参数不同（`brand.json` → `layout.portrait`、`background.portrait`）：
+竖屏**单独成期**：`episode.json` 写 `"orientation": "portrait"`，镜头只能用竖屏知识卡片（**`cards_v/`**：竖屏排版 `cards_v/layouts/L-V…`，`"canvas": [1080, 1920]`；竖屏配方 `cards_v/recipes/`）；横竖不混在一期里。横竖知识卡片分开放，**只有信息卡库 `cards/infocards/` 共用**。色板、字体、信息卡、背景板风格、动效、图片三类、丰富度规则和横屏完全一样，只有下面这些版式参数不同（`brand.json` → `layout.portrait`、`background.portrait`）：
 
 | 项 | 横屏 | 竖屏 |
 |---|---|---|
@@ -85,8 +85,17 @@
 | 背景板 | `BG3_bench_plate.png`… | 同一套，文件名加 `_v`（`BG3_bench_plate_v.png`、`BG3_dots_v.svg`……）；焦点组件横竖共用 |
 
 - 网页：页面 `<html class="fmt-portrait">`（`tools/lib/shotpage.js` 按排版的 `canvas` 自动加），`engine/tokens.css` 里的 `--W` / `--H` / `--sub-bottom` / `--t-subtitle` / `--chapter-h` 跟着换；`BGLIB.mount` 自动用 `_v` 背景板；渲染脚本用 `engine/canvas.js` 按页面尺寸开视口。
-- 检查：`python3 tools/layout_lint.py`（竖屏规则一起查）、`node tools/cards_preview.js --portrait`（配方预览 + 手机模拟 `docs/previews/cards/phone_v.jpg`）、`python3 ae/build_ae.py`（竖屏期查平台界面区文字）。
+- 检查：`python3 tools/layout_lint.py`（竖屏规则一起查）、`node tools/cards_preview.js --portrait`（配方预览 + 手机模拟 `docs/previews/cards_v/phone.jpg`）、`python3 ae/build_ae.py`（竖屏期查平台界面区文字）。
 - 手机模拟：横屏成片是「手机竖着拿看横屏」；竖屏成片是「画面铺满手机 + 平台界面示意」（`tools/lib/phonemock.js`），交付竖屏关键帧时附这一张。
+
+### 4.2 竖屏专属表达：动态字体 + 营销模型（1.11，用户确认方向）
+竖屏短视频更适合「一句话 + 一个模型」的商业化表达：口播里的关键句逐词弹出，抽象结论变成公式、漏斗、四象限、飞轮、柱状对比，图形自己会变（长出来、滑过去），关键词用大小和一处朱橙强调。参考方向是用户给的 TikTok 博主 Brandon Marketing 的手法（动态字体、营销模型、图形变换、关键词强调）；**只借手法，不搬他的配色、字体和版式**，仍然是白帽志的炭黑 + 朱橙 + 克莱因蓝、得意黑 / MiSans。
+- **竖屏专属排版**（`cards_v/layouts/`）：`L-V09` 动态大字 · `L-V10` 公式竖排 · `L-V11` 漏斗 · `L-V12` 四象限 · `L-V13` 飞轮 · `L-V14` 柱状对比。
+- **新信息卡**（放在共用库 `cards/infocards/`，横屏也能用）：`kinetic` 动态大字 · `formula` 公式 · `funnel` 漏斗 · `matrix` 四象限 · `cycle` 飞轮 · `bars` 柱状对比。
+- **动态字体**：`kinetic` 逐词 `pop`，每个词的出现时间写进 `times`，和口播逐字对齐。`**词**` 放大不变色，`{{词}}` 放大 + 重点色，`[[词]]` 色块扫入，`~~词~~` 变灰划掉。
+- **关键词强调**：大小优先，颜色只给一处。一屏仍然只有一个朱橙焦点：`{{ }}` 和 `[[ ]]` 只用一处，其余关键词用 `**放大**`。
+- **图形变换**：用 1.11 新预设——`pop`（从 60% 弹到 100%，落定回弹 2%）、`growUp`（自下而上长出）、`slide`（滑入 / 移位，可带 dx、dy，例如四象限里的点从一格滑到另一格）。网页和 AE 同一条曲线（`tools/test_motion.js` 逐帧比对）。
+- 示例和预览：`cards_v/recipes/`、`docs/previews/cards_v/`；AE 演示 `ae/examples/demo_v/`（S06–S11）。
 
 ## 5. 背景板库（`libs/backgrounds/`，由 `node tools/make_backgrounds.js` 生成）
 | 编号 | 底板（单独图片） | 动态层（透明 SVG） | 场景 |
@@ -106,8 +115,8 @@
 | 部分 | 位置 | 内容 | 状态 |
 |---|---|---|---|
 | 图片 | `cards/images/` | 风格提示词 `styles.json` + 后期处理 + 风格样张；图片每期现生成 | ✅ 风格提示词，持续扩充 |
-| 排版 | `cards/layouts/` | 构图 + 槽位：横屏由挖洞号 49 张卡的构图迁来（50 个）；竖屏 `L-V01–L-V08`（8 个，1.10）。总览 `docs/previews/layouts/sheet.jpg`（横屏）/ `sheet_v.jpg`（竖屏） | ✅ P3，持续扩充 |
-| 信息卡 | `cards/infocards/` | 承载信息的组件 × A/B 场景 × S–XL（`IC.render` + `IC.fit` + `IC.animate`）；**横竖屏共用同一套**，只有竖屏的 XL 是 952×576 | ✅ P4：20 个，持续扩充 |
+| 排版 | `cards/layouts/` | 构图 + 槽位：横屏由挖洞号 49 张卡的构图迁来（50 个），总览 `docs/previews/layouts/sheet.jpg`。竖屏排版在单独的 `cards_v/layouts/`（14 个，见 4.2） | ✅ P3，持续扩充 |
+| 信息卡 | `cards/infocards/` | 承载信息的组件 × A/B 场景 × S–XL（`IC.render` + `IC.fit` + `IC.animate`）；**横竖屏共用同一套**，只有竖屏的 XL 是 952×576 | ✅ P4：20 个 + 1.8 图解 8 个 + 1.11 动态字体 / 营销模型 6 个，持续扩充 |
 | 配方 | `cards/recipes/` | 叙事功能 → 排版 + 信息卡 + 图片 + 动效（`recipes.json`，示例镜头由 `engine/shot.js` 挂出，网页 / MP4 / AE 同一份） | ✅ P6：横屏 58 条 + 竖屏 8 条，持续扩充 |
 
 ### 6.1 图片：三类素材（1.7，用户确认）
@@ -153,7 +162,7 @@
 - 所有动画是时间（秒）的纯函数，可逐帧、乱序确定性渲染；网页（`BM`）和 AE（`BMAE`，`ae/motion_ae.jsx`）用同一组数值、同一条贝塞尔曲线。
 - 性格：**精准、克制**。入场快进慢停 0.4–0.7s；贴纸落定回弹 2%（上限 3%）；不做手持晃动，镜头静止或每秒慢推 0.4%。
 - 缓动：`out`（默认入场）、`outExpo`（大字 / 色块）、`inOut`（画线 / 转场）、`in`（退场 / 冲镜）、`settle`（贴纸落定）、`linear`（旋转 / 慢推）。
-- 预设：入场 `rise` `maskUp` `drop` `unfold`；强调 `underline` `blockSweep` `countUp` `ringDraw`；退场 `sink` `maskDown`；转场 `flash`（≤ 6 帧）`fieldWipe` `radarSweep` `stickerPush`；常驻 / 镜头 `sweepSpin` `slowPush` `hold`。完整说明和 AE 写法见 `engine/motion/README.md`，样片 `docs/previews/motion/motion_demo.mp4`。
+- 预设：入场 `rise` `maskUp` `drop` `unfold` `pop` `growUp` `slide`（后三个 1.11 新增，见 4.2）；强调 `underline` `blockSweep` `countUp` `ringDraw`；退场 `sink` `maskDown`；转场 `flash`（≤ 6 帧）`fieldWipe` `radarSweep` `stickerPush`；常驻 / 镜头 `sweepSpin` `slowPush` `hold`。完整说明和 AE 写法见 `engine/motion/README.md`，样片 `docs/previews/motion/motion_demo.mp4`。
 - 签名动效：雷达圈描线 + 扇区常驻旋转、雷达扫掠转场、朱橙闪切、遮罩逐行上移、朱橙色块扫入、白帽 / 贴纸冲镜。
 - 逐帧渲染的页面不用 `will-change`、CSS transition / animation、`Date`、随机数。
 

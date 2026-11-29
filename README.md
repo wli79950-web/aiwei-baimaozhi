@@ -20,7 +20,8 @@
 | `libs/icons/` | 线性图标库（Lucide 子集，ISC 许可）：`node tools/make_icons.js` 生成 `icons.js` |
 | `cards/` | **知识卡片板块** = 图片 + 排版 + 信息卡（见 `cards/README.md`） |
 | `cards/images/` | 图片：风格提示词 `styles.json`（写实 `real` 为核心、动漫 `anime` 为辅，另有 SC02、tone、device、flat……持续扩充）；图片每期现生成，抠图后过 `tools/grade.py` 统一调色 |
-| `cards/layouts/` | 排版（P3）：由挖洞号 49 张卡的构图迁来，横屏 50 个 + 竖屏 8 个（`L-V…`）`layout.json` + 线框预览，只含构图和槽位，持续扩充 |
+| `cards/layouts/` | 排版（P3）：由挖洞号 49 张卡的构图迁来，横屏 50 个 `layout.json` + 线框预览，只含构图和槽位，持续扩充 |
+| `cards_v/` | 竖屏知识卡片（1.10）：竖屏排版 `layouts/`（14 个）+ 竖屏配方 `recipes/`（14 条）；信息卡和横屏共用 `cards/infocards/` |
 | `cards/infocards/` | 信息卡（P4），持续扩充 |
 | `cards/recipes/` | 配方（P6）：叙事功能 → 排版 + 信息卡 + 图片 + 动效，`recipes.json` 横屏 58 条 + 竖屏 8 条；每条的示例镜头就是预览 |
 | `libs/screencast/` | 录屏组件（P4）：窗口、推镜、标注、光标、打码、联动 |

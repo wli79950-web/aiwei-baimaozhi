@@ -10,7 +10,7 @@
 
 ## 规格与流程
 - **横屏 1920×1080**（默认）或 **竖屏 1080×1920**（视觉系统 1.10），60fps，MP4；时长与口播严格一致，逐句逐字卡点；成片直接可用，多段必须合成一条。
-- **竖屏单独成期**：`episode.json` 写 `"orientation": "portrait"`，镜头只用竖屏排版（`cards/layouts/L-V…`）；一期里横竖不混。竖屏的版式差异见 `STYLE.md` 4.1。
+- **竖屏单独成期**：`episode.json` 写 `"orientation": "portrait"`，镜头只用竖屏知识卡片（`cards_v/`：竖屏排版 + 竖屏配方）；一期里横竖不混。**横竖知识卡片分开，只有信息卡库 `cards/infocards/` 共用**（竖屏沉淀的新信息卡也放进共用库）。竖屏的版式差异见 `STYLE.md` 4.1。
 - 顺序：**剪辑思路 + 生图清单 → 分镜图 + AE 包 → 渲染**。拿到完整脚本后先交一份汇报（整期理解、逐段怎么讲、哪里抽象要上屏演示、重点与待拍板处），附按「契合口播范围内的最大量」规划的生图清单，用户确认一次再往下做。用户说「直接做」则跳过。细则见 `docs/rules/制作流程.md`。
 - 渲染前先给用户看分镜图并确认，同时交付 AE 重建包（zip）。
 - 局部修改只重渲受影响片段；MP4 与 AE 脚本同步更新。风格 / 版式大改先出关键帧确认。
@@ -31,7 +31,7 @@
 - 不要背景音乐，只留对准画面事件的音效。
 
 ## 视觉系统与素材
-- 镜头一律由库搭出来：**知识卡片板块 `cards/`**（图片 `cards/images/` + 排版 `cards/layouts/` + 信息卡 `cards/infocards/` + 配方 `cards/recipes/`）、背景板库 `libs/backgrounds/`、录屏组件 `libs/screencast/`、动效库 `engine/motion/`。库里没有的先补进库，再用到镜头里；这些库会持续扩充。
+- 镜头一律由库搭出来：**知识卡片板块 `cards/`**（图片 `cards/images/` + 排版 `cards/layouts/` + 信息卡 `cards/infocards/` + 配方 `cards/recipes/`；竖屏是单独的 **`cards_v/`**：排版 + 配方，信息卡共用）、背景板库 `libs/backgrounds/`、录屏组件 `libs/screencast/`、动效库 `engine/motion/`。库里没有的先补进库，再用到镜头里；这些库会持续扩充。
 - 只用 `STYLE.md` 已有的色板、字体、组件和动效；要改先问用户，确认后改 `tokens/brand.json` → 跑 `python3 tools/gen_tokens.py` 和 `python3 tools/contrast_check.py`（必须全过）→ 更新 `STYLE.md` + `CHANGELOG.md` 并升版本号。
 - **与艾唯说挖洞完全隔离**：不得复制、引用 `aiwei-vs2` 的任何素材、样例图、角色（黏土角色、SC-01、黑白雕塑等）和卡片样式。挖洞号 49 张卡只能借构图，在 `cards/layouts/` 里重做。
 - **不得引入 lieflat code video 的代码或其派生代码**（PolyForm 非商业许可）。动效一律用 `engine/motion/` 自写的库。

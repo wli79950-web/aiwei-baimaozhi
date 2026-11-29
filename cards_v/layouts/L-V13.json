@@ -1,0 +1,57 @@
+{
+  "id": "L-V13",
+  "name": "竖屏 · 飞轮",
+  "from": "白帽志新增（竖屏专属）",
+  "function": "循环 / 增长飞轮：几个环节首尾相接，转起来越来越快",
+  "scene": [
+    "A",
+    "B"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "t1",
+      "type": "title",
+      "rect": [
+        64,
+        56,
+        952,
+        256
+      ],
+      "font_px": 104,
+      "need": "标题（2 行）"
+    },
+    {
+      "id": "c1",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        344,
+        872,
+        872
+      ],
+      "font_px": 52,
+      "need": "飞轮（cycle）：3–5 个节点 + 中心名词",
+      "subject": true
+    },
+    {
+      "id": "c2",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        1240,
+        872,
+        136
+      ],
+      "font_px": 52,
+      "need": "一句结论（tag，lit）",
+      "subject": true
+    }
+  ],
+  "notes": "节点顺时针依次弹出；hot 节点是这期要讲的那一环。"
+}

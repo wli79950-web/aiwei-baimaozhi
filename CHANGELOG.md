@@ -1,5 +1,15 @@
 # 更新记录
 
+## 1.19.0 · 2026-11-29 · 视觉系统 1.11：竖屏知识卡片独立成 `cards_v/`；动态字体 + 营销模型
+用户要求：竖屏的知识卡片和横屏分开，只有信息卡复用；竖屏沉淀自己专属的排版和信息卡（信息卡横竖通用），参考 TikTok 博主 Brandon Marketing 的手法（动态字体、营销模型、图形变换、关键词强调）。
+- **竖屏知识卡片独立成 `cards_v/`**：竖屏排版 `cards_v/layouts/`、竖屏配方 `cards_v/recipes/`（`recipes.json` 1.1.0 + `recipes.md`）、预览 `docs/previews/cards_v/`（配方 `sheet_*.jpg`、手机模拟 `phone.jpg`、线框总览 `layouts_sheet.jpg`）。横屏 `cards/` 只放横屏（配方表回到 58 条，1.2.1）。信息卡库 `cards/infocards/` 共用。
+- 新增 `tools/lib/layouts.js`（按 id 在两个排版库里找排版），`export_shots.js`、`cards_preview.js`、`infocard_check.js`、BM01 模板脚本都改用它；`layout_lint.py` 默认查两个库，竖屏排版放进 `cards/layouts/`（或反过来）会报错；`layout_preview.js` 线框图按库输出，`--portrait` / `--landscape` 只出一边；`recipes_md.py` 横竖各出一份；`test_layouts.py` 181 项通过。
+- **新动效预设**（`tokens/motion.json` 1.1.0）：`pop`（缩放 0.6→1，settle 回弹，线性淡入）、`growUp`（缩放 Y 0→1，锚点底边）、`slide`（从 dx / dy 偏移处滑到位）。网页 `engine/motion/motion.js` 和 AE `ae/motion_ae.jsx` 同一条曲线，`test_motion.js` 新增 8 项逐帧比对（共 112 项通过）；`ae_lib.jsx` 锚点 / 透明度跟随、`build_ae.py` 同步。
+- **新信息卡（共用库，横竖都能用）**：`kinetic` 动态大字（逐词卡口播弹出；`**词**` 放大、`{{词}}` 放大 + 重点色、`[[词]]` 色块、`~~词~~` 划掉）、`formula` 公式、`funnel` 漏斗、`matrix` 四象限（点从一格 slide 到焦点格）、`cycle` 飞轮、`bars` 柱状对比（growUp + countUp）。`samples.json` 加 7 个样例，`infocard_check.js` A / B 场 64 个样例全部通过，信息卡预览重出。
+- **竖屏专属排版 + 配方** `L-V09`–`L-V14`：动态大字、公式竖排、漏斗、四象限、飞轮、柱状对比；14 条竖屏配方全部通过（文字不进平台界面区）。
+- **AE**：竖屏演示期 `ae/examples/demo_v/` 加到 11 个镜头（S06–S11 用新信息卡和新预设：pop 32 处、growUp 2 处、slide 1 处），模拟 AE 测试全部通过，还原对比平均差 ≤ 0.31 色阶。**没有在真 AE 里运行过。**
+- 文档：`CLAUDE.md`、`STYLE.md`（4.1 改为指向 `cards_v/`，新增 4.2 竖屏专属表达，8 动效）、`cards_v/README.md`（新）、`cards/layouts/README.md`（竖屏表移到 `cards_v/`）、`cards/infocards/README.md`、`engine/motion/README.md`、`cards/recipes/README.md`、`docs/rules/`、`ae/`、`README.md`、`SETUP.md`。`brand.json` 1.11.0。
+
 ## 1.18.2 · 2026-11-29 · 排版总览横竖分开；信息卡横竖共用
 - 排版线框总览分成两张：`docs/previews/layouts/sheet.jpg` 只放横屏 50 个（恢复成 1.10 之前那张），竖屏 8 个单独出 `sheet_v.jpg`（`layout_preview.js` 按方向分组出板）。
 - 信息卡库横竖屏共用同一套组件、样式、字号和动效。唯一跟画布有关的是 `size: 'XL'`：`IC.render` 改为按页面的 `--sz-*` 变量取尺寸档（新增 `IC.sizeOf`），竖屏页面里 XL 是 952×576，横屏仍是 1104×576。`infocard_check.js` 全部通过，横屏预览无变化；竖屏配方 8/8 通过。

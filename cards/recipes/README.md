@@ -4,9 +4,9 @@
 
 | 文件 | 作用 |
 |---|---|
-| `recipes.json` | 配方表（机器读，**唯一来源**）：横屏 58 条 = 挖洞号 49 张卡的构图改成的 50 个排版各一条 + 白帽志新增 8 种叙事功能；竖屏 8 条（`L-V01`–`L-V08`，1.10，`"orientation": "portrait"`，只能用在竖屏期） |
+| `recipes.json` | 配方表（机器读，**唯一来源**）：横屏 58 条 = 挖洞号 49 张卡的构图改成的 50 个排版各一条 + 白帽志新增 8 种叙事功能。竖屏配方在 `cards_v/recipes/`（横竖分开） |
 | `recipes.md` | 给人看的总表（`python3 tools/recipes_md.py` 生成） |
-| 预览 | `docs/previews/cards/<配方 id>.jpg`、总览 `sheet_1–6.jpg`（`node tools/cards_preview.js`）；竖屏总览 `sheet_v1.jpg` + 手机模拟 `phone_v.jpg`（`node tools/cards_preview.js --portrait`） |
+| 预览 | `docs/previews/cards/<配方 id>.jpg`、总览 `sheet_1–6.jpg`（`node tools/cards_preview.js`）；竖屏预览在 `docs/previews/cards_v/`（`node tools/cards_preview.js --portrait`） |
 
 每条配方：`id`、`layout`（排版）、`name`、`function`（用来讲什么）、`scene`、`focus`（朱橙焦点在哪）、`images`（图片类别）、`components`（信息卡 / 图解）、`motion`（动效节奏）、`example`（示例镜头，字段见 `engine/shot.js` 开头）。
 

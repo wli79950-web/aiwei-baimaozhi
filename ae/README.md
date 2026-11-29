@@ -42,7 +42,7 @@ python3 ae/build_ae.py ae/examples/demo_v     # 竖屏演示
 | `mock_ae_test.js` | 模拟 AE 对象模型测试（用户 AE 24.6.2 的探测报告 + 官方文档副本） |
 | `README_AE包模板.txt` | 包里的 README |
 | `examples/demo/` | 演示期：5 个配方镜头 + 1 个录屏镜头 |
-| `examples/demo_v/` | 竖屏演示期（1.10）：4 个竖屏配方镜头 + 1 个录屏镜头 |
+| `examples/demo_v/` | 竖屏演示期（1.10 / 1.11）：10 个竖屏配方镜头（含 6 个动态字体 / 营销模型镜头）+ 1 个录屏镜头 |
 | `probe/AE_probe_24.6.2.txt` | 用户 AE 24.6.2 的接口探测报告，核对属性名以它为准 |
 | `aedocs/` | 官方脚本文档副本（不进 git：`git clone https://github.com/docsforadobe/after-effects-scripting-guide.git ae/aedocs`） |
 

@@ -29,7 +29,7 @@ window.renderAt = t => IC.animate(el, t, { in: 0.3, emph: 1.0, out: 4.2 });   //
 - **装饰小字**：标题组的 `kicker`、英文副标 `en`、截图框的占位等加 `data-role="decor"`，每张卡 ≤ 6 处、每屏 ≤ 16 处（1.8）；图解组件按一组元素算，只计入每屏上限。炭黑场的炭灰卡加细描边 + 深投影，编号 / 数字用奶油白（一屏一个朱橙焦点）。
 - **动效**只用 `engine/motion/` 的预设，cue 的 `in / emph / out` 对应入场、强调、退场三个拍点（下表）。
 
-## 组件（20 个）
+## 组件（20 个 + 1.8 图解 8 个 + 1.11 新增 6 个，横竖屏共用）
 | id | 名称 | 默认 tone | 尺寸 | 内容字段 | 动效拍点：入场 ／ 强调 ／ 退场 |
 |---|---|---|---|---|---|
 | `title` | 标题组 | none | 宽 ≥ 480；高 ≥ 128 | `title` 标题（\\n 换行，[[ ]] 色块）；`kicker` 英文小标注（可省；属于装饰小字）；`sub` 副标题一行（可省）；`bar` 标题下的朱橙短线（true / false）；`fs` 标题字号（默认 120，104–280） | 小标注 rise → 标题逐行 maskUp → 副标题 rise ／ [[ ]] 色块扫入 blockSweep；朱橙短线 underline ／ 整体 sink |
@@ -62,6 +62,13 @@ window.renderAt = t => IC.animate(el, t, { in: 0.3, emph: 1.0, out: 4.2 });   //
 | `zoom` | 局部放大 | dark（圆形） | 正方形 ≥ 320 | `icon`；`label`；`en` | 圆 rise → 图标 drop |
 | `IC.callout` | 引线标注（挂在镜头上，不是卡片） | card / hot | — | `IC.callout(镜头, { from: [x, y], to: [x, y], label, en, hot })` | 引线画出 → 胶囊 rise |
 | `lens` | 放大镜 | dark（圆形） | 正方形槽位（≥ 384×384），圆形 | `text` 放大的字段（等宽，[[ ]] 色块）；`label` 上方一句说明（可省）；`note` 下方一句（可省） | 圆 rise → 字段 maskUp ／ 字段色块 blockSweep ／ sink |
+| **1.11 动态字体 + 营销模型**（竖屏沉淀，横屏也能用） | — | — | — | — | — |
+| `kinetic` | 动态大字 | none | 任意宽槽位（竖屏 952 宽一行约 6 字） | `lines` 行数组，每行用「\|」（或空格）切词；`**词**` 放大、`{{词}}` 放大 + 重点色、`[[词]]` 色块、`~~词~~` 划掉；`times` 每个词的出现时间（卡口播）；`gap`；`align`；`en` | 逐词 pop ／ 色块词出现后 0.22s blockSweep ／ sink |
+| `formula` | 公式 | none | 宽条（横排）或竖条（竖排） | `items`：字符串或 {t, en, hot}；单个运算符（× + − = ÷ →）画成圆；`dir` row / col | 项和符号按顺序 pop ／ hot 项朱橙 ／ sink |
+| `funnel` | 漏斗 | none | 高 ≥ 600（3–5 层） | `stages` [{name, value, en, hot}] | 自上而下逐层 pop ／ hot 层朱橙 ／ sink |
+| `matrix` | 四象限 | none | 接近正方形 ≥ 640 | `x` / `y` {name, lo, hi}；`cells` [左上, 右上, 左下, 右下]；`pick` 焦点格；`dot` {from} 移位的点 | 四格 pop ／ 点从 from 格 slide 到 pick 格 ／ sink |
+| `cycle` | 飞轮 | none | 接近正方形 ≥ 760 | `center` / `centerEn`；`nodes` [{name, en, icon, hot}]（3–5，顺时针） | 中心 pop → 节点顺时针 pop ／ hot 节点朱橙 ／ sink |
+| `bars` | 柱状对比 | none | 高 ≥ 560（2–5 根） | `items` [{name, value, unit, hot}]；`note`（示意数据要标） | 柱子 growUp + 数字 countUp ／ hot 柱朱橙 ／ sink |
 
 ## 检查：`node tools/infocard_check.js`
 每个样例分别放进 A 炭黑场（BG3 工作台）/ B 奶油白场（BG2）的真实画面里——**背景一律用背景板库**（`libs/backgrounds/backgrounds.js` 挂底板 + 动态层），再用排版库搭 10 张演示关键帧，逐张检查：

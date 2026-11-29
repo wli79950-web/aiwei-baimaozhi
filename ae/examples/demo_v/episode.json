@@ -3,7 +3,7 @@
  "prefix": "DEMOV",
  "title": "竖屏 AE 包示例（1.10 演示，不是正片）",
  "orientation": "portrait",
- "note": "竖屏演示：5 个镜头（封面钩子、步骤纵列、上下对比、录屏 + 讲解卡、反转大字）。内容为示意，图片是风格样张（不进正片）。录屏原片先运行 node tools/make_demo_recording.js 生成到 out/screencast/demo_rec/。",
+ "note": "竖屏演示：11 个镜头。S01–S05 是竖屏基础排版（封面钩子、步骤纵列、上下对比、录屏 + 讲解卡、反转大字）；S06–S11 是竖屏专属排版 + 1.10 新信息卡（动态大字、公式、漏斗、四象限、飞轮、柱状对比，用到新预设 pop / growUp / slide）。内容为示意，图片是风格样张（不进正片）。录屏原片先运行 node tools/make_demo_recording.js 生成到 out/screencast/demo_rec/。",
  "shots": [
   {
    "layout": "L-V01",
@@ -351,6 +351,283 @@
    ],
    "id": "S05",
    "dur": 4
+  },
+  {
+   "layout": "L-V09",
+   "fill": {
+    "k1": {
+     "t": "TOOLS ARE CHEAP · 判断值钱",
+     "fs": 22,
+     "cls": "mic"
+    },
+    "c1": {
+     "ic": "kinetic",
+     "data": {
+      "lines": [
+       "工具|人人|都有",
+       "**判断**|才|值钱",
+       "AI|负责|跑",
+       "你|负责|[[判断]]"
+      ]
+     }
+    },
+    "m1": {
+     "img": "cards/images/samples/bmz_whitehat.png"
+    }
+   },
+   "cue": {
+    "k1": 0.1,
+    "c1": 0.2,
+    "m1": 2.4
+   },
+   "bokeh": [
+    [
+     900,
+     300,
+     120
+    ],
+    [
+     160,
+     1460,
+     90
+    ]
+   ],
+   "id": "S06",
+   "dur": 4.5,
+   "sub": "工具人人都有，<em>判断</em>才值钱"
+  },
+  {
+   "layout": "L-V10",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "挖洞收入，\n其实是道乘法",
+      "fs": 104
+     }
+    },
+    "k1": {
+     "t": "BOUNTY FORMULA",
+     "fs": 22,
+     "cls": "mic"
+    },
+    "c1": {
+     "ic": "formula",
+     "data": {
+      "items": [
+       "有效漏洞",
+       "×",
+       "平台赏金",
+       "×",
+       "提交速度",
+       "=",
+       {
+        "t": "月收入",
+        "en": "MONTHLY",
+        "hot": true
+       }
+      ]
+     }
+    }
+   },
+   "amb": [
+    [
+     "pcb",
+     720,
+     1380,
+     300,
+     220,
+     "far"
+    ]
+   ],
+   "id": "S07",
+   "dur": 4
+  },
+  {
+   "layout": "L-V11",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "AI 扫出 200 条，\n真洞只有 5 个",
+      "fs": 104
+     }
+    },
+    "k1": {
+     "t": "TRIAGE FUNNEL · 示意数据",
+     "fs": 22,
+     "cls": "mic"
+    },
+    "c1": {
+     "ic": "funnel",
+     "data": {
+      "stages": [
+       {
+        "name": "扫出疑点",
+        "value": "200"
+       },
+       {
+        "name": "人工复核",
+        "value": "40"
+       },
+       {
+        "name": "能复现",
+        "value": "12"
+       },
+       {
+        "name": "被收录",
+        "value": "5",
+        "hot": true
+       }
+      ]
+     }
+    }
+   },
+   "id": "S08",
+   "dur": 4,
+   "sub": "真洞只有 <em>5 个</em>"
+  },
+  {
+   "layout": "L-V12",
+   "scene": "B",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "新手先挖\n哪一类洞？",
+      "fs": 104
+     }
+    },
+    "c1": {
+     "ic": "matrix",
+     "data": {
+      "x": {
+       "name": "难度",
+       "hi": "HARD →"
+      },
+      "y": {
+       "name": "赏金",
+       "hi": "HIGH"
+      },
+      "cells": [
+       {
+        "t": "先挖这里",
+        "en": "SWEET SPOT"
+       },
+       {
+        "t": "进阶再挑",
+        "en": "HARD MODE"
+       },
+       {
+        "t": "练手用",
+        "en": "PRACTICE"
+       },
+       {
+        "t": "性价比低",
+        "en": "SKIP"
+       }
+      ],
+      "pick": 0,
+      "dot": {
+       "from": 2
+      }
+     }
+    }
+   },
+   "cue": {
+    "t1": 0.2,
+    "c1": 0.4
+   },
+   "id": "S09",
+   "dur": 4.5
+  },
+  {
+   "layout": "L-V13",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "白帽的\n赏金飞轮",
+      "fs": 104
+     }
+    },
+    "c1": {
+     "ic": "cycle",
+     "data": {
+      "center": "能力",
+      "centerEn": "SKILL",
+      "nodes": [
+       {
+        "name": "挖到洞",
+        "icon": "bug"
+       },
+       {
+        "name": "写报告",
+        "icon": "file-text"
+       },
+       {
+        "name": "拿赏金",
+        "icon": "coins",
+        "hot": true
+       },
+       {
+        "name": "升级工具",
+        "icon": "wrench"
+       }
+      ]
+     }
+    },
+    "c2": {
+     "ic": "tag",
+     "data": {
+      "text": "转起来，越挖越快"
+     },
+     "tone": "lit"
+    }
+   },
+   "id": "S10",
+   "dur": 4
+  },
+  {
+   "layout": "L-V14",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "AI 辅助后，\n产出翻 4 倍",
+      "fs": 104
+     }
+    },
+    "c1": {
+     "ic": "bars",
+     "data": {
+      "items": [
+       {
+        "name": "纯手工",
+        "value": "3",
+        "unit": "个/月"
+       },
+       {
+        "name": "AI 辅助",
+        "value": "12",
+        "unit": "个/月",
+        "hot": true
+       }
+      ],
+      "note": "示意数据"
+     }
+    },
+    "c2": {
+     "ic": "tag",
+     "data": {
+      "text": "体力活交给 AI",
+      "icon": "bot"
+     },
+     "tone": "card"
+    }
+   },
+   "id": "S11",
+   "dur": 4.5
   }
  ]
 }

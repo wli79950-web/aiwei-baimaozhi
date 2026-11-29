@@ -1,6 +1,6 @@
 # 竖屏 AE 包演示期（1.10，不是正片）
 
-演示竖屏期（`episode.json` 写 `"orientation": "portrait"`）的 `python3 ae/build_ae.py` 完整流程：5 个镜头、22 秒，画面 1080×1920。
+演示竖屏期（`episode.json` 写 `"orientation": "portrait"`）的 `python3 ae/build_ae.py` 完整流程：11 个镜头、48 秒，画面 1080×1920。
 
 | 镜头 | 配方 / 内容 | 演示什么 |
 |---|---|---|
@@ -9,6 +9,12 @@
 | S03 | L-V04 上下对比 | 两张对比芯片 + 竖屏字幕 |
 | S04 | L-V05 录屏 + 讲解卡 | 竖屏里的录屏窗口（952 宽）：时间重映射、推镜、模糊打码（AE 里是实色块）、标注框 + 标签 |
 | S05 | L-V08 反转大字 | 两行大字 + 划掉的前词 |
+| S06 | L-V09 动态大字 | 逐词 pop（kinetic）+ 色块词扫入 + 贴纸 + 竖屏字幕 |
+| S07 | L-V10 公式竖排 | 项和运算符按顺序 pop，结果项朱橙 |
+| S08 | L-V11 漏斗 | 逐层 pop（梯形，clip-path 导成 PNG）+ 竖屏字幕 |
+| S09 | L-V12 四象限（B 场） | 四格 pop + 点从左下格 slide 到焦点格（位置 Y 关键帧） |
+| S10 | L-V13 飞轮 | 中心 + 节点顺时针 pop + 结论标签 |
+| S11 | L-V14 柱状对比 | 柱子 growUp（锚点在底边）+ 数字 countUp |
 
 - 内容是示意，图片是风格样张（`cards/images/samples/`，不进正片）。
 - 录屏原片先运行 `node tools/make_demo_recording.js` 生成（`out/screencast/demo_rec/`，不进 git），再打包。
