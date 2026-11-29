@@ -1,4 +1,4 @@
-# 艾唯白帽志 · 视觉系统 1.12
+# 艾唯白帽志 · 视觉系统 1.13
 
 所有数值以 `tokens/brand.json` 为准（本文件是说明）。网页用 `engine/tokens.css`（由 `tools/gen_tokens.py` 生成）+ `engine/base.css`。
 预览：`docs/previews/`（`sheet_palette.jpg` 配色、`sheet_backgrounds.jpg` 背景板、`sheet_stickers.jpg` 陶瓷贴纸样张（1.4 起停用，仅作历史参考）、`demo_F1–F4.jpg` 演示关键帧、`phone_demo.jpg` 手机竖屏模拟）；竖屏配方预览和手机模拟在 `docs/previews/cards/sheet_v1.jpg`、`phone_v.jpg`。各图片风格的样张预览在 `docs/previews/styles/`；`toy` / `tone` 样张和演示帧 F5 / F6 在提交 `adbbc35`（`main` 历史中）。
@@ -97,6 +97,7 @@
 - **关键词强调**：大小优先，颜色只给一处。一屏仍然只有一个朱橙焦点：`{{ }}` 和 `[[ ]]` 只用一处，其余关键词用 `**放大**`。
 - **图形变换**：用 1.11 新预设——`pop`（从 60% 弹到 100%，落定回弹 2%）、`growUp`（自下而上长出）、`slide`（滑入 / 移位，可带 dx、dy，例如四象限里的点从一格滑到另一格）。网页和 AE 同一条曲线（`tools/test_motion.js` 逐帧比对）。
 - 示例和预览：`cards_v/recipes/`、`docs/previews/cards_v/`；AE 演示 `ae/examples/demo_v/`（S06–S11）。
+- **竖屏素材量和横屏一样**（1.12，用户要求）：横屏每个排版都有竖屏版——竖屏原创 `L-V01`–`L-V14` + 横屏孪生 `L-VK…` / `L-VN…`（槽位和横屏一样，横屏配方内容可以直接搬），共 58 个竖屏排版、66 条竖屏配方（横屏 50 个排版、58 条配方）。
 
 ## 5. 背景板库（`libs/backgrounds/`，由 `node tools/make_backgrounds.js` 生成）
 | 编号 | 底板（单独图片） | 动态层（透明 SVG） | 场景 |
@@ -116,7 +117,7 @@
 | 部分 | 位置 | 内容 | 状态 |
 |---|---|---|---|
 | 图片 | `cards/images/` | 风格提示词 `styles.json` + 后期处理 + 风格样张；图片每期现生成 | ✅ 风格提示词，持续扩充 |
-| 排版 | `cards/layouts/` | 构图 + 槽位：横屏由挖洞号 49 张卡的构图迁来（50 个），总览 `docs/previews/layouts/sheet.jpg`。竖屏排版在单独的 `cards_v/layouts/`（14 个，见 4.2） | ✅ P3，持续扩充 |
+| 排版 | `cards/layouts/` | 构图 + 槽位：横屏由挖洞号 49 张卡的构图迁来（50 个），总览 `docs/previews/layouts/sheet.jpg`。竖屏排版在单独的 `cards_v/layouts/`（58 个，和横屏一一对应，见 4.1 / 4.2） | ✅ P3，持续扩充 |
 | 信息卡 | `cards/infocards/` | 承载信息的组件 × A/B 场景 × S–XL（`IC.render` + `IC.fit` + `IC.animate`）；**横竖屏共用同一套**，只有竖屏的 XL 是 952×576 | ✅ P4：20 个 + 1.8 图解 8 个 + 1.11 动态字体 / 营销模型 6 个，持续扩充 |
 | 配方 | `cards/recipes/` | 叙事功能 → 排版 + 信息卡 + 图片 + 动效（`recipes.json`，示例镜头由 `engine/shot.js` 挂出，网页 / MP4 / AE 同一份） | ✅ P6：横屏 58 条 + 竖屏 8 条，持续扩充 |
 

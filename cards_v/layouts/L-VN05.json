@@ -1,0 +1,126 @@
+{
+  "id": "L-VN05",
+  "name": "竖屏 · 类型墙",
+  "from": "横屏 L-N05 的竖屏版（1.12）",
+  "function": "由哪几类组成 / 一期的全貌（6 类）",
+  "scene": [
+    "A"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "t1",
+      "type": "title",
+      "rect": [
+        64,
+        56,
+        952,
+        128
+      ],
+      "font_px": 112,
+      "need": "标题"
+    },
+    {
+      "id": "m1",
+      "type": "media",
+      "rect": [
+        600,
+        176,
+        352,
+        200
+      ],
+      "need": "场景照片（可省，露一角在卡片后面）"
+    },
+    {
+      "id": "c1",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        224,
+        432,
+        368
+      ],
+      "font_px": 56,
+      "need": "类型卡 1：3D 图标 + 名称 + 英文",
+      "subject": true
+    },
+    {
+      "id": "c2",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        512,
+        224,
+        440,
+        368
+      ],
+      "font_px": 56,
+      "need": "类型卡 2：3D 图标 + 名称 + 英文",
+      "subject": true,
+      "over": [
+        "m1"
+      ]
+    },
+    {
+      "id": "c3",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        608,
+        432,
+        368
+      ],
+      "font_px": 56,
+      "need": "类型卡 3：3D 图标 + 名称 + 英文",
+      "subject": true
+    },
+    {
+      "id": "c4",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        512,
+        608,
+        440,
+        368
+      ],
+      "font_px": 56,
+      "need": "类型卡 4：3D 图标 + 名称 + 英文（本期那格亮起）",
+      "subject": true
+    },
+    {
+      "id": "c5",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        992,
+        432,
+        368
+      ],
+      "font_px": 56,
+      "need": "类型卡 5：3D 图标 + 名称 + 英文",
+      "subject": true
+    },
+    {
+      "id": "c6",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        512,
+        992,
+        424,
+        368
+      ],
+      "font_px": 56,
+      "need": "类型卡 6：3D 图标 + 名称 + 英文",
+      "subject": true
+    }
+  ],
+  "notes": "横屏 L-N05 的竖屏孪生：槽位 id、类型、字号、配色和横屏一样，横屏配方的内容可以直接搬过来；只重新排了竖屏位置（右侧按钮列那段高度里带字的元素右沿到 x = 952）。"
+}

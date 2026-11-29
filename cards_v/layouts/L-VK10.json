@@ -1,0 +1,109 @@
+{
+  "id": "L-VK10",
+  "name": "竖屏 · 对比双芯片",
+  "from": "横屏 L-K10 的竖屏版（1.12）",
+  "function": "二选一对比",
+  "scene": [
+    "A"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "p1",
+      "type": "media",
+      "rect": [
+        64,
+        56,
+        952,
+        520
+      ],
+      "need": "素材位：角色 / 贴纸 / 双色调照片 / 用户素材（原 A-roll 人物位，以后可切回真人口播）",
+      "person_optional": true,
+      "subject": true
+    },
+    {
+      "id": "c1",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        592,
+        872,
+        264
+      ],
+      "font_px": 72,
+      "need": "左概念：图标 + 名称",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "label",
+      "rect": [
+        680,
+        856,
+        200,
+        88
+      ],
+      "font_px": 96,
+      "need": "VS",
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        952,
+        872,
+        272
+      ],
+      "font_px": 72,
+      "need": "右概念：图标 + 名称（判断项用朱橙）",
+      "subject": true,
+      "fill": "accent",
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "label",
+      "rect": [
+        64,
+        868,
+        600,
+        72
+      ],
+      "font_px": 52,
+      "need": "左概念的结论",
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "label",
+      "rect": [
+        64,
+        1236,
+        600,
+        72
+      ],
+      "font_px": 52,
+      "need": "右概念的结论",
+      "over": [
+        "p1"
+      ]
+    }
+  ],
+  "notes": "横屏 L-K10 的竖屏孪生：槽位 id、类型、字号、配色和横屏一样，横屏配方的内容可以直接搬过来；只重新排了竖屏位置（右侧按钮列那段高度里带字的元素右沿到 x = 952）。"
+}

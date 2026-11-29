@@ -1,0 +1,143 @@
+{
+  "id": "L-VN12B",
+  "name": "竖屏 · 槽位标签 · 换底态",
+  "from": "横屏 L-N12B 的竖屏版（1.12）",
+  "function": "标签原位不动，换底后中心展开",
+  "scene": [
+    "B"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "c1",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        176,
+        376,
+        728,
+        728
+      ],
+      "font_px": 56,
+      "need": "中心圆盘：一句话总结（连线画向各标签）",
+      "fill": "card_lit",
+      "subject": true,
+      "shape": "circle"
+    },
+    {
+      "id": "m1",
+      "type": "media",
+      "rect": [
+        600,
+        392,
+        416,
+        300
+      ],
+      "need": "贴纸：本期的核心对象",
+      "over": [
+        "c1"
+      ]
+    },
+    {
+      "id": "l1",
+      "type": "label",
+      "rect": [
+        64,
+        96,
+        420,
+        112
+      ],
+      "font_px": 56,
+      "need": "槽位标签 1",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l2",
+      "type": "label",
+      "rect": [
+        64,
+        232,
+        420,
+        112
+      ],
+      "font_px": 56,
+      "need": "槽位标签 2",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l3",
+      "type": "label",
+      "rect": [
+        64,
+        1136,
+        420,
+        112
+      ],
+      "font_px": 56,
+      "need": "槽位标签 3",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l4",
+      "type": "label",
+      "rect": [
+        532,
+        96,
+        420,
+        112
+      ],
+      "font_px": 56,
+      "need": "槽位标签 4",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l5",
+      "type": "label",
+      "rect": [
+        532,
+        232,
+        420,
+        112
+      ],
+      "font_px": 56,
+      "need": "槽位标签 5",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l6",
+      "type": "label",
+      "rect": [
+        532,
+        1136,
+        420,
+        112
+      ],
+      "font_px": 56,
+      "need": "槽位标签 6（问题那格）",
+      "fill": "accent",
+      "subject": true
+    },
+    {
+      "id": "k1",
+      "type": "label",
+      "rect": [
+        532,
+        1280,
+        420,
+        48
+      ],
+      "font_px": 36,
+      "decor": true,
+      "need": "英文手写批注（可省）"
+    }
+  ],
+  "notes": "横屏 L-N12B 的竖屏孪生：槽位 id、类型、字号、配色和横屏一样，横屏配方的内容可以直接搬过来；只重新排了竖屏位置（右侧按钮列那段高度里带字的元素右沿到 x = 952）。"
+}

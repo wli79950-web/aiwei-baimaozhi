@@ -1,0 +1,99 @@
+{
+  "id": "L-VN11",
+  "name": "竖屏 · 同侧叠牌",
+  "from": "横屏 L-N11 的竖屏版（1.12）",
+  "function": "先给对象，下一拍再给判断",
+  "scene": [
+    "A"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "p1",
+      "type": "media",
+      "rect": [
+        64,
+        96,
+        952,
+        620
+      ],
+      "need": "素材位：角色 / 贴纸 / 双色调照片 / 用户素材（原 A-roll 人物位，以后可切回真人口播）",
+      "person_optional": true,
+      "subject": true
+    },
+    {
+      "id": "c1",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        740,
+        872,
+        248
+      ],
+      "font_px": 56,
+      "need": "牌 A：对象（字段名 + 一句话）",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "m1",
+      "type": "media",
+      "rect": [
+        680,
+        640,
+        288,
+        272
+      ],
+      "need": "贴纸：本期的证据物",
+      "over": [
+        "p1",
+        "c1"
+      ]
+    },
+    {
+      "id": "c2",
+      "type": "card",
+      "size": "custom",
+      "rect": [
+        64,
+        1012,
+        872,
+        280
+      ],
+      "font_px": 64,
+      "need": "牌 B：判断（关键词用朱橙）",
+      "subject": true
+    },
+    {
+      "id": "l1",
+      "type": "label",
+      "rect": [
+        64,
+        1304,
+        420,
+        72
+      ],
+      "font_px": 52,
+      "need": "字段 1",
+      "fill": "card_lit"
+    },
+    {
+      "id": "l2",
+      "type": "label",
+      "rect": [
+        500,
+        1304,
+        420,
+        72
+      ],
+      "font_px": 52,
+      "need": "字段 2",
+      "fill": "accent"
+    }
+  ],
+  "notes": "横屏 L-N11 的竖屏孪生：槽位 id、类型、字号、配色和横屏一样，横屏配方的内容可以直接搬过来；只重新排了竖屏位置（右侧按钮列那段高度里带字的元素右沿到 x = 952）。"
+}

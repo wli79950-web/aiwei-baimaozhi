@@ -1,0 +1,96 @@
+{
+  "id": "L-VK12",
+  "name": "竖屏 · 引语短标签",
+  "from": "横屏 L-K12 的竖屏版（1.12）",
+  "function": "复述一句原话（2–4 条）",
+  "scene": [
+    "A"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "p1",
+      "type": "media",
+      "rect": [
+        64,
+        96,
+        952,
+        1280
+      ],
+      "need": "素材位：角色 / 贴纸 / 双色调照片 / 用户素材（原 A-roll 人物位，以后可切回真人口播）",
+      "person_optional": true,
+      "subject": true
+    },
+    {
+      "id": "l1",
+      "type": "label",
+      "rect": [
+        64,
+        240,
+        600,
+        104
+      ],
+      "font_px": 56,
+      "need": "引语 1",
+      "fill": "card_lit",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "label",
+      "rect": [
+        352,
+        520,
+        600,
+        104
+      ],
+      "font_px": 56,
+      "need": "引语 2",
+      "fill": "card_lit",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "label",
+      "rect": [
+        64,
+        800,
+        600,
+        104
+      ],
+      "font_px": 56,
+      "need": "引语 3",
+      "fill": "card_lit",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "label",
+      "rect": [
+        288,
+        1080,
+        600,
+        104
+      ],
+      "font_px": 56,
+      "need": "引语 4（可省）",
+      "fill": "card_lit",
+      "over": [
+        "p1"
+      ]
+    }
+  ],
+  "notes": "横屏 L-K12 的竖屏孪生：槽位 id、类型、字号、配色和横屏一样，横屏配方的内容可以直接搬过来；只重新排了竖屏位置（右侧按钮列那段高度里带字的元素右沿到 x = 952）。"
+}

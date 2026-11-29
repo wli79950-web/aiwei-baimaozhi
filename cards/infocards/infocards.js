@@ -279,7 +279,7 @@
       return '<div class="ic-body"><div class="ic-rv-head" data-role="text">' + part('ic-text', '<b class="ic-who">AI</b> ' + esc(hd[0]), MIN, MIN) + part('ic-text', esc(hd[1]), MIN, MIN) + '</div>' +
         rows.map(function (r) {
           return '<div class="ic-rv-row' + (r.ok === false ? ' no' : '') + '" data-role="row">' + part('ic-text ic-ai', rich(r.ai), fs, MIN) +
-            part('ic-text ic-pill ' + (r.ok === false ? 'ghost' : 'hot'), (r.ok === false ? '✗ ' : '✓ ') + esc(r.human), fs, MIN) + '</div>';
+            part('ic-text ic-pill ' + (r.ok === false ? 'ghost' : 'hot'), (r.ok === false ? '✕ ' : '✓ ') + esc(r.human), fs, MIN) + '</div>';
         }).join('') + '</div>';
     }
   };
@@ -332,7 +332,7 @@
 
   C.verdict = {
     name: '结论卡', tone: 'lit', sizes: 'M / L / XL',
-    fields: { text: '结论（1–2 行，[[ ]] 色块）', why: '理由一句（可省）', mark: '✓ / ✗ / !（默认 ✓）', markTone: '记号底色（默认随卡片；aux = 克莱因蓝）', en: '英文副标（可省）', img: '贴纸路径（可省，大号结论卡放右侧或圆形顶部）' },
+    fields: { text: '结论（1–2 行，[[ ]] 色块）', why: '理由一句（可省）', mark: '✓ / ✕ / !（默认 ✓；叉号用 ✕，✗ 不在随包字体里，AE 会换字体）', markTone: '记号底色（默认随卡片；aux = 克莱因蓝）', en: '英文副标（可省）', img: '贴纸路径（可省，大号结论卡放右侧或圆形顶部）' },
     beats: { in: '卡片 rise → 圆形记号 / 贴纸 drop → 结论 maskUp → 理由 rise', emph: '结论里的色块 blockSweep', out: 'sink' },
     html: function (d, w, h, pad, o) {
       var hasImg = d.img || d.imgPh, isCircle = o && o.shape === 'circle';

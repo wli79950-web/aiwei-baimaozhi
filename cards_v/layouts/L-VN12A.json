@@ -1,0 +1,122 @@
+{
+  "id": "L-VN12A",
+  "name": "竖屏 · 槽位标签 · 口播态",
+  "from": "横屏 L-N12A 的竖屏版（1.12）",
+  "function": "先在主体周围固定几个标签，再切全屏讲",
+  "scene": [
+    "A"
+  ],
+  "canvas": [
+    1080,
+    1920
+  ],
+  "slots": [
+    {
+      "id": "p1",
+      "type": "media",
+      "rect": [
+        64,
+        96,
+        952,
+        1240
+      ],
+      "need": "素材位：角色 / 贴纸 / 双色调照片 / 用户素材（原 A-roll 人物位，以后可切回真人口播）",
+      "person_optional": true,
+      "subject": true
+    },
+    {
+      "id": "l1",
+      "type": "label",
+      "rect": [
+        64,
+        300,
+        420,
+        120
+      ],
+      "font_px": 56,
+      "need": "槽位标签 1",
+      "fill": "card_lit",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l2",
+      "type": "label",
+      "rect": [
+        64,
+        560,
+        420,
+        120
+      ],
+      "font_px": 56,
+      "need": "槽位标签 2",
+      "fill": "card_lit",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l3",
+      "type": "label",
+      "rect": [
+        64,
+        820,
+        420,
+        120
+      ],
+      "font_px": 56,
+      "need": "槽位标签 3",
+      "fill": "card_lit",
+      "subject": true,
+      "over": [
+        "p1"
+      ]
+    },
+    {
+      "id": "l4",
+      "type": "label",
+      "rect": [
+        532,
+        440,
+        420,
+        120
+      ],
+      "font_px": 56,
+      "need": "槽位标签 4",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l5",
+      "type": "label",
+      "rect": [
+        532,
+        700,
+        420,
+        120
+      ],
+      "font_px": 56,
+      "need": "槽位标签 5",
+      "fill": "card_lit",
+      "subject": true
+    },
+    {
+      "id": "l6",
+      "type": "label",
+      "rect": [
+        532,
+        960,
+        420,
+        120
+      ],
+      "font_px": 56,
+      "need": "槽位标签 6（问题那格）",
+      "fill": "accent",
+      "subject": true
+    }
+  ],
+  "notes": "横屏 L-N12A 的竖屏孪生：槽位 id、类型、字号、配色和横屏一样，横屏配方的内容可以直接搬过来；只重新排了竖屏位置（右侧按钮列那段高度里带字的元素右沿到 x = 952）。"
+}
