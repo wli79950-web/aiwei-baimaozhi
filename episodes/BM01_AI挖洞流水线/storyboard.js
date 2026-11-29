@@ -8,7 +8,7 @@ const shotPage = require(path.join(ROOT, 'tools/lib/shotpage.js'));
 const E = JSON.parse(fs.readFileSync(path.join(EP, 'episode.json'), 'utf8'));
 const OUT = path.join(EP, 'out', 'storyboard'), TMP = path.join(OUT, 'html'); fs.mkdirSync(TMP, { recursive: true });
 const only = process.argv.slice(2);
-const LAYOUT = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'cards/layouts', id + '.json'), 'utf8'));
+const LAYOUT = id => require(path.join(ROOT, 'tools/lib/layouts.js')).load(ROOT, id);   // 横屏 cards/layouts/，竖屏 cards_v/layouts/
 const fmt = t => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, '0')}`;
 (async () => {
   const b = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ['--disable-gpu'] } : {}), report = [];

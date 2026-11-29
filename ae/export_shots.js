@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..');
 const shotPage = require(path.join(ROOT, 'tools/lib/shotpage.js'));
 const [EPF, OUT, COVERF] = process.argv.slice(2).map(p => path.resolve(p));
 const EP = JSON.parse(fs.readFileSync(EPF, 'utf8')), EPDIR = path.dirname(EPF), COVER = JSON.parse(fs.readFileSync(COVERF, 'utf8'));
-const LAYOUT = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'cards/layouts', id + '.json'), 'utf8'));
+const LAYOUT = id => require(path.join(ROOT, 'tools/lib/layouts.js')).load(ROOT, id);   // 横屏 cards/layouts/，竖屏 cards_v/layouts/
 const ASSETS = path.join(OUT, 'assets'), TMP = path.join(OUT, 'tmp'), RECON = path.join(OUT, '还原对比');
 [ASSETS, path.join(ASSETS, 'svg'), TMP, RECON].forEach(d => fs.mkdirSync(d, { recursive: true }));
 const BGNAME = { plate: '背景板', dots: '背景动态_点阵', marks: '背景动态_十字标', lines: '背景动态_雷达线', sweep: '背景动态_扫描扇区', 'focus-glow': '背景动态_焦点光晕', 'focus-rings': '背景动态_焦点刻度环', 'focus-ticks': '背景动态_焦点刻度' };

@@ -12,7 +12,7 @@ const EP = __dirname;
 const ROOT = path.resolve(EP, '../..');
 const shotPage = require(path.join(ROOT, 'tools/lib/shotpage.js'));
 const EP_DATA = JSON.parse(fs.readFileSync(path.join(EP, 'episode.json'), 'utf8'));
-const LAYOUT = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'cards/layouts', id + '.json'), 'utf8'));
+const LAYOUT = id => require(path.join(ROOT, 'tools/lib/layouts.js')).load(ROOT, id);   // 横屏 cards/layouts/，竖屏 cards_v/layouts/
 
 const FPS = 60;
 const OUT_DIR = path.join(EP, 'out');

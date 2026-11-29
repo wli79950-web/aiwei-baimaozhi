@@ -1,25 +1,27 @@
-// 知识卡片预览：配方表（cards/recipes/recipes.json）里每条配方的示例镜头，用镜头运行时（engine/shot.js）挂出来，取「全部入场完成」那一帧
+// 知识卡片预览：配方表（横屏 cards/recipes/recipes.json；竖屏 cards_v/recipes/recipes.json）里每条配方的示例镜头，用镜头运行时（engine/shot.js）挂出来，取「全部入场完成」那一帧
 // 用法：node tools/cards_preview.js [配方 id …]     → docs/previews/cards/<配方 id>.jpg、sheet_1….jpg、report.txt（横屏配方）
-//       node tools/cards_preview.js --portrait        → 只出竖屏配方（排版 canvas 1080×1920）：<配方 id>.jpg、sheet_v1….jpg、report_v.txt、phone_v.jpg（手机模拟）
+//       node tools/cards_preview.js --portrait [配方 id …]  → 竖屏配方（cards_v/）：docs/previews/cards_v/<配方 id>.jpg、sheet_1….jpg、report.txt、phone.jpg（手机模拟）
 // 检查：信息卡放得下 / 字号 / 颜色（tools/lib/pagecheck.js）· 文字标签不溢出 · 每屏装饰小字 ≤ 16 · 图解 / 标注 / 倾斜卡不出画面、不进章节进度条区（竖屏：文字不进平台界面区）
 // 示例内容是示意，图片是风格样张（不进正片）。
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
-const ROOT = path.resolve(__dirname, '..'), OUT = path.join(ROOT, 'docs/previews/cards'), TMP = path.join(ROOT, 'out/cards_preview');
+const ROOT = path.resolve(__dirname, '..'), PORTRAIT = process.argv.includes('--portrait'), TMP = path.join(ROOT, 'out/cards_preview');
+const OUT = path.join(ROOT, PORTRAIT ? 'docs/previews/cards_v' : 'docs/previews/cards');   // 横竖预览分开放
 const pageCheck = require('./lib/pagecheck.js'), shotPage = require('./lib/shotpage.js');
 const BRAND = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens/brand.json'), 'utf8'));
-const RECIPES = JSON.parse(fs.readFileSync(path.join(ROOT, 'cards/recipes/recipes.json'), 'utf8')).recipes;
-const LAYOUT = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'cards/layouts', id + '.json'), 'utf8'));
+const LYS = require('./lib/layouts.js'), RECIPES = LYS.recipes(ROOT, PORTRAIT ? 'portrait' : 'landscape');
+const LAYOUT = id => LYS.load(ROOT, id);
 const DECOR_MAX = BRAND.type.decor.per_frame_max, PT = BRAND.layout.portrait || {};
 const isV = r => shotPage.isPortrait(LAYOUT(r.layout));
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
-const PORTRAIT = process.argv.includes('--portrait'), only = process.argv.slice(2).filter(a => !a.startsWith('--'));
+const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
 
 (async () => {
   const b = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ['--disable-gpu'] } : {}), report = [];
   const ARGS = [Object.fromEntries(Object.entries(BRAND.color).map(([k, v]) => [k, v.hex])), BRAND.contrast.forbidden, BRAND.type.meaningful_min, BRAND.type.decor_min, BRAND.contrast.text_min, BRAND.type.decor.per_card_max];
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  const list = RECIPES.filter(r => only.length ? only.includes(r.id) : isV(r) === PORTRAIT);
+  const list = RECIPES.filter(r => !only.length || only.includes(r.id));
+  const bad = list.filter(r => isV(r) !== PORTRAIT); if (bad.length) throw new Error('配方方向和配方表不一致：' + bad.map(r => r.id).join('、'));
   const { fitViewport } = require('../engine/canvas.js'), clean = [];
   for (const r of list) {
     // 竖屏配方（1.10）：视口 1080×1920，没有章节进度条区，图解 / 标注的文字不能进平台界面区
@@ -54,7 +56,7 @@ const PORTRAIT = process.argv.includes('--portrait'), only = process.argv.slice(
   }
   // 总览板：横屏每张 10 个（2 列 × 5 行）→ sheet_N.jpg；竖屏每张 10 个（5 列 × 2 行）→ sheet_vN.jpg
   if (!only.length) {
-    const SET = RECIPES.filter(r => isV(r) === PORTRAIT), per = 10, pages = Math.ceil(SET.length / per), tag = PORTRAIT ? 'v' : '';
+    const SET = RECIPES, per = 10, pages = Math.ceil(SET.length / per), tag = '';
     fs.readdirSync(OUT).filter(n => new RegExp('^sheet_' + tag + '\\d+\\.jpg$').test(n)).forEach(n => fs.unlinkSync(path.join(OUT, n)));
     for (let g = 0; g < pages; g++) {
       const cells = SET.slice(g * per, g * per + per).map(r => `<div class="c"><img src="file://${OUT}/${r.id}.jpg"><b>${r.id} · ${r.name}</b><i>${r.function || ''}</i></div>`).join('');
@@ -62,13 +64,13 @@ const PORTRAIT = process.argv.includes('--portrait'), only = process.argv.slice(
 <style>html,body{width:2000px;height:auto;overflow:visible;background:#E9E3D6}body{padding:40px;font-family:var(--f-cn);color:var(--char)}
 h1{font:400 56px/1 var(--f-disp);margin:0 0 8px}p{margin:0 0 28px;font-size:22px;opacity:.6}
 .g{display:grid;grid-template-columns:${PORTRAIT ? 'repeat(5,1fr)' : '1fr 1fr'};gap:34px ${PORTRAIT ? 28 : 40}px}.c img{width:100%;display:block;border-radius:14px}.c b{display:block;font-size:26px;margin-top:10px}.c i{display:block;font-style:normal;font-size:20px;opacity:.6;margin-top:4px}</style></head>
-<body><h1>知识卡片 · ${PORTRAIT ? '竖屏' : ''}配方预览 ${g + 1} / ${pages}</h1><p>配方表 cards/recipes/recipes.json 的示例镜头 · 内容为示意，图片为风格样张（不进正片）</p><div class="g">${cells}</div></body></html>`;
+<body><h1>知识卡片 · ${PORTRAIT ? '竖屏' : ''}配方预览 ${g + 1} / ${pages}</h1><p>配方表 ${PORTRAIT ? 'cards_v' : 'cards'}/recipes/recipes.json 的示例镜头 · 内容为示意，图片为风格样张（不进正片）</p><div class="g">${cells}</div></body></html>`;
       const hf = path.join(TMP, `sheet_${tag}${g + 1}.html`); fs.writeFileSync(hf, html);
       const sp = await b.newPage({ viewport: { width: 2000, height: 800 } }); await sp.goto('file://' + hf); await sp.waitForTimeout(300);
       await sp.screenshot({ path: path.join(OUT, `sheet_${tag}${g + 1}.jpg`), fullPage: true, type: 'jpeg', quality: 80 }); await sp.close();
     }
-    fs.writeFileSync(path.join(OUT, PORTRAIT ? 'report_v.txt' : 'report.txt'), report.join('\n') + '\n');
-    if (PORTRAIT && clean.length) console.log(path.relative(ROOT, await require('./lib/phonemock.js')(b, clean, path.join(OUT, 'phone_v.jpg'), { ROOT, perRow: 4, title: '竖屏配方 · 手机模拟' })));
+    fs.writeFileSync(path.join(OUT, 'report.txt'), report.join('\n') + '\n');
+    if (PORTRAIT && clean.length) console.log(path.relative(ROOT, await require('./lib/phonemock.js')(b, clean, path.join(OUT, 'phone.jpg'), { ROOT, perRow: 4, title: '竖屏配方 · 手机模拟' })));
   }
   await b.close();
   console.log(report.join('\n'));

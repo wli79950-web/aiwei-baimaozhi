@@ -1,5 +1,7 @@
 // 排版库线框预览：把 layout.json 画成线框图（A 炭黑场配色），并拼一张总览板。
-// 用法：node tools/layout_preview.js                       全部 cards/layouts/*.json → cards/layouts/previews/<id>.jpg + docs/previews/layouts/sheet.jpg
+// 用法：node tools/layout_preview.js [--landscape | --portrait]   全部排版（或只横屏 / 只竖屏）：
+//         横屏 cards/layouts/*.json → cards/layouts/previews/<id>.jpg + 总览 docs/previews/layouts/sheet.jpg
+//         竖屏 cards_v/layouts/*.json → cards_v/layouts/previews/<id>.jpg + 总览 docs/previews/cards_v/layouts_sheet.jpg（横竖分开）
 //       node tools/layout_preview.js a.json b.json --out 目录   只画指定文件，输出到指定目录（不生成总览板时加 --no-sheet）
 // 先跑 python3 tools/layout_lint.py；预览里每个槽位标 id、类型和 need，主体槽位四角加朱橙括角，字幕安全区画斜线；竖屏排版另画平台界面区。
 const { chromium } = require('playwright');
@@ -10,13 +12,13 @@ const LY = BRAND.layout, C = Object.fromEntries(Object.entries(BRAND.color).map(
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i < 0 ? null : args.splice(i, 2)[1]; };
-const outDir = opt('--out'), noSheet = args.includes('--no-sheet');
+const outDir = opt('--out'), noSheet = args.includes('--no-sheet'), only = args.includes('--portrait') ? 'portrait' : args.includes('--landscape') ? 'landscape' : null;
 const files = args.filter(a => !a.startsWith('--'));
-const LDIR = path.join(ROOT, 'cards/layouts');
-const list = files.length ? files.map(f => path.resolve(f))
-  : fs.readdirSync(LDIR).filter(f => f.endsWith('.json') && !f.startsWith('_')).sort().map(f => path.join(LDIR, f));
-const OUT = outDir ? path.resolve(outDir) : path.join(LDIR, 'previews');
-const SHEET = outDir ? path.join(OUT, 'sheet.jpg') : path.join(ROOT, 'docs/previews/layouts/sheet.jpg');   // 横屏总览；竖屏另出 sheet_v.jpg（1.10，横竖分开）
+const list = files.length ? files.map(f => path.resolve(f)) : require('./lib/layouts.js').list(ROOT, only);
+const OUT = outDir ? path.resolve(outDir) : null;   // 不指定时每个排版的线框图放在它自己库的 previews/ 下
+const outOf = f => OUT || path.join(path.dirname(f), 'previews');
+const SHEETS = outDir ? { landscape: path.join(OUT, 'sheet.jpg'), portrait: path.join(OUT, 'sheet_v.jpg') }
+  : { landscape: path.join(ROOT, 'docs/previews/layouts/sheet.jpg'), portrait: path.join(ROOT, 'docs/previews/cards_v/layouts_sheet.jpg') };
 if (!list.length) { console.log('（没有排版文件）'); process.exit(0); }
 
 // lint 结果（字幕区、利用率）直接用 layout_lint.py 算，保证两边口径一致
@@ -92,27 +94,27 @@ body{background:radial-gradient(ellipse at 60% 45%,var(--char-hi),var(--char) 60
 }
 
 (async () => {
-  fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(), errs = [], done = [];
   for (let i = 0; i < list.length; i++) {
     const L = JSON.parse(fs.readFileSync(list[i], 'utf8')), R = lint[i];
     const [W, H] = L.canvas || [BRAND.spec.w, BRAND.spec.h];
     const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 0.5 });
     p.on('pageerror', e => errs.push(`${L.id}：${e.message}`));
-    const tmp = path.join(OUT, `_${L.id}.html`); fs.writeFileSync(tmp, pageHTML(L, R));
+    const OD = outOf(list[i]); fs.mkdirSync(OD, { recursive: true });
+    const tmp = path.join(OD, `_${L.id}.html`); fs.writeFileSync(tmp, pageHTML(L, R));
     await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(150);
-    const out = path.join(OUT, `${L.id}.jpg`);
+    const out = path.join(OD, `${L.id}.jpg`);
     await p.screenshot({ path: out, type: 'jpeg', quality: 82 }); fs.unlinkSync(tmp); await p.close();
     done.push({ L, R, out }); console.log(path.relative(ROOT, out) + (R.errors.length ? `  ✗ lint ${R.errors.length} 项` : ''));
   }
   if (!noSheet) for (const V of [false, true]) {
     const group = done.filter(d => (d.R.stats.orientation === 'portrait') === V); if (!group.length) continue;
-    const SH = V ? SHEET.replace(/\.jpg$/, '_v.jpg') : SHEET, cols = V ? 5 : 3, cw = V ? 342 : 608;
+    const SH = SHEETS[V ? 'portrait' : 'landscape'], cols = V ? 5 : 3, cw = V ? 342 : 608;
     fs.mkdirSync(path.dirname(SH), { recursive: true });
     const cells = group.map(({ L, R, out }) => `<figure><img src="file://${out}"><figcaption><b>${esc(L.id)}</b> ${esc(L.name)}<br>
       <span>${esc(L.function)} · 场景 ${esc((L.scene || []).join('/'))} · 主体 ${Math.round(R.stats.subject * 100)}% · 内容 ${Math.round(R.stats.content * 100)}%${R.errors.length ? ' · <em>✗ lint</em>' : ''}</span><br>
       <span class="from">迁自：${esc(L.from)}</span></figcaption></figure>`).join('');
-    const sh = path.join(OUT, '_sheet.html');
+    const sh = path.join(path.dirname(SH), '_sheet.html');
     fs.writeFileSync(sh, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="file://${ROOT}/engine/tokens.css"><link rel="stylesheet" href="file://${ROOT}/engine/base.css">
 <style>html,body{width:2040px;height:auto;overflow:visible;background:var(--cream)}body{padding:56px 64px;font-family:var(--f-cn);color:var(--char)}
 h1{font:400 72px var(--f-disp);margin-bottom:36px}.g{display:grid;grid-template-columns:repeat(${cols},${cw}px);gap:40px 28px}

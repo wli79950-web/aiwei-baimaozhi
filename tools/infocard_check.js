@@ -11,7 +11,7 @@ const ROOT = path.resolve(__dirname, '..'), IC_DIR = path.join(ROOT, 'cards/info
 const OUT = path.join(ROOT, 'docs/previews/infocards'), TMP = path.join(ROOT, 'out/infocards');
 const BRAND = JSON.parse(fs.readFileSync(path.join(ROOT, 'tokens/brand.json'), 'utf8'));
 const SAMPLES = JSON.parse(fs.readFileSync(path.join(IC_DIR, 'samples.json'), 'utf8')).items;
-const LAYOUT = id => JSON.parse(fs.readFileSync(path.join(ROOT, 'cards/layouts', id + '.json'), 'utf8'));
+const LAYOUT = id => require('./lib/layouts.js').load(ROOT, id);
 const noPreview = process.argv.includes('--no-preview');
 fs.mkdirSync(TMP, { recursive: true }); if (!noPreview) fs.mkdirSync(OUT, { recursive: true });
 

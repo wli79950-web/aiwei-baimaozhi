@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""排版库检查：逐个核对 cards/layouts/*.json 是否符合白帽志的版式硬规则。
+"""排版库检查：逐个核对横屏 cards/layouts/*.json 和竖屏 cards_v/layouts/*.json 是否符合白帽志的版式硬规则。
 
 横屏（默认，canvas 不写或 [1920, 1080]）和竖屏（canvas [1080, 1920]，1.10）各按自己的规则查：
 竖屏不留章节进度条区、字幕在 y = 1500 上方、平台界面区（底部 380px + 右侧按钮列）不放文字，参数在 brand.json → layout.portrait。
-用法：python3 tools/layout_lint.py                 检查 cards/layouts/ 下全部排版
+用法：python3 tools/layout_lint.py                 检查 cards/layouts/ 和 cards_v/layouts/ 下全部排版
       python3 tools/layout_lint.py a.json b.json   只检查指定文件
       python3 tools/layout_lint.py --json …        结果按 JSON 输出（给预览 / 测试用）
 数值全部从 tokens/brand.json 读（画布、页边距、字幕、字号、尺寸档、利用率、配色）。
@@ -26,6 +26,7 @@ FILLS = {'none', 'card', 'card_lit', 'accent', 'aux'}
 LAYOUT_KEYS = {'id', 'name', 'from', 'function', 'scene', 'canvas', 'notes', 'slots'}
 SLOT_KEYS = {'id', 'type', 'rect', 'size', 'need', 'subject', 'bleed', 'font_px', 'decor',
              'fill', 'ink', 'stroke', 'over', 'person_optional', 'count', 'contains', 'shape', 'notes'}
+LAYOUT_DIRS = ['cards/layouts', 'cards_v/layouts']
 PIP_MAX = 0.25         # 人物槽位小于画面 25% 视为人物小窗（白帽志不做）
 INSIDE_MIN = 0.5       # 出血槽位至少一半留在画面内
 
@@ -133,6 +134,8 @@ def lint(path):
     W, H = L.get('canvas', land)
     if [W, H] not in ORIENT.values(): E(f'canvas 只能是 ' + ' / '.join(f'{w}×{h}' for w, h in ORIENT.values()) + f'（横屏 / 竖屏），实际 {W}×{H}'); W, H = land
     PR = params(W, H); BARL, TOPL, SIZEL = PR['bar'], PR['top'], PR['size']
+    home = os.path.basename(os.path.dirname(os.path.dirname(os.path.abspath(path))))
+    if home in ('cards', 'cards_v') and (home == 'cards_v') != PR['portrait']: E(f'{"竖屏" if PR["portrait"] else "横屏"}排版应放在 {"cards_v" if PR["portrait"] else "cards"}/layouts/（横竖知识卡片分开放）')
     scenes = L.get('scene', [])
     if not scenes or any(s not in ('A', 'B') for s in scenes): E(f'scene 只能取 A / B，实际 {scenes}')
     scenes = [s for s in scenes if s in ('A', 'B')]
@@ -307,8 +310,10 @@ def main(argv):
     as_json = '--json' in argv
     files = [a for a in argv if not a.startswith('--')]
     if not files:
-        d = os.path.join(ROOT, 'cards', 'layouts')
-        files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith('.json') and not f.startswith('_'))
+        files = []
+        for d in LAYOUT_DIRS:   # 横屏 cards/layouts/、竖屏 cards_v/layouts/（1.10 起横竖分开）
+            d = os.path.join(ROOT, d)
+            if os.path.isdir(d): files += sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith('.json') and not f.startswith('_'))
     res = [lint(f) for f in files]
     if as_json: print(json.dumps(res, ensure_ascii=False, indent=1))
     else:

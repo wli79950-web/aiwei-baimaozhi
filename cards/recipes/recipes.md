@@ -1,8 +1,8 @@
 # 镜头配方表
 
-> 由 `recipes.json`（v1.3.0，2026-11-29）生成，不要手改：`python3 tools/recipes_md.py`。
+> 由 `recipes.json`（v1.2.1，2026-11-29）生成，不要手改：`python3 tools/recipes_md.py`。
 >
-> 镜头配方表（P6）：一张知识卡片 = 排版 + 信息卡 / 图解 + 图片 + 动效。每条配方写明用来讲什么、场景、焦点、图片类别、用到的组件、动效节奏和一个示例镜头（example，可直接交给 engine/shot.js / tools/cards_preview.js / ae/build_ae.py）。示例内容是示意，图片是风格样张（不进正片）。1.3.0 起有竖屏配方（L-V01–L-V08，"orientation": "portrait"，排版画布 1080×1920），只能用在竖屏期。
+> 镜头配方表（P6）：一张知识卡片 = 排版 + 信息卡 / 图解 + 图片 + 动效。每条配方写明用来讲什么、场景、焦点、图片类别、用到的组件、动效节奏和一个示例镜头（example，可直接交给 engine/shot.js / tools/cards_preview.js / ae/build_ae.py）。示例内容是示意，图片是风格样张（不进正片）。（只放横屏配方；竖屏配方在 cards_v/recipes/。）
 
 选配方的顺序：先看这句口播要讲的是什么（「用来讲」一列），再看场景和焦点；示例镜头直接改文字和图片就能用。
 
@@ -66,14 +66,6 @@
 | `R-INTERVIEW` | 面试题 | 就业：一道高频面试题 + 一句答题要点 | A | {{ }} 重点字 | 2 意象插画、3 氛围装饰 | quote、title | [看图](../../docs/previews/cards/R-INTERVIEW.jpg) |
 | `R-STEP3` | 三步大卡片流转（配贴纸） | 三步总览 / 复盘：大号步骤卡必须内嵌实物贴纸，避免大卡片只有小图标显空 | A | l3、lines 橙线 | 1 实物贴纸 | step | [看图](../../docs/previews/cards/R-STEP3.jpg) |
 | `R-DECL` | 权威声明横幅 + 引用卡 | 合规声明、底线强调（无原文截图时用克莱因蓝横幅卡填满上半屏） | B | [[ ]] 色块 | 1 实物贴纸 | keyword、quote | [看图](../../docs/previews/cards/R-DECL.jpg) |
-| `L-V01` | 竖屏 · 封面钩子 | 开场：第一帧就给出主题和一个能看懂的物件 | A | m1 焦点光晕 | 1 实物贴纸、3 氛围装饰 | title、stat | [看图](../../docs/previews/cards/L-V01.jpg) |
-| `L-V02` | 竖屏 · 英雄物件 + 标签 | 一个关键物件，周围标出它的几个要点（门槛、配置、组成） | A | m1 焦点光晕 | 1 实物贴纸、3 氛围装饰 | title、tag | [看图](../../docs/previews/cards/L-V02.jpg) |
-| `L-V03` | 竖屏 · 步骤纵列 | 步骤、流程（3–4 步），自上而下读 | A | c3 hot | 1 实物贴纸 | title、step | [看图](../../docs/previews/cards/L-V03.jpg) |
-| `L-V04` | 竖屏 · 上下对比 | 二选一对比：上面是对照项，下面是判断（焦点） | A | c2 hot | 1 实物贴纸 | title、chip | [看图](../../docs/previews/cards/L-V04.jpg) |
-| `L-V05` | 竖屏 · 录屏 + 讲解卡 | 实操录屏：上面标题，中间录屏窗口（推镜 / 框选），下面一张卡讲这一步的要点 | A | s1 框选 | 用户录屏 / 截图、1 实物贴纸 | title、shot、keyword | [看图](../../docs/previews/cards/L-V05.jpg) |
-| `L-V06` | 竖屏 · 大数字 | 一个关键数字或状态码，背后压一张相关截图 | A | lines 橙短线 | 用户素材 | — | [看图](../../docs/previews/cards/L-V06.jpg) |
-| `L-V07` | 竖屏 · 手机屏幕 | 证据、通知、截图放进手机（竖屏里手机可以放得很大） | A | m1 焦点光晕 | 1 实物贴纸（device） | title、chip | [看图](../../docs/previews/cards/L-V07.jpg) |
-| `L-V08` | 竖屏 · 反转大字 | 反差：你以为 A，其实是 B（后词撑满宽度） | A | lines 橙分割线 | 3 氛围装饰 | — | [看图](../../docs/previews/cards/L-V08.jpg) |
 
 ## 动效节奏
 
@@ -135,21 +127,12 @@
 - **`R-INTERVIEW` 面试题**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
 - **`R-STEP3` 三步大卡片流转（配贴纸）**：三张大步骤卡依次 rise（错开 0.15s）→ 右上贴纸 drop → 串联引线画出 → 末卡 hot 朱橙焦点
 - **`R-DECL` 权威声明横幅 + 引用卡**：顶部克莱因蓝横幅 rise → 下方引用卡 rise → 重点色块 blockSweep → 贴纸 drop
-- **`L-V01` 竖屏 · 封面钩子**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V02` 竖屏 · 英雄物件 + 标签**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V03` 竖屏 · 步骤纵列**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V04` 竖屏 · 上下对比**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V05` 竖屏 · 录屏 + 讲解卡**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V06` 竖屏 · 大数字**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V07` 竖屏 · 手机屏幕**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
-- **`L-V08` 竖屏 · 反转大字**：标题逐行 maskUp → 卡片 / 图解按槽位顺序 rise（错开 0.12s） → 贴纸 drop（落定回弹 2%） → 文字 rise → 焦点（朱橙）在强调拍 blockSweep；类别 3 和背景动态常驻
 
 ## 怎么用
 
 ```bash
 node tools/cards_preview.js L-K08 R-AI-CHAT   # 只出这几条的预览
-node tools/cards_preview.js                  # 全部横屏 + 总览板 docs/previews/cards/sheet_*.jpg
-node tools/cards_preview.js --portrait       # 全部竖屏（L-V…）+ sheet_v*.jpg + 手机模拟 phone_v.jpg
+node tools/cards_preview.js                  # 全部 + 总览板 docs/previews/cards/sheet_*.jpg
 ```
-- 竖屏配方（`L-V…`，1.10）只能用在竖屏期（episode.json 写 `"orientation": "portrait"`）。
+- 这里只有横屏配方；竖屏配方在 `cards_v/recipes/`。
 - 一期的镜头表（episode.json）里每个镜头写 `recipe: "L-K08"`，再覆盖 `fill` / `cue` 等字段；`ae/build_ae.py` 和网页渲染读同一份镜头描述。

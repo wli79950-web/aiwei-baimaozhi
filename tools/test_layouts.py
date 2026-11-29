@@ -105,12 +105,19 @@ L = copy.deepcopy(GOODV); slot(L, 'c1').update(size='XL', rect=[64, 352, 952, 57
 r = run(L, 'L-T02'); ok(not any('size' in e for e in r['errors']), f'竖屏 XL = 952×576 应通过尺寸档检查：{r["errors"]}')
 expectv('其他画布尺寸', lambda L: L.update(canvas=[720, 1280]), 'canvas 只能是')
 
-print('3. 正式排版 cards/layouts/')
-d = os.path.join(ROOT, 'cards/layouts')
-files = sorted(f for f in os.listdir(d) if f.endswith('.json') and not f.startswith('_'))
-for f in files:
-    r = LL.lint(os.path.join(d, f)); ok(not r['errors'], f'{f}：{r["errors"]}')
-print(f'   {len(files)} 个正式排版')
+print('3. 正式排版 cards/layouts/（横屏）+ cards_v/layouts/（竖屏）')
+n = 0
+for sub, want in (('cards/layouts', 'landscape'), ('cards_v/layouts', 'portrait')):
+    d = os.path.join(ROOT, sub)
+    for f in sorted(f for f in os.listdir(d) if f.endswith('.json') and not f.startswith('_')):
+        r = LL.lint(os.path.join(d, f)); n += 1
+        ok(not r['errors'], f'{sub}/{f}：{r["errors"]}')
+        ok(r['stats'].get('orientation') == want, f'{sub}/{f} 应是{"竖屏" if want == "portrait" else "横屏"}排版')
+print(f'   {n} 个正式排版')
+# 放错库：竖屏排版放进 cards/layouts/ 要报错
+import shutil
+dd = os.path.join(TMP, 'cards', 'layouts'); os.makedirs(dd, exist_ok=True); shutil.copy(os.path.join(ROOT, 'cards_v/layouts/L-V01.json'), dd)
+ok(any('cards_v/layouts' in e for e in LL.lint(os.path.join(dd, 'L-V01.json'))['errors']), '竖屏排版放进 cards/layouts/ 应报错')
 
 print(f'\n{"✗" if fails else "✓"} {passes} 项通过，{fails} 项失败')
 sys.exit(1 if fails else 0)
