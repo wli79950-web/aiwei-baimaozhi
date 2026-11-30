@@ -50,7 +50,9 @@ const only = process.argv.slice(2).filter(a => !a.startsWith('--'));
     }, [DECOR_MAX, bar, CW, CH, ui]));
     const todo = await p.evaluate(() => [...document.querySelectorAll('.todo')].map(t => t.textContent.replace('待补组件', '')));
     report.push(`${r.id}：${errs.length ? '✗ ' + errs.join('；') : '✓'}${todo.length ? '　｜ 待补：' + todo.join(' / ') : ''}`);
-    await p.screenshot({ path: path.join(OUT, r.id + '.jpg'), type: 'jpeg', quality: 82 });
+    const outImg = path.join(OUT, r.id + '.jpg');
+    const buf = await p.screenshot({ type: 'jpeg', quality: 82 });
+    for (let t = 0; t < 4; t++) { try { if (fs.existsSync(outImg)) fs.unlinkSync(outImg); fs.writeFileSync(outImg, buf); break; } catch (e) { if (t === 3) throw e; await p.waitForTimeout(150); } }
     // 竖屏：另存一张去掉预览标注（平台界面区斜线、编号）的干净画面，给手机模拟图用
     if (V) { await p.evaluate(() => document.querySelectorAll('.ui-zone,.idtag').forEach(e => { e.style.display = 'none'; })); await p.screenshot({ path: path.join(TMP, r.id + '_clean.png') }); clean.push({ img: path.join(TMP, r.id + '_clean.png'), label: r.id + ' · ' + r.name.replace(/^竖屏 · /, '') }); }
   }

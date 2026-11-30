@@ -188,7 +188,7 @@ if (acorn) for (const f of ['ae/motion_data.jsx', 'ae/motion_ae.jsx']) {
   if (fs.existsSync(demo)) {
     console.log('5. 演示页逐帧确定性');
     const { chromium } = require('playwright');
-    const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
+    const b = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ['--disable-gpu'] } : {}), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto('file://' + demo); await p.evaluate(() => document.fonts.ready);
     await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {}))));   // 隐藏的图片也先解码，避免首次出现那一帧还没画出来

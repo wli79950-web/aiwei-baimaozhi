@@ -45,7 +45,9 @@
    "tone": "lit",
    "data": {
     "word": "越狱",
-    "exp": "绕开安全限制"
+    "exp": "绕开安全限制",
+    "icon": "lock-open",
+    "en": "JAILBREAK"
    }
   },
   {
@@ -55,7 +57,8 @@
    "data": {
     "word": "Agent 越权",
     "exp": "AI 替你点了[[不该点的按钮]]",
-    "img": "../images/samples/bmz_key.png"
+    "img": "../images/samples/bmz_key.png",
+    "en": "AGENT PRIVILEGE"
    }
   },
   {
@@ -64,7 +67,9 @@
    "size": "L",
    "data": {
     "term": "SSRF",
-    "def": "让服务器替你\n去访问[[内网地址]]"
+    "def": "让服务器替你\n去访问[[内网地址]]",
+    "icon": "globe",
+    "en": "SERVER-SIDE REQUEST"
    }
   },
   {
@@ -75,7 +80,9 @@
    "data": {
     "term": "漏洞赏金",
     "eq": "就是",
-    "def": "厂商按危害给白帽的报酬，\n{{先授权}}，再测试"
+    "def": "厂商按危害给白帽的报酬，\n{{先授权}}，再测试",
+    "img": "../images/samples/bmz_coin.png",
+    "en": "BUG BOUNTY"
    }
   },
   {
@@ -95,7 +102,9 @@
    "data": {
     "value": "80",
     "unit": "%",
-    "label": "体力活交给 AI"
+    "label": "体力活交给 AI",
+    "icon": "zap",
+    "en": "AUTOMATION"
    }
   },
   {
@@ -106,7 +115,21 @@
     "value": "12,000",
     "unit": "条",
     "label": "日志里只有 [[1 条]]是真的",
-    "note": "示意数据"
+    "note": "示意数据",
+    "en": "SIGNAL / NOISE",
+    "icon": "radar"
+   }
+  },
+  {
+   "type": "stat",
+   "label": "数字卡 · L · 写实贴纸",
+   "size": "L",
+   "data": {
+    "value": "12,000",
+    "unit": "条",
+    "label": "可读订单（示意）",
+    "en": "EXPOSED ORDERS",
+    "img": "../images/samples/bmz_radar.png"
    }
   },
   {
@@ -157,7 +180,9 @@
    "tone": "aux",
    "data": {
     "name": "AI 能做",
-    "sub": "批量扫接口"
+    "sub": "批量扫接口",
+    "icon": "cpu",
+    "en": "MACHINE"
    }
   },
   {
@@ -167,7 +192,9 @@
    "tone": "hot",
    "data": {
     "name": "必须人来",
-    "sub": "判断真假"
+    "sub": "判断真假",
+    "icon": "shield-check",
+    "en": "HUMAN"
    }
   },
   {
@@ -177,7 +204,9 @@
    "tone": "card",
    "data": {
     "name": "授权测试",
-    "sub": "有边界，合法"
+    "sub": "有边界，合法",
+    "img": "../images/samples/bmz_key.png",
+    "en": "AUTHORIZED"
    }
   },
   {
@@ -247,7 +276,8 @@
    "size": "L",
    "data": {
     "text": "所有测试必须在\n[[书面授权]]范围内进行",
-    "src": "SRC 规范（示意）"
+    "src": "SRC 规范（示意）",
+    "icon": "shield-check"
    }
   },
   {
@@ -257,7 +287,8 @@
    "tone": "lit",
    "data": {
     "text": "AI 找到的线索，\n要人来{{签字确认}}",
-    "src": "白帽工作守则（示意）"
+    "src": "白帽工作守则（示意）",
+    "img": "../images/samples/bmz_whitehat.png"
    }
   },
   {
@@ -278,7 +309,9 @@
      {
       "text": "抓包代理"
      }
-    ]
+    ],
+    "icon": "clipboard-check",
+    "en": "CHECKLIST"
    }
   },
   {
@@ -303,7 +336,8 @@
      {
       "text": "写报告"
      }
-    ]
+    ],
+    "img": "../images/samples/bmz_briefcase.png"
    }
   },
   {
@@ -424,7 +458,9 @@
     "reqs": [
      "Web 漏洞",
      "[[会用 AI]]"
-    ]
+    ],
+    "icon": "badge-check",
+    "en": "SECURITY ROLE"
    }
   },
   {
@@ -440,7 +476,9 @@
      "[[会用 AI 工具]]",
      "写报告",
      "有 SRC 记录"
-    ]
+    ],
+    "img": "../images/samples/bmz_laptop.png",
+    "en": "PENETRATION TESTER"
    }
   },
   {
@@ -450,7 +488,8 @@
    "data": {
     "lv": "01",
     "name": "HTTP 基础",
-    "state": "done"
+    "state": "done",
+    "icon": "globe"
    }
   },
   {
@@ -461,7 +500,8 @@
     "lv": "02",
     "name": "抓包改包",
     "state": "now",
-    "pct": 60
+    "pct": 60,
+    "icon": "scan-search"
    }
   },
   {
@@ -471,7 +511,8 @@
    "data": {
     "lv": "03",
     "name": "AI 挖洞",
-    "state": "lock"
+    "state": "lock",
+    "icon": "bot"
    }
   },
   {
@@ -481,7 +522,9 @@
    "data": {
     "level": "高危",
     "title": "越权读数据",
-    "score": "8.1"
+    "score": "8.1",
+    "icon": "lock-open",
+    "en": "IDOR"
    }
   },
   {
@@ -491,7 +534,9 @@
    "data": {
     "level": "中危",
     "title": "版本号泄露",
-    "impact": "方便别人找[[已知漏洞]]"
+    "impact": "方便别人找[[已知漏洞]]",
+    "img": "../images/samples/bmz_bug.png",
+    "en": "INFO DISCLOSURE"
    }
   },
   {
@@ -511,7 +556,7 @@
    "tone": "hot",
    "data": {
     "text": "误报",
-    "mark": "✗"
+    "mark": "✕"
    }
   },
   {
@@ -926,7 +971,9 @@
      "=",
      {
       "t": "有效流量",
-      "hot": true
+      "hot": true,
+      "icon": "zap",
+      "en": "VALID TRAFFIC"
      }
     ]
    }
@@ -942,20 +989,24 @@
     "stages": [
      {
       "name": "曝光",
-      "value": "100万"
+      "value": "100万",
+      "icon": "eye"
      },
      {
       "name": "点击",
-      "value": "8万"
+      "value": "8万",
+      "icon": "target"
      },
      {
       "name": "咨询",
-      "value": "6000"
+      "value": "6000",
+      "icon": "message-square"
      },
      {
       "name": "成交",
       "value": "900",
-      "hot": true
+      "hot": true,
+      "icon": "award"
      }
     ]
    }
@@ -979,19 +1030,23 @@
     "cells": [
      {
       "t": "先挖这里",
-      "en": "SWEET SPOT"
+      "en": "SWEET SPOT",
+      "icon": "target"
      },
      {
       "t": "进阶再挑",
-      "en": "HARD MODE"
+      "en": "HARD MODE",
+      "icon": "shield-alert"
      },
      {
       "t": "练手用",
-      "en": "PRACTICE"
+      "en": "PRACTICE",
+      "icon": "wrench"
      },
      {
       "t": "别碰",
-      "en": "SKIP"
+      "en": "SKIP",
+      "icon": "eye-off"
      }
     ],
     "pick": 0,

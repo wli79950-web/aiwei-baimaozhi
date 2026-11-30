@@ -53,7 +53,8 @@
   function svgOf(n) { var I = (typeof self !== 'undefined' && self.ICONS) || (typeof window !== 'undefined' && window.ICONS) || {}; return I[n] || ''; }
   function ico(n, box, cls) {
     if (!n) return '';
-    return '<div class="ic-icon' + (cls ? ' ' + cls : '') + '" data-role="stk" style="left:' + r8(box[0]) + 'px;top:' + r8(box[1]) + 'px;width:' + r8(box[2]) + 'px;height:' + r8(box[2]) + 'px">' + svgOf(n) + '</div>';
+    var badge = cls && /\bbare\b/.test(cls) ? '' : ' ic-ico-badge';
+    return '<div class="ic-icon' + badge + (cls ? ' ' + cls : '') + '" data-role="stk" style="left:' + r8(box[0]) + 'px;top:' + r8(box[1]) + 'px;width:' + r8(box[2]) + 'px;height:' + r8(box[2]) + 'px">' + svgOf(n) + '</div>';
   }
   function fmtNum(v, like) {  // 按目标值的格式（小数位、千分位）写数字
     var s = String(like), dec = (s.split('.')[1] || '').replace(/[^0-9]/g, '').length, comma = s.indexOf(',') >= 0;
@@ -83,80 +84,99 @@
 
   C.keyword = {
     name: '关键词卡', tone: 'card', sizes: 'M / L / XL（或不小于 528×288 的槽位）',
-    fields: { word: '关键词（2–6 字）', exp: '一句白话解释（[[ ]] 色块）', idx: '编号（可省，如 01）', img: '贴纸路径（可省，放右侧）', en: '英文副标（可省，装饰小字）', icon: '线性图标名（可省，libs/icons；放右上，有贴纸时不用）' },
-    beats: { in: '卡片 rise → 关键词 maskUp → 解释 rise → 贴纸 drop', emph: '解释里的色块 blockSweep', out: 'sink' },
+    fields: { word: '关键词（2–6 字）', exp: '一句白话解释（[[ ]] 色块）', idx: '编号（可省，如 01）', img: '贴纸路径（可省，放右侧）', en: '英文副标（可省，装饰小字）', icon: '线性图标名（可省，libs/icons；放右上徽章，有贴纸时不用）' },
+    beats: { in: '卡片 rise → 关键词 maskUp → 解释 rise → 贴纸 / 图标徽章 drop', emph: '解释里的色块 blockSweep', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.35, h * 0.78) : 0, tw = hasImg ? w - iw - pad * 0.55 : w;
-      var wf = clamp(Math.min(h * 0.36, (tw - 2 * pad) / units(d.word) * 0.98), 72, 200);
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.35, h * 0.78) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.25, w * 0.2), 68, 102) : 0;
+      var tw = hasImg ? w - iw - pad * 0.55 : (hasIco ? w - bs - pad * 0.5 : w);
+      var wf = clamp(Math.min(h * 0.34, (tw - 2 * pad) / units(d.word) * 0.96), 64, 196);
+      var wordExtra = hasIco ? ' style="font-size:' + r8(wf) + 'px;padding-right:' + r8(bs + 18) + 'px"' : '';
       return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.55) + 'px"' : '') + '>' +
-        (d.idx ? part('ic-num ic-idx', esc(d.idx), clamp(h * 0.14, MIN, 72), MIN, ' data-role="text"') : '') +
-        part('ic-heavy ic-word', masked(d.word), wf, 72) + enl(d.en) +
+        (d.idx ? part('ic-num ic-idx', esc(d.idx), clamp(h * 0.14, MIN, 72), MIN, ' data-role="text" data-lock-fs="1"') : '') +
+        (hasIco ? '<div class="ic-heavy ic-word" data-fs="' + r8(wf) + '" data-min="64"' + wordExtra + '>' + masked(d.word) + '</div>' : part('ic-heavy ic-word', masked(d.word), wf, 64)) +
+        enl(d.en) +
         (d.exp ? part('ic-text ic-exp', rich(d.exp), clamp(h * 0.13, MIN, 68), MIN, ' data-role="text"') : '') +
         '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '') +
-        (!hasImg && d.icon ? ico(d.icon, [w - pad - Math.min(h * 0.24, 96), pad, Math.min(h * 0.24, 96)]) : '');
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, pad * 0.85, bs]) : '');
     }
   };
 
   C.define = {
     name: '定义卡', tone: 'card', sizes: 'L / XL（或不小于 720×384 的槽位）',
-    fields: { term: '名词', def: '定义（1–3 行，[[ ]] 色块）', eq: '连接词（默认「是」）', en: '英文副标（可省）', img: '贴纸路径（可省，放右侧）' },
-    beats: { in: '左侧竖条 unfold → 名词 maskUp → 连接词、定义 rise → 贴纸 drop', emph: '定义里的色块 blockSweep', out: 'sink' },
+    fields: { term: '名词', def: '定义（1–3 行，[[ ]] 色块）', eq: '连接词（默认「是」）', en: '英文副标（可省）', img: '贴纸路径（可省，放右侧）', icon: '线性图标名（可省，放右上徽章，有贴纸时不用）' },
+    beats: { in: '左侧竖条 unfold → 名词 maskUp → 连接词、定义 rise → 贴纸 / 图标徽章 drop', emph: '定义里的色块 blockSweep', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.34, h * 0.78) : 0;
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.34, h * 0.76) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.22, w * 0.16), 62, 92) : 0;
+      var tf = clamp(h * 0.2, 64, 132);
       return '<div class="ic-rule" data-role="rule"></div><div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.6) + 'px"' : '') + '>' +
-        part('ic-heavy ic-term', masked(d.term), clamp(h * 0.2, 64, 132), MIN) + enl(d.en) +
-        part('ic-text ic-eq', esc(d.eq || '是'), clamp(h * 0.12, MIN, 64), MIN, ' data-role="text"') +
+        '<div class="ic-headrow"' + (hasIco ? ' style="padding-right:' + r8(bs + 16) + 'px"' : '') + '>' + part('ic-heavy ic-term', masked(d.term), tf, MIN) + enl(d.en) + '</div>' +
+        part('ic-text ic-eq', esc(d.eq || '是'), clamp(h * 0.12, MIN, 62), MIN, ' data-role="text"') +
         part('ic-text ic-def', rich(d.def), clamp(h * 0.13, MIN, 68), MIN, ' data-role="text"') +
-        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '');
+        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '') +
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, pad * 0.8, bs]) : '');
     }
   };
 
   C.stat = {
     name: '数字卡', tone: 'card', sizes: 'S / M / L（或任意槽位，数字随高度放大）',
-    fields: { value: '数字（字符串，如 "12,000" "0.3" "403"）', unit: '单位（可省）', label: '这个数字是什么', note: '补充一行（可省，示意数据要标）', en: '英文副标（可省）', img: '贴纸路径（可省，放右侧或圆形顶部）' },
-    beats: { in: '卡片 rise → 数字 countUp → 说明 rise → 贴纸 drop', emph: '色块 blockSweep', out: 'sink' },
+    fields: { value: '数字（字符串，如 "12,000" "0.3" "403"）', unit: '单位（可省）', label: '这个数字是什么', note: '补充一行（可省，示意数据要标）', en: '英文副标（可省）', img: '贴纸路径（可省，放右侧或圆形顶部）', icon: '线性图标名（可省，非圆形且无贴纸时放右上徽章）' },
+    beats: { in: '卡片 rise → 数字 countUp → 说明 rise → 贴纸 / 图标徽章 drop', emph: '色块 blockSweep', out: 'sink' },
     html: function (d, w, h, pad, o) {
-      var hasImg = d.img || d.imgPh, isCircle = o && o.shape === 'circle';
-      var iw = hasImg ? (isCircle ? Math.min(w, h) * 0.23 : Math.min(w * 0.36, h * 0.72)) : 0;
-      var tw = isCircle ? w * 0.72 : (w - (hasImg ? iw + pad * 0.55 : 0));
+      var hasImg = d.img || d.imgPh, isCircle = o && o.shape === 'circle', hasIco = !hasImg && !isCircle && !!d.icon;
+      var iw = hasImg ? (isCircle ? Math.min(w, h) * 0.23 : Math.min(w * 0.3, h * 0.68)) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.24, w * 0.16), 60, 88) : 0;
+      var tw = isCircle ? w * 0.72 : (w - (hasImg ? iw + pad * 0.5 : (hasIco ? bs + pad * 0.4 : 0)));
       var rows = 1 + (d.label ? 1 : 0) + (d.note ? 1 : 0);
-      var nf = clamp(Math.min((h - 2 * pad - (isCircle && hasImg ? iw * 0.85 : 0)) * (rows === 1 ? 0.78 : rows === 2 ? 0.56 : 0.46), (tw - 2 * pad * (isCircle ? 0.4 : 1)) / (String(d.value).length * 0.62 + (d.unit ? 0.9 * String(d.unit).length * 0.5 : 0))), 72, isCircle ? 260 : 320);
-      var bodyStyle = hasImg ? (isCircle ? ' style="padding-top:' + r8(pad + iw * 0.88) + 'px"' : ' style="padding-right:' + r8(iw + pad * 0.55) + 'px"') : '';
-      var imgBox = isCircle ? [(w - iw) / 2, h * 0.11, iw, iw] : [w - iw - pad * 0.4, (h - iw) / 2, iw, iw];
+      var nf = clamp(Math.min((h - 2 * pad - (isCircle && hasImg ? iw * 0.85 : 0)) * (rows === 1 ? 0.76 : rows === 2 ? 0.5 : 0.4), (tw - 2 * pad * (isCircle ? 0.4 : 1)) / (String(d.value).length * 0.62 + (d.unit ? 0.9 * String(d.unit).length * 0.5 : 0))), 68, isCircle ? 250 : 290);
+      var bodyStyle = hasImg ? (isCircle ? ' style="padding-top:' + r8(pad + iw * 0.88) + 'px"' : ' style="padding-right:' + r8(iw + pad * 0.48) + 'px"') : '';
+      var imgBox = isCircle ? [(w - iw) / 2, h * 0.11, iw, iw] : [w - iw - pad * 0.36, (h - iw) / 2, iw, iw];
       return '<div class="ic-body"' + bodyStyle + '>' +
         '<div class="ic-row">' + part('ic-num', esc(d.value), nf, MIN, ' data-role="num" data-to="' + esc(d.value) + '"') +
         (d.unit ? part('ic-unit', esc(d.unit), Math.max(MIN, nf * 0.36), MIN) : '') + '</div>' +
-        (d.label ? part('ic-text ic-lab', rich(d.label), clamp(h * 0.12, MIN, 68), MIN, ' data-role="text"') : '') + enl(d.en) +
+        (d.label && !d.note && h >= 260 ? '<div class="ic-divider"></div>' : '') +
+        (d.label ? part('ic-text ic-lab', rich(d.label), clamp(h * 0.12, MIN, 66), MIN, ' data-role="text"') : '') + enl(d.en) +
         (d.note ? part('ic-text ic-note', rich(d.note), MIN, MIN, ' data-role="text"') : '') +
-        '</div>' + (hasImg ? stk(d, imgBox) : '');
+        '</div>' + (hasImg ? stk(d, imgBox) : '') +
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, pad * 0.8, bs]) : '');
     }
   };
 
   C.step = {
     name: '步骤卡', tone: 'card', sizes: 'S / M / L（或任意槽位；当前步 tone: hot）',
-    fields: { idx: '编号（01）', name: '步骤名（2–6 字）', desc: '一句说明（可省）', img: '贴纸路径（可省，放右上）', en: '英文副标（可省）', icon: '线性图标名（可省，放右上，有贴纸时不用）', step: '把编号写成装饰小字「STEP 01 / 06」（可省，写总数，如 6）' },
-    beats: { in: '卡片 rise（多张按编号错开 0.12s）→ 贴纸 drop', emph: '当前步：朱橙底 blockSweep（hot 卡）', out: 'sink' },
+    fields: { idx: '编号（01）', name: '步骤名（2–6 字）', desc: '一句说明（可省）', img: '贴纸路径（可省，放右上）', en: '英文副标（可省）', icon: '线性图标名（可省，放右上徽章，有贴纸时不用）', step: '把编号写成装饰小字「STEP 01 / 06」（可省，写总数，如 6）' },
+    beats: { in: '卡片 rise（多张按编号错开 0.12s）→ 贴纸 / 图标徽章 drop', emph: '当前步：朱橙底 blockSweep（hot 卡）', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = Math.min(w * 0.42, h * 0.58), is = Math.min(h * 0.28, 84);   // 贴纸在右上，名字在底部，可以从贴纸下面穿过
-      var idx = d.step ? enl('STEP ' + d.idx + ' / ' + String(d.step).padStart(2, '0'), 'ic-stepno') : part('ic-num ic-idx', esc(d.idx), clamp(h * 0.18, MIN, 80), MIN, ' data-role="text"');
+      var hasImg = d.img || d.imgPh, iw = Math.min(w * 0.42, h * 0.56), is = clamp(Math.min(h * 0.28, w * 0.2), 62, 86);
+      var idx = d.step ? enl('STEP ' + d.idx + ' / ' + String(d.step).padStart(2, '0'), 'ic-stepno') : part('ic-num ic-idx', esc(d.idx), clamp(h * 0.18, MIN, 76), MIN, ' data-role="text" data-lock-fs="1"');
       return '<div class="ic-body">' + idx +
         '<div>' + part('ic-heavy ic-name', masked(d.name), clamp(h * 0.24, 56, 100), MIN) + enl(d.en) +
         (d.desc ? part('ic-text ic-desc', rich(d.desc), MIN, MIN, ' data-role="text"') : '') + '</div>' +
-        '</div>' + stk(d, [w - iw - pad * 0.6, pad * 0.6, iw, iw]) + (!hasImg && d.icon ? ico(d.icon, [w - is - pad * 0.8, pad * 0.8, is]) : '');
+        '</div>' + stk(d, [w - iw - pad * 0.55, pad * 0.55, iw, iw]) + (!hasImg && d.icon ? ico(d.icon, [w - is - pad * 0.72, pad * 0.72, is]) : '');
     }
   };
 
   C.chip = {
     name: '对比芯片', tone: 'card', sizes: 'M / L（两片并排，中间放「VS」标注）。判断那一片用 hot；aux（克莱因蓝）只用在 B 场或 S / M 小片——炭黑场里不放大块蓝色',
-    fields: { name: '概念名（2–6 字）', sub: '一句话（可省）', img: '贴纸路径（可省，大号芯片放右侧）', en: '英文副标（可省）', icon: '线性图标名（可省，放在名字上方，有贴纸时自动省略）' },
-    beats: { in: '左片 rise，右片晚 0.15s rise；贴纸 drop', emph: '判断那一片 hot 底 blockSweep', out: 'sink' },
+    fields: { name: '概念名（2–6 字）', sub: '一句话（可省）', img: '贴纸路径（可省，大号芯片放右侧）', en: '英文副标（可省）', icon: '线性图标名（可省，紧凑卡放右上徽章，高卡放居中徽章，有贴纸时自动省略）' },
+    beats: { in: '左片 rise，右片晚 0.15s rise；贴纸 / 图标徽章 drop', emph: '判断那一片 hot 底 blockSweep', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.33, h * 0.78) : 0, tw = hasImg ? w - iw - pad * 0.55 : w;
-      return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.55) + 'px"' : '') + '>' +
-        (!hasImg && d.icon ? '<div class="ic-icon ic-inl" data-role="stk" style="width:' + r8(Math.min(h * 0.2, 76)) + 'px;height:' + r8(Math.min(h * 0.2, 76)) + 'px">' + svgOf(d.icon) + '</div>' : '') +
-        part('ic-heavy ic-name', masked(d.name), clamp(Math.min(h * 0.32, (tw - 2 * pad) / units(d.name)), 64, 132), MIN) + enl(d.en) +
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var cornerIco = hasIco && w >= 440 && (!!d.sub || h <= 220);   // 够宽且有副标或偏扁时放右上微徽章，窄高卡保持居中垂直排布
+      var iw = hasImg ? Math.min(w * 0.33, h * 0.78) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.28, 74), 48, 74) : 0;
+      var tw = hasImg ? w - iw - pad * 0.55 : (cornerIco ? w - bs - pad * 0.5 : w);
+      var nf = clamp(Math.min(h * 0.3, (tw - 2 * pad) / units(d.name)), 60, 128);
+      return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.55) + 'px"' : (cornerIco ? ' style="align-items:flex-start;text-align:left"' : '')) + '>' +
+        (hasIco && !cornerIco ? '<div class="ic-icon ic-inl ic-ico-badge" data-role="stk" style="width:' + r8(bs) + 'px;height:' + r8(bs) + 'px">' + svgOf(d.icon) + '</div>' : '') +
+        (cornerIco ? '<div class="ic-heavy ic-name" data-fs="' + r8(nf) + '" data-min="' + MIN + '" style="font-size:' + r8(nf) + 'px;padding-right:' + r8(bs + 16) + 'px">' + masked(d.name) + '</div>' : part('ic-heavy ic-name', masked(d.name), nf, MIN)) +
+        enl(d.en) +
         (d.sub ? part('ic-text ic-sub', rich(d.sub), clamp(h * 0.14, MIN, 64), MIN, ' data-role="text"') : '') +
-        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '');
+        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '') +
+        (cornerIco ? ico(d.icon, [w - pad * 0.82 - bs, pad * 0.78, bs]) : '');
     }
   };
 
@@ -202,34 +222,41 @@
 
   C.quote = {
     name: '引用卡', tone: 'card', sizes: 'M / L / XL（L：原话 2 行 + 出处一行 ≤ 12 字）',
-    fields: { text: '引用的原话（1–3 行，[[ ]] 色块）', src: '出处（可省；新闻公告类标「示意」）', img: '贴纸路径（可省，放右侧）' },
-    beats: { in: '卡片 rise → 引号、原话、出处依次 rise → 贴纸 drop', emph: '原话里的色块 blockSweep', out: 'sink' },
+    fields: { text: '引用的原话（1–3 行，[[ ]] 色块）', src: '出处（可省；新闻公告类标「示意」）', en: '英文副标（可省）', img: '贴纸路径（可省，放右侧）', icon: '线性图标名（可省，放右上徽章，有贴纸时不用）' },
+    beats: { in: '卡片 rise → 引号、原话、出处依次 rise → 贴纸 / 图标徽章 drop', emph: '原话里的色块 blockSweep', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.28, h * 0.78) : 0;
-      return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.65) + 'px"' : '') + '>' +
-        part('ic-qm', '“', clamp(h * 0.24, 80, 180), 80, ' data-role="text"') +
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.25, h * 0.72) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.22, w * 0.16), 64, 92) : 0;
+      return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.52) + 'px"' : '') + '>' +
+        part('ic-qm', '“', clamp(h * 0.23, 80, 172), 80, ' data-role="text"') +
         part('ic-text ic-qt', rich(d.text), clamp(h * 0.14, MIN, 80), MIN, ' data-role="text"') +
-        (d.src ? part('ic-text ic-src', '— ' + rich(d.src), MIN, MIN, ' data-role="text"') : '') +
-        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.45, (h - iw) / 2, iw, iw]) : '');
+        (d.src ? '<div class="ic-src-row" data-role="text"><i class="ic-src-bar"></i>' + part('ic-text ic-src', rich(d.src), MIN, MIN) + '</div>' : '') +
+        enl(d.en) +
+        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.36, (h - iw) / 2, iw, iw]) : '') +
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, pad * 0.85, bs]) : '');
     }
   };
 
   C.list = {
     name: '清单卡', tone: 'card', sizes: 'L / XL（3–6 项）',
-    fields: { title: '清单标题（可省）', items: '项目数组：字符串，或 {text, state}；state = done 打勾 / now 当前项（整行朱橙）/ 省略为未做', img: '贴纸路径（可省，大号清单放右侧）' },
-    beats: { in: '卡片 rise → 标题 maskUp → 各项依次 rise（错开 0.08s）→ 贴纸 drop', emph: '当前项的色块 blockSweep', out: 'sink' },
+    fields: { title: '清单标题（可省）', en: '英文副标（可省）', items: '项目数组：字符串，或 {text, state}；state = done 打勾 / now 当前项（整行朱橙）/ 省略为未做', img: '贴纸路径（可省，大号清单放右侧）', icon: '线性图标名（可省，放右上徽章，有贴纸时不用）' },
+    beats: { in: '卡片 rise → 标题 maskUp → 各项依次 rise（错开 0.08s）→ 贴纸 / 图标徽章 drop', emph: '当前项的色块 blockSweep', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.32, h * 0.5) : 0, tw = w - (hasImg ? iw + pad * 0.6 : 0);
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.32, h * 0.5) : 0, tw = w - (hasImg ? iw + pad * 0.6 : 0);
+      var bs = hasIco ? clamp(Math.min(h * 0.18, w * 0.16), 60, 84) : 0;
       var items = (d.items || []).map(function (x) { return typeof x === 'string' ? { text: x } : x; });
-      var th = d.title ? clamp(Math.min(h * 0.13, (tw - 2 * pad) / (units(d.title) + 0.4)), 56, 88) : 0;
+      var th = d.title ? clamp(Math.min(h * 0.13, (tw - 2 * pad - (hasIco ? bs + 16 : 0)) / (units(d.title) + 0.4)), 56, 88) : 0;
       var mu = items.reduce(function (m, it) { return Math.max(m, units(String(it.text).replace(/\[\[|\]\]|\{\{|\}\}/g, ''))); }, 2);
-      var fs = clamp(Math.min((h - 2 * pad - th * 1.4) / Math.max(1, items.length) / 1.55, (tw - 2 * pad) / (mu + 1.6)), MIN, 72);
+      var fs = clamp(Math.min((h - 2 * pad - th * 1.4 - (d.en ? 32 : 0)) / Math.max(1, items.length) / 1.55, (tw - 2 * pad) / (mu + 1.6)), MIN, 72);
       return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.6) + 'px"' : '') + '>' +
-        (d.title ? part('ic-heavy ic-lt', masked(d.title), th, MIN) : '') +
+        (d.title ? '<div class="ic-headrow ic-lt">' + part('ic-heavy', masked(d.title), th, MIN) + (d.en ? enl(d.en) : '') + '</div>' : (d.en ? enl(d.en) : '')) +
         '<div class="ic-items">' + items.map(function (it) {
           var st = it.state || 'todo', mk = st === 'done' ? ICON.check : st === 'now' ? ICON.arrow : '';
           return part('ic-it st-' + st + (st === 'now' ? ' bm-sweep' : ''), '<i class="mk">' + mk + '</i><span>' + rich(it.text) + '</span>', fs, MIN, ' data-role="' + (st === 'now' ? 'hl' : 'text') + '"');
-        }).join('') + '</div></div>' + (hasImg ? stk(d, [w - iw - pad * 0.35, (h - iw) / 2, iw, iw]) : '');
+        }).join('') + '</div></div>' + (hasImg ? stk(d, [w - iw - pad * 0.35, (h - iw) / 2, iw, iw]) : '') +
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, pad * 0.85, bs]) : '');
     }
   };
 
@@ -286,47 +313,62 @@
 
   C.jd = {
     name: '岗位 / JD 卡', tone: 'card', sizes: 'L 放 2 个短要求、XL 放 4–6 个（要求胶囊放不下会报溢出）',
-    fields: { role: '岗位名', meta: '薪资 / 城市 / 年限一行（可省，示意数据要标）', reqs: '要求数组；用 [[ ]] 包住整条的那项高亮', img: '贴纸路径（可省，大号岗位卡放右侧）' },
-    beats: { in: '卡片 rise → 岗位名 maskUp → 要求胶囊依次 rise（错开 0.06s）→ 贴纸 drop', emph: '高亮那项本来就是朱橙底', out: 'sink' },
+    fields: { role: '岗位名', meta: '薪资 / 城市 / 年限一行（可省，示意数据要标）', en: '英文副标（可省）', reqs: '要求数组；用 [[ ]] 包住整条的那项高亮', img: '贴纸路径（可省，大号岗位卡放右侧）', icon: '线性图标名（可省，放右上徽章，有贴纸时不用）' },
+    beats: { in: '卡片 rise → 岗位名 maskUp → 要求胶囊依次 rise（错开 0.06s）→ 贴纸 / 图标徽章 drop', emph: '高亮那项本来就是朱橙底', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.24, h * 0.72) : 0;
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.24, h * 0.72) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.22, w * 0.16), 64, 92) : 0;
+      var rf = clamp(h * 0.15, 64, 104);
       return '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.55) + 'px"' : '') + '>' +
-        part('ic-heavy ic-role', masked(d.role), clamp(h * 0.15, 64, 104), MIN) +
+        (hasIco ? '<div class="ic-heavy ic-role" data-fs="' + r8(rf) + '" data-min="' + MIN + '" style="font-size:' + r8(rf) + 'px;padding-right:' + r8(bs + 16) + 'px">' + masked(d.role) + '</div>' : part('ic-heavy ic-role', masked(d.role), rf, MIN)) +
+        enl(d.en) +
         (d.meta ? part('ic-text ic-meta', rich(d.meta), MIN, MIN, ' data-role="text"') : '') +
         '<div class="ic-pills">' + (d.reqs || []).map(function (r) {
           return part('ic-text ic-pill ' + (isHl(r) ? 'hot' : 'ghost'), esc(unHl(r)), MIN, MIN, ' data-role="pill"');
-        }).join('') + '</div></div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '');
+        }).join('') + '</div></div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, (h - iw) / 2, iw, iw]) : '') +
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, pad * 0.85, bs]) : '');
     }
   };
 
   C.skill = {
     name: '技能树节点', tone: 'card', sizes: 'S / M（节点之间的连线在配方里画）',
-    fields: { name: '技能名（2–6 字）', lv: '编号 / 等级（可省）', state: 'done 已会（打勾）/ now 正在学（朱橙）/ lock 未解锁（虚线框）', pct: '进度 0–100（可省）', img: '贴纸路径（可省，放右上）' },
-    beats: { in: '节点 rise → 贴纸 drop', emph: '进度条从左画出 underline', out: 'sink' },
+    fields: { name: '技能名（2–6 字）', lv: '编号 / 等级（可省）', en: '英文副标（可省）', state: 'done 已会（打勾）/ now 正在学（朱橙）/ lock 未解锁（虚线框）', pct: '进度 0–100（可省）', img: '贴纸路径（可省，放右上）', icon: '线性图标名（可省，放右上徽章，有贴纸时不用）' },
+    beats: { in: '节点 rise → 贴纸 / 图标徽章 drop', emph: '进度条从左画出 underline', out: 'sink' },
     html: function (d, w, h, pad) {
-      var st = d.state || 'done', glyph = st === 'done' ? '✓' : st === 'lock' ? '' : '';
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.34, h * 0.46) : 0;
-      return '<div class="ic-body"><div class="ic-sk-top">' + (d.lv ? part('ic-num', esc(d.lv), clamp(h * 0.2, MIN, 72), MIN, ' data-role="text"') : '<span></span>') +
-        (glyph ? part('ic-num ic-glyph', glyph, clamp(h * 0.2, MIN, 72), MIN, ' data-role="text"') : '') + '</div>' +
-        part('ic-heavy ic-name', masked(d.name), clamp(h * 0.24, 56, 96), MIN) +
+      var st = d.state || 'done', glyph = st === 'done' ? '✓' : '';
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.34, h * 0.46) : 0;
+      var bs = hasIco ? clamp(Math.min(h * 0.28, w * 0.22), 54, 78) : 0;
+      var lvf = clamp(h * 0.19, MIN, 66);
+      return '<div class="ic-body"><div class="ic-sk-top">' + (d.lv ? part('ic-num', esc(d.lv), lvf, MIN, ' data-role="text" data-lock-fs="1"') : '<span></span>') +
+        (glyph ? part('ic-num ic-glyph', glyph, lvf, MIN, ' data-role="text" data-lock-fs="1"') : '') + '</div>' +
+        '<div>' + part('ic-heavy ic-name', masked(d.name), clamp(h * 0.23, 54, 88), MIN) + enl(d.en) + '</div>' +
         (d.pct != null ? '<div class="ic-prog"><div class="ic-fill" data-role="bar" style="width:' + clamp(+d.pct, 0, 100) + '%"></div></div>' : '') +
-        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.45, pad * 0.38, iw, iw]) : '');
+        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.45, pad * 0.38, iw, iw]) : '') +
+        (hasIco ? ico(d.icon, [w - bs - pad * 0.68, pad * 0.6, bs]) : '');
     }
   };
 
   var RISK = { '严重': 'r4', '高危': 'r3', '中危': 'r2', '低危': 'r1' };
+  var RISK_ICO = { '严重': 'triangle-alert', '高危': 'triangle-alert', '中危': 'shield-alert', '低危': 'shield' };
   C.risk = {
     name: '风险卡', tone: 'card', sizes: 'M / L',
-    fields: { level: '严重 / 高危 / 中危 / 低危', title: '风险名', impact: '影响一句话（可省）', score: '分数（可省，如 9.8）', img: '贴纸路径（可省，放右侧）' },
-    beats: { in: '卡片 rise → 顶部等级条 unfold → 风险名 maskUp → 影响 rise → 贴纸 drop', emph: '分数 countUp', out: 'sink' },
+    fields: { level: '严重 / 高危 / 中危 / 低危', title: '风险名', en: '英文副标（可省）', impact: '影响一句话（可省）', score: '分数（可省，如 9.8）', img: '贴纸路径（可省，放右侧）', icon: '线性图标名（可省，放正文右上徽章，有贴纸时不用）' },
+    beats: { in: '卡片 rise → 顶部等级条 unfold → 风险名 maskUp → 影响 rise → 贴纸 / 图标徽章 drop', emph: '分数 countUp', out: 'sink' },
     html: function (d, w, h, pad) {
-      var hasImg = d.img || d.imgPh, iw = hasImg ? Math.min(w * 0.3, (h - 88) * 0.76) : 0;
-      return '<div class="ic-strip ' + (RISK[d.level] || 'r3') + '" data-role="rule">' + part('ic-heavy', esc(d.level || '高危'), MIN, MIN) +
+      var hasImg = d.img || d.imgPh, hasIco = !hasImg && !!d.icon;
+      var iw = hasImg ? Math.min(w * 0.24, (h - 88) * 0.7) : 0;
+      var bs = hasIco ? clamp(Math.min((h - 88) * 0.3, w * 0.16), 58, 82) : 0;
+      var lv = d.level || '高危', rico = svgOf(RISK_ICO[lv] || 'triangle-alert');
+      return '<div class="ic-strip ' + (RISK[lv] || 'r3') + '" data-role="rule"><div class="ic-strip-l">' +
+        (rico ? '<i class="tico">' + rico + '</i>' : '') + part('ic-heavy', esc(lv), MIN, MIN) + '</div>' +
         (d.score ? part('ic-num', esc(d.score), MIN, MIN, ' data-role="num" data-to="' + esc(d.score) + '"') : '') + '</div>' +
-        '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.55) + 'px"' : '') + '>' +
-        part('ic-heavy ic-rt', masked(d.title), clamp(h * 0.17, 56, 96), MIN) +
-        (d.impact ? part('ic-text ic-imp', rich(d.impact), clamp(h * 0.11, MIN, 64), MIN, ' data-role="text"') : '') +
-        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.4, 88 + (h - 88 - iw) / 2, iw, iw]) : '');
+        '<div class="ic-body"' + (hasImg ? ' style="padding-right:' + r8(iw + pad * 0.45) + 'px"' : '') + '>' +
+        part('ic-heavy ic-rt', masked(d.title), clamp(h * 0.17, 56, 88), MIN) + enl(d.en) +
+        (d.impact ? part('ic-text ic-imp', rich(d.impact), clamp(h * 0.11, MIN, 60), MIN, ' data-role="text"') : '') +
+        '</div>' + (hasImg ? stk(d, [w - iw - pad * 0.35, 88 + (h - 88 - iw) / 2, iw, iw]) : '') +
+        (hasIco ? ico(d.icon, [w - pad * 0.85 - bs, 88 + pad * 0.65, bs]) : '');
     }
   };
 
@@ -415,12 +457,34 @@
   };
 
   C.flow = {
-    name: '徽章流转', tone: 'none', sizes: '宽条，高 ≥ 560（2–4 个节点横排；去程画在上沿，回程画在下沿虚线）',
-    fields: { nodes: '[{name, en, icon, hot}]', links: '[{from, to, label, en, back}]；back = true 画在下沿（虚线）' },
+    name: '徽章流转', tone: 'none', sizes: '宽条（横排，高 ≥ 560）或竖条（竖屏自动切纵排，高 > 宽）',
+    fields: { nodes: '[{name, en, icon, hot}]', links: '[{from, to, label, en, back}]；back = true 画在回程侧（虚线）' },
     beats: { in: '节点依次 rise → 连线 → 胶囊 rise', emph: 'hot 节点是朱橙（唯一焦点）', out: 'sink' },
     html: function (d, w, h) {
-      var ns = d.nodes || [], n = ns.length || 1, cy = h / 2, r = Math.min(w / n * 0.27, h / 2 - 130, 170);   // 上下各留约 130px 给连线胶囊
-      var xs = ns.map(function (_, i) { return w * (i + 0.5) / n; }), g = '', out = '';
+      var ns = d.nodes || [], n = ns.length || 1, vert = h > w * 1.05, g = '', out = '';
+      if (vert) {
+        var cx = w / 2, r = clamp(Math.min(w * 0.155, (h - 80) / (n * 2.55)), 96, 138);
+        var padY = r + 28, span = h - 2 * padY;
+        var ys = ns.map(function (_, i) { return n > 1 ? padY + span * i / (n - 1) : h / 2; });
+        ns.forEach(function (x, i) {
+          g += '<circle class="ring" cx="' + r8(cx) + '" cy="' + r8(ys[i]) + '" r="' + r8(r + 20) + '"/>';
+          var is = r * 0.38;
+          out += '<div class="ic-node' + (x.hot ? ' hot' : '') + '" style="left:' + r8(cx - r) + 'px;top:' + r8(ys[i] - r) + 'px;width:' + r8(2 * r) + 'px;height:' + r8(2 * r) + 'px">' +
+            (x.icon ? '<div class="ic-icon ic-inl" style="width:' + r8(is) + 'px;height:' + r8(is) + 'px">' + svgOf(x.icon) + '</div>' : '') +
+            part('ic-heavy', esc(x.name), clamp(r * 0.4, MIN, 66), MIN) + enl(x.en) + '</div>';
+        });
+        (d.links || []).forEach(function (l) {
+          var a = ys[l.from], b = ys[l.to], dir = b > a ? 1 : -1, back = !!l.back, side = back ? -1 : 1;
+          var x1 = cx + side * r * 0.84, y1 = a + dir * r * 0.54, x2 = cx + side * r * 0.84, y2 = b - dir * r * 0.54;
+          var qx = cx + side * (r + Math.min(250, w * 0.3)), qy = (y1 + y2) / 2, ang = Math.atan2(y2 - qy, x2 - qx);
+          var px = back ? Math.max(150, cx - r - 148) : Math.min(w - 150, cx + r + 148);
+          g += '<path class="ln' + (back ? ' dash' : '') + '" d="M' + r8(x1) + ' ' + r8(y1) + ' Q' + r8(qx) + ' ' + r8(qy) + ' ' + r8(x2) + ' ' + r8(y2) + '"/><path class="ln hd" d="' + head(r8(x2), r8(y2), ang) + '"/>';
+          out += at(px, qy, pillBox(l.label, l.en), 'ctr');
+        });
+        return '<div class="ic-dia">' + svgWrap(w, h, g) + out + '</div>';
+      }
+      var cy = h / 2, r = Math.min(w / n * 0.27, h / 2 - 130, 170);   // 横排：上下各留约 130px 给连线胶囊
+      var xs = ns.map(function (_, i) { return w * (i + 0.5) / n; });
       ns.forEach(function (x, i) {
         g += '<circle class="ring" cx="' + r8(xs[i]) + '" cy="' + r8(cy) + '" r="' + r8(r + 24) + '"/>';
         var is = r * 0.4;
@@ -439,57 +503,59 @@
   };
 
   C.nest = {
-    name: '嵌套归属', tone: 'none', sizes: '宽 ≥ 1000、高 ≥ 600（外框里 2 个区域）',
+    name: '嵌套归属', tone: 'none', sizes: '宽 ≥ 840、高 ≥ 600（外框里 2 个区域，竖屏自动紧凑）',
     fields: { outer: '外框 {name, en}', zones: '[{name, en, session: {text, icon}, items: [{text, icon}]}]', cross: '越界箭头 {from: 会话所在区域号, to: [区域号, 资源号], label, en}（朱橙，唯一焦点）' },
     beats: { in: '外框 → 区域 → 资源依次 rise', emph: '越界箭头画出 + 边界打叉', out: 'sink' },
     html: function (d, w, h) {
-      var Z = d.zones || [], n = Z.length || 1, top = 96, gap = 64, zw = (w - 80 - gap * (n - 1)) / n, zh = h - top - 40, out = '', g = '', pos = {}, o = d.outer || {};
+      var Z = d.zones || [], n = Z.length || 1, narrow = w < 960;
+      var padX = narrow ? 20 : 40, gap = narrow ? 28 : 64, top = 96, inPad = narrow ? 18 : 32;
+      var zw = (w - 2 * padX - gap * (n - 1)) / n, zh = h - top - (narrow ? 28 : 40), out = '', g = '', pos = {}, o = d.outer || {};
       g += '<rect class="outer" x="2" y="2" width="' + r8(w - 4) + '" height="' + r8(h - 4) + '" rx="36"/>';
-      out += at(40, 24, '<div class="ic-hrow">' + part('ic-heavy', esc(o.name || ''), MIN, MIN) + enl(o.en) + '</div>');
+      out += at(padX, 24, '<div class="ic-hrow">' + part('ic-heavy', esc(o.name || ''), MIN, MIN) + enl(o.en) + '</div>');
       Z.forEach(function (z, i) {
-        var x = 40 + i * (zw + gap), items = z.items || [];
+        var x = padX + i * (zw + gap), items = z.items || [];
         out += '<div class="ic-zone" style="left:' + r8(x) + 'px;top:' + top + 'px;width:' + r8(zw) + 'px;height:' + r8(zh) + 'px"><div class="ic-zh">' + part('ic-heavy', esc(z.name), MIN, MIN) + enl(z.en) + '</div></div>';
         if (z.session) {
-          var sx = x + 32, sy = top + 160, sw = units(z.session.text) * 52 + (z.session.icon ? 60 : 0) + 64;
+          var sx = x + inPad, sy = top + (narrow ? 148 : 160), sw = units(z.session.text) * 52 + (z.session.icon ? 56 : 0) + (narrow ? 48 : 64);
           out += at(sx, sy, '<div class="ic-pillbox row">' + tico(z.session.icon) + part('ic-text', esc(z.session.text), MIN, MIN) + '</div>');
-          pos['s' + i] = [sx + sw, sy + 48];
+          pos['s' + i] = [sx + sw, sy + 44];
         }
         items.forEach(function (it, k) {
-          var ih = 120, iy = top + zh - 32 - (items.length - k) * (ih + 20) + 20, ix = x + 32, iw = zw - 64;
+          var ih = narrow ? 108 : 120, iy = top + zh - (narrow ? 24 : 32) - (items.length - k) * (ih + 20) + 20, ix = x + inPad, iw = zw - 2 * inPad;
           out += '<div class="ic-res" style="left:' + r8(ix) + 'px;top:' + r8(iy) + 'px;width:' + r8(iw) + 'px;height:' + ih + 'px">' + tico(it.icon) + part('ic-text', esc(it.text), MIN, MIN) + '</div>';
-          pos['r' + i + '_' + k] = [ix, iy + ih / 2, iw, iy];
+          pos['r' + i + '_' + k] = [ix, iy + ih / 2, iw, iy, ih];
         });
       });
       var c = d.cross, s = c && pos['s' + c.from], t = c && pos['r' + c.to[0] + '_' + c.to[1]];
       if (s && t) {
-        var fwd = t[0] > s[0], x1 = s[0] + 8, y1 = s[1], x2 = fwd ? t[0] : t[0] + t[2], y2 = t[1], bx = 40 + zw + gap / 2;
+        var fwd = t[0] > s[0], x1 = s[0] + 8, y1 = s[1], x2 = fwd ? t[0] : t[0] + t[2], y2 = t[1], bx = padX + zw + gap / 2;
         var mx = 0.125 * (x1 + x2) + 0.75 * bx, my = (y1 + y2) / 2;
-        g += '<rect class="mk" x="' + r8(t[0]) + '" y="' + r8(t[3]) + '" width="' + r8(t[2]) + '" height="120" rx="22"/>' +
+        g += '<rect class="mk" x="' + r8(t[0]) + '" y="' + r8(t[3]) + '" width="' + r8(t[2]) + '" height="' + r8(t[4]) + '" rx="22"/>' +
              '<path class="ln hot thick" d="M' + r8(x1) + ' ' + r8(y1) + ' C' + r8(bx) + ' ' + r8(y1) + ' ' + r8(bx) + ' ' + r8(y2) + ' ' + r8(x2) + ' ' + r8(y2) + '"/><path class="ln hot thick" d="' + head(r8(x2), r8(y2), fwd ? 0 : Math.PI, 20) + '"/>' +
              '<circle class="xmk" cx="' + r8(mx) + '" cy="' + r8(my) + '" r="24"/><path class="xmkx" d="M' + r8(mx - 9) + ' ' + r8(my - 9) + ' l18 18 M' + r8(mx + 9) + ' ' + r8(my - 9) + ' l-18 18"/>';
-        out += at(mx + 34, my - 60, enl('BOUNDARY'));
-        if (c.label) out += at(t[0] + t[2] / 2, top + 150, pillBox(c.label, c.en), 'ctr-x');
+        out += at(mx + 34, my - (narrow ? 28 : 60), enl('BOUNDARY'));
+        if (c.label) out += at(narrow ? bx : (t[0] + t[2] / 2), narrow ? Math.max(top + 244, my - 124) : (top + 150), pillBox(c.label, c.en), 'ctr-x');
       }
       return '<div class="ic-dia">' + svgWrap(w, h, g) + out + '</div>';
     }
   };
 
   C.wall = {
-    name: '证据墙', tone: 'none', sizes: '宽 ≥ 1000、高 ≥ 600（3–5 张截图，倾斜叠放）',
+    name: '证据墙', tone: 'none', sizes: '宽 ≥ 840、高 ≥ 600（3–5 张截图，倾斜叠放）',
     fields: { shots: '[{img, title}]（最后一张在最上面、不倾斜，是焦点）', mark: '焦点截图上的框选 [x, y, w, h]（0–1，可省）', note: '框选处的标注（可省，朱橙胶囊 + 引线）' },
     beats: { in: '截图依次 rise（错开 0.12s）→ 框选 drop → 标注 rise', emph: '—', out: 'sink' },
     html: function (d, w, h) {
-      var S = d.shots || [], n = S.length, ww = w * 0.46, hh = Math.min(ww * 0.62, h * 0.48), out = '', g = '';
-      var spots = [[0, 0.02, -4], [0.54, 0, 3], [0.02, 0.5, 3], [0.54, 0.46, -3]];
+      var S = d.shots || [], n = S.length, narrow = w <= 960, ww = w * (narrow ? 0.48 : 0.46), hh = Math.min(ww * 0.62, h * 0.48), out = '', g = '';
+      var spots = narrow ? [[0, 0.02, -3], [0.49, 0.01, 3], [0.02, 0.48, 3], [0.49, 0.45, -2.5]] : [[0, 0.02, -4], [0.54, 0, 3], [0.02, 0.5, 3], [0.54, 0.46, -3]];
       S.forEach(function (s, i) {
-        var last = i === n - 1, sw = last ? ww * 1.14 : ww, sh = last ? hh * 1.14 : hh, x, y, r;
+        var last = i === n - 1, sw = last ? ww * 1.16 : ww, sh = last ? hh * 1.16 : hh, x, y, r;
         if (last) { x = (w - sw) / 2; y = (h - sh) / 2 - h * 0.05; r = 0; } else { var sp = spots[i % 4]; x = sp[0] * w; y = sp[1] * h; r = sp[2]; }
         out += '<div class="ic-sw" style="left:' + r8(x) + 'px;top:' + r8(y) + 'px;width:' + r8(sw) + 'px;height:' + r8(sh) + 'px;rotate:' + r + 'deg">' + winBar2(s.title) + '<div class="ic-area">' + (s.img ? '<img src="' + esc(s.img) + '" alt="">' : '') + '</div></div>';
         if (last && d.mark) {
           var m = d.mark, bx = x + m[0] * sw, by = y + 44 + m[1] * (sh - 44), bw = m[2] * sw, bh = m[3] * (sh - 44);
           g += '<rect class="mk" x="' + r8(bx) + '" y="' + r8(by) + '" width="' + r8(bw) + '" height="' + r8(bh) + '" rx="8"/>';
           if (d.note) {
-            var ex = Math.min(w - 160, bx + bw + 90), ey = h - 46;
+            var ex = Math.min(w - 170, bx + bw + 90), ey = h - 46;
             g += '<polyline class="ln hot" points="' + r8(bx + bw) + ',' + r8(by + bh / 2) + ' ' + r8(ex) + ',' + r8(by + bh / 2) + ' ' + r8(ex) + ',' + r8(ey - 44) + '"/><circle class="dt hot" cx="' + r8(ex) + '" cy="' + r8(ey - 44) + '" r="7"/>';
             out += at(ex, ey, '<div class="ic-pillbox hot">' + part('ic-text', rich(d.note), MIN, MIN) + '</div>', 'ctr');
           }
@@ -622,7 +688,7 @@
 
   C.formula = {
     name: '公式', tone: 'none', sizes: '宽条（横排）或竖条（竖排，竖屏常用）；3–7 项',
-    fields: { items: '项数组：字符串或 {t, en, hot}；单个运算符（× + − = ÷ → ≈）画成圆形符号。例：["流量", "×", "转化率", "×", "客单价", "=", {t: "收入", hot: true}]', dir: 'row / col（可省：宽 ≥ 高 × 1.3 时横排）' },
+    fields: { items: '项数组：字符串或 {t, en, icon, hot}；单个运算符（× + − = ÷ → ≈）画成圆形符号。例：["流量", "×", "转化率", "×", "客单价", "=", {t: "收入", hot: true}]', dir: 'row / col（可省：宽 ≥ 高 × 1.3 时横排）' },
     beats: { in: '按顺序逐项 pop（项 0.16s、符号 0.1s 错开）', emph: 'hot 那一项朱橙（唯一焦点）', out: 'sink' },
     html: function (d, w, h) {
       var it = (d.items || []).map(item), row = d.dir ? d.dir === 'row' : w >= h * 1.3, terms = it.filter(function (x) { return !OPS[x.t]; }).length || 1;
@@ -630,7 +696,8 @@
                    : clamp(Math.min((h - 90 * (it.length - terms)) / (terms * 2.1), w / 8), MIN, 120);
       var out = it.map(function (x) {
         if (OPS[x.t]) { var os = Math.max(MIN, fs * 0.8); return '<div class="ic-op" data-role="fop" style="width:' + r8(os * 1.5) + 'px;height:' + r8(os * 1.5) + 'px;font-size:' + r8(os) + 'px">' + esc(x.t) + '</div>'; }
-        return '<div class="ic-fterm' + (x.hot ? ' hot' : '') + '" data-role="fterm">' + part('ic-heavy', rich(x.t), fs, MIN) + enl(x.en) + '</div>';
+        var inner = x.icon ? '<div class="ic-fterm-row">' + tico(x.icon) + part('ic-heavy', rich(x.t), fs, MIN) + '</div>' : part('ic-heavy', rich(x.t), fs, MIN);
+        return '<div class="ic-fterm' + (x.hot ? ' hot' : '') + '" data-role="fterm">' + inner + enl(x.en) + '</div>';
       }).join('');
       return '<div class="ic-fx' + (row ? '' : ' col') + '">' + out + '</div>';
     }
@@ -638,16 +705,22 @@
 
   C.funnel = {
     name: '漏斗', tone: 'none', sizes: '高 ≥ 600（3–5 层，每层约 140–220px 高）；最窄一层宽 ≥ 槽位 42%',
-    fields: { stages: '[{name, value, en, hot}]，自上而下；value = 这一层的数（可省，如 10,000 / 12%）；hot = 本期要讲的那层（朱橙）' },
+    fields: { stages: '[{name, value, en, icon, hot}]，自上而下；value = 这一层的数（可省，如 10,000 / 12%）；hot = 本期要讲的那层（朱橙）' },
     beats: { in: '自上而下逐层 pop（错开 0.14s）', emph: 'hot 那层朱橙', out: 'sink' },
     html: function (d, w, h) {
-      var S = d.stages || [], n = Math.max(1, S.length), g = 14, sh = (h - g * (n - 1)) / n, minw = 0.42, out = '';
+      var S = d.stages || [], n = Math.max(1, S.length), g = 14, sh = (h - g * (n - 1)) / n, minw = 0.44, out = '';
       var wid = function (i) { return w * (1 - (1 - minw) * i / n); };
       S.forEach(function (s, i) {
         var y = i * (sh + g), wt = wid(i), wb = wid(i + 1), a = (w - wt) / 2, b = (w - wb) / 2;
-        var fs = clamp(sh * 0.36, MIN, 84);
+        var fs = clamp(sh * 0.35, MIN, 82);
+        var edgeCol = s.hot ? 'rgba(255,255,255,.34)' : 'rgba(245,238,223,.18)';
+        var topCol = s.hot ? 'rgba(255,255,255,.46)' : 'rgba(245,238,223,.28)';
+        var fsvg = '<svg class="ic-fsvg" viewBox="0 0 ' + r8(w) + ' ' + r8(sh) + '" preserveAspectRatio="none">' +
+          '<polygon points="' + r8(a + 1) + ',1 ' + r8(w - a - 1) + ',1 ' + r8(w - b - 1) + ',' + r8(sh - 1) + ' ' + r8(b + 1) + ',' + r8(sh - 1) + '" fill="none" stroke="' + edgeCol + '" stroke-width="2"/>' +
+          '<line x1="' + r8(a + 1) + '" y1="1.5" x2="' + r8(w - a - 1) + '" y2="1.5" stroke="' + topCol + '" stroke-width="3"/></svg>';
         out += '<div class="ic-fs' + (s.hot ? ' hot' : '') + '" data-role="fstage" style="left:0;top:' + r8(y) + 'px;width:' + r8(w) + 'px;height:' + r8(sh) + 'px;clip-path:polygon(' +
-          r8(a) + 'px 0,' + r8(w - a) + 'px 0,' + r8(w - b) + 'px 100%,' + r8(b) + 'px 100%)"><div class="ic-fsr">' + part('ic-heavy', esc(s.name), fs, MIN) +
+          r8(a) + 'px 0,' + r8(w - a) + 'px 0,' + r8(w - b) + 'px 100%,' + r8(b) + 'px 100%)">' + fsvg +
+          '<div class="ic-fsr">' + (s.icon ? tico(s.icon) : '') + part('ic-heavy', esc(s.name), fs, MIN) +
           (s.value != null ? part('ic-fv', esc(s.value), fs, MIN) : '') + '</div>' + (s.en ? enl(s.en) : '') + '</div>';
       });
       return '<div class="ic-dia">' + out + '</div>';
@@ -656,7 +729,7 @@
 
   C.matrix = {
     name: '四象限', tone: 'none', sizes: '接近正方形，≥ 640×640',
-    fields: { x: '横轴 {name, lo, hi}（name 有意义 ≥ 52px；lo / hi 是两端装饰小字）', y: '纵轴 {name, lo, hi}', cells: '四格 [左上, 右上, 左下, 右下]：字符串或 {t, en}', pick: '焦点格序号（0–3，朱橙）',
+    fields: { x: '横轴 {name, lo, hi}（name 有意义 ≥ 52px；lo / hi 是两端装饰小字）', y: '纵轴 {name, lo, hi}', cells: '四格 [左上, 右上, 左下, 右下]：字符串或 {t, en, icon}', pick: '焦点格序号（0–3，朱橙）',
               dot: '移位的点 {from: 格序号}（可省）：强调拍从 from 格滑到 pick 格（图形变换）' },
     beats: { in: '轴 rise → 四格依次 pop', emph: '点从 from 格滑到 pick 格；pick 格朱橙', out: 'sink' },
     html: function (d, w, h) {
@@ -665,10 +738,14 @@
       (d.cells || []).slice(0, 4).forEach(function (c, i) {
         c = item(c); var p = cell(i), hot = i === d.pick;
         out += '<div class="ic-cell' + (hot ? ' hot' : '') + '" data-role="mcell" style="left:' + r8(p[0]) + 'px;top:' + r8(p[1]) + 'px;width:' + r8(cw) + 'px;height:' + r8(ch) + 'px">' +
-          part('ic-heavy', rich(c.t), clamp(Math.min(ch * 0.2, cw / (units(c.t) + 1)), MIN, 88), MIN) + enl(c.en) + '</div>';
+          part('ic-heavy', rich(c.t), clamp(Math.min(ch * 0.2, cw / (units(c.t) + 1)), MIN, 88), MIN) + enl(c.en) +
+          (c.icon ? '<div class="ic-cell-ico">' + svgOf(c.icon) + '</div>' : '') + '</div>';
       });
-      svg += '<path class="ln" d="M' + r8(gx - 2) + ' ' + r8(gy + gh + 22) + ' L' + r8(gx + gw) + ' ' + r8(gy + gh + 22) + '"/><path class="ln hd" d="' + head(r8(gx + gw), r8(gy + gh + 22), 0) + '"/>' +
-             '<path class="ln" d="M' + r8(gx + 2) + ' ' + r8(gy + gh + 22) + ' L' + r8(gx + 2) + ' ' + r8(gy - 26) + '"/><path class="ln hd" d="' + head(r8(gx + 2), r8(gy - 26), -Math.PI / 2) + '"/>';
+      var axY = gy + gh + 22, midX = gx + cw + gap / 2, midY = gy + ch + gap / 2;
+      svg += '<path class="ln" d="M' + r8(gx - 2) + ' ' + r8(axY) + ' L' + r8(gx + gw) + ' ' + r8(axY) + '"/><path class="ln hd" d="' + head(r8(gx + gw), r8(axY), 0) + '"/>' +
+             '<path class="ln" d="M' + r8(gx + 2) + ' ' + r8(axY) + ' L' + r8(gx + 2) + ' ' + r8(gy - 26) + '"/><path class="ln hd" d="' + head(r8(gx + 2), r8(gy - 26), -Math.PI / 2) + '"/>' +
+             '<line class="ln axis" x1="' + r8(midX) + '" y1="' + r8(axY - 6) + '" x2="' + r8(midX) + '" y2="' + r8(axY + 6) + '"/>' +
+             '<line class="ln axis" x1="' + r8(gx - 4) + '" y1="' + r8(midY) + '" x2="' + r8(gx + 8) + '" y2="' + r8(midY) + '"/>';
       out += '<div class="ic-ax y" style="left:' + r8(gx + 24) + 'px;top:0">' + part('ic-heavy', esc(Y.name || ''), MIN, MIN, ' data-role="text"') + (Y.hi ? enl(Y.hi) : '') + '</div>';
       out += '<div class="ic-ax x" style="right:0;top:' + r8(gy + gh + 34) + 'px">' + part('ic-heavy', esc(X.name || ''), MIN, MIN, ' data-role="text"') + (X.hi ? enl(X.hi) : '') + '</div>';
       if (d.dot && d.pick != null) {
@@ -686,6 +763,8 @@
     html: function (d, w, h) {
       var N = d.nodes || [], n = Math.max(1, N.length), cx = w / 2, cy = h / 2, r = clamp(Math.min(w, h) * 0.16, 110, 170), R = Math.min(w, h) / 2 - r - 8, svg = '', out = '';
       var pos = function (i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + R * Math.cos(a), cy + R * Math.sin(a), a]; };
+      // 中心雷达轨道虚线环，呼应白帽志工作台母题
+      svg += '<circle class="ring" cx="' + r8(cx) + '" cy="' + r8(cy) + '" r="' + r8(R - r - 18) + '"/>';
       N.forEach(function (_, i) {   // 节点之间的弧形箭头（顺时针）
         var a0 = -Math.PI / 2 + i * 2 * Math.PI / n + (r + 22) / R, a1 = -Math.PI / 2 + (i + 1) * 2 * Math.PI / n - (r + 22) / R;
         if (a1 <= a0) return;
@@ -711,16 +790,24 @@
     html: function (d, w, h) {
       var I = d.items || [], n = Math.max(1, I.length), num = function (v) { return parseFloat(String(v).replace(/,/g, '')) || 0; };
       var mx = Math.max.apply(null, I.map(function (x) { return num(x.value); }).concat([1])), nameH = 96, valH = 104, noteH = d.note ? 80 : 0, area = h - nameH - valH - noteH;
-      var slot = w / n, bw = clamp(slot * 0.58, 120, 260), out = '';
-      I.forEach(function (x, i) {
-        var bh = Math.max(24, area * num(x.value) / mx), bx = slot * i + (slot - bw) / 2, by = valH + area - bh;
-        out += '<div class="ic-col' + (x.hot ? ' hot' : '') + '" data-role="grow" style="left:' + r8(bx) + 'px;top:' + r8(by) + 'px;width:' + r8(bw) + 'px;height:' + r8(bh) + 'px"></div>';
-        out += '<div class="ic-colv" style="left:' + r8(slot * i) + 'px;top:' + r8(by - valH) + 'px;width:' + r8(slot) + 'px;height:' + valH + 'px">' +
-          part('ic-num' + (x.hot ? ' now' : ''), esc(x.value), clamp(valH * 0.7, MIN, 84), MIN, ' data-role="num" data-to="' + esc(x.value) + '"') + (x.unit ? part('ic-cu', esc(x.unit), MIN, MIN) : '') + '</div>';
-        out += '<div class="ic-coln" style="left:' + r8(slot * i) + 'px;top:' + r8(valH + area + 16) + 'px;width:' + r8(slot) + 'px">' + part('ic-heavy', esc(x.name), clamp(Math.min(64, slot / (units(x.name) + 0.4)), MIN, 64), MIN, ' data-role="text"') + '</div>';
+      var slot = w / n, bw = clamp(slot * 0.56, 120, 250), out = '', base = valH + area, svg = '';
+      // 精密仪表盘基线 + 3 条水平参考虚线
+      [0.25, 0.5, 0.75].forEach(function (f) {
+        var gy = r8(base - area * f);
+        svg += '<line class="ln grid" x1="16" y1="' + gy + '" x2="' + r8(w - 16) + '" y2="' + gy + '"/>';
       });
-      if (d.note) out += '<div class="ic-coln note" style="left:0;top:' + r8(h - noteH + 16) + 'px;width:' + r8(w) + 'px">' + part('ic-text dim', rich(d.note), MIN, MIN, ' data-role="text"') + '</div>';
-      return '<div class="ic-dia">' + out + '</div>';
+      svg += '<line class="ln axis" x1="12" y1="' + r8(base) + '" x2="' + r8(w - 12) + '" y2="' + r8(base) + '"/>' +
+             '<line class="ln axis" x1="12" y1="' + r8(base - 8) + '" x2="12" y2="' + r8(base + 8) + '"/>' +
+             '<line class="ln axis" x1="' + r8(w - 12) + '" y1="' + r8(base - 8) + '" x2="' + r8(w - 12) + '" y2="' + r8(base + 8) + '"/>';
+      I.forEach(function (x, i) {
+        var bh = Math.max(24, area * num(x.value) / mx), bx = slot * i + (slot - bw) / 2, by = base - bh;
+        out += '<div class="ic-col' + (x.hot ? ' hot' : '') + '" data-role="grow" style="left:' + r8(bx) + 'px;top:' + r8(by) + 'px;width:' + r8(bw) + 'px;height:' + r8(bh) + 'px;z-index:2"></div>';
+        out += '<div class="ic-colv" style="left:' + r8(slot * i) + 'px;top:' + r8(by - valH) + 'px;width:' + r8(slot) + 'px;height:' + valH + 'px;z-index:4">' +
+          part('ic-num' + (x.hot ? ' now' : ''), esc(x.value), clamp(valH * 0.7, MIN, 84), MIN, ' data-role="num" data-to="' + esc(x.value) + '"') + (x.unit ? part('ic-cu', esc(x.unit), MIN, MIN) : '') + '</div>';
+        out += '<div class="ic-coln" style="left:' + r8(slot * i) + 'px;top:' + r8(base + 18) + 'px;width:' + r8(slot) + 'px;z-index:4">' + part('ic-heavy', esc(x.name), clamp(Math.min(64, slot / (units(x.name) + 0.4)), MIN, 64), MIN, ' data-role="text"') + '</div>';
+      });
+      if (d.note) out += '<div class="ic-coln note" style="left:0;top:' + r8(h - noteH + 16) + 'px;width:' + r8(w) + 'px;z-index:4">' + part('ic-text dim', rich(d.note), MIN, MIN, ' data-role="text"') + '</div>';
+      return '<div class="ic-dia">' + svgWrap(w, h, svg).replace('class="ic-svg"', 'class="ic-svg" style="z-index:1"') + out + '</div>';
     }
   };
 
@@ -743,7 +830,7 @@
     var w = rect[2], h = rect[3], tone = o.tone || (type === 'skill' ? ({ now: 'hot', lock: 'ghost' }[d.state] || 'card') : c.tone);
     var pad = tone === 'none' ? 0 : r8(clamp(Math.min(w, h) * 0.1, 24, 48));
     var el = document.createElement('div');
-    el.className = 'ic ic-' + type + ' t-' + tone + ((d.img || d.imgPh) ? ' has-img' : '');
+    el.className = 'ic ic-' + type + ' t-' + tone + ((d.img || d.imgPh) ? ' has-img' : '') + (!(d.img || d.imgPh) && d.icon ? ' has-ico' : '');
     el.dataset.ic = type; el.dataset.tone = tone;
     el.style.cssText = 'left:' + rect[0] + 'px;top:' + rect[1] + 'px;width:' + w + 'px;height:' + h + 'px;--pad:' + pad + 'px;--r:' + radius(w, h) + 'px';
     if (o.shape === 'circle' || c.shape === 'circle') {
@@ -755,7 +842,14 @@
     return el;
   }
 
-  // 自动缩放：所有 data-fs 部件同比缩小，直到卡片里放得下；每个部件不低于自己的 data-min。放不下就标 data-fit="overflow"
+  // 自动缩放：两阶段智能缩放（1.14）——先单独微缩自身横向溢出的部件，不连坐锁定编号（如技能树 01–06）；
+  // 若整卡仍纵向溢出，再优先缩放非锁定部件，最后才全卡缩放。每个部件严格不低于自己的 data-min，放不下仍标 data-fit="overflow"。
+  function partOverX(p) {
+    if (p.scrollWidth > p.clientWidth + 1) return true;
+    var ls = p.querySelectorAll('.ic-ln,[data-role="line"]');
+    for (var i = 0; i < ls.length; i++) if (ls[i].scrollWidth > ls[i].clientWidth + 1) return true;
+    return false;
+  }
   function overflowing(el) {
     // 图解组件（.ic-dia）本来就有倾斜、外侧标签，允许略出槽位；只查每个文字部件自己放不放得下（画面边界由预览脚本另查）
     var b = el.querySelector('.ic-dia') ? null : (el.querySelector('.ic-body') || el);
@@ -763,7 +857,7 @@
     if (!b) b = el;
     var ps = el.querySelectorAll('[data-fs]');
     for (var i = 0; i < ps.length; i++) {
-      if (ps[i].scrollWidth > ps[i].clientWidth + 1) return true;
+      if (partOverX(ps[i])) return true;
       // 纵向只查会裁切的部件（如终端行区）；不裁切的部件字形上沿超出 1–2px 不算溢出
       if (getComputedStyle(ps[i]).overflowY !== 'visible' && ps[i].scrollHeight > ps[i].clientHeight + 1) return true;
     }
@@ -773,17 +867,41 @@
   }
   function fit(el) {
     var ps = [].slice.call(el.querySelectorAll('[data-fs]'));
-    var k = 1, ok = !overflowing(el);
-    while (!ok && k > 0.2) {
-      k -= 0.02;
-      var floor = true;
+    var ok = !overflowing(el);
+    // 阶段 1：仅缩小自身横向溢出的部件，保护同卡编号 / 副标不被连坐
+    if (!ok) {
       ps.forEach(function (p) {
-        var v = Math.max(+p.dataset.min, Math.round(+p.dataset.fs * k));
-        if (v > +p.dataset.min) floor = false;
-        p.style.fontSize = v + 'px';
+        var k = 1;
+        while (partOverX(p) && k > 0.2) {
+          k -= 0.02;
+          var v = Math.max(+p.dataset.min, Math.round(+p.dataset.fs * k));
+          p.style.fontSize = v + 'px';
+          if (v <= +p.dataset.min) break;
+        }
       });
       ok = !overflowing(el);
-      if (floor) break;
+    }
+    // 阶段 2：若整卡仍溢出，优先同比缩非锁定部件，再视需要兜底缩全部部件
+    if (!ok) {
+      var shrink = function (list) {
+        var k = 1;
+        while (!ok && k > 0.2) {
+          k -= 0.02;
+          var floor = true;
+          list.forEach(function (p) {
+            var cur = parseFloat(p.style.fontSize) || +p.dataset.fs;
+            var target = Math.max(+p.dataset.min, Math.round(+p.dataset.fs * k));
+            var v = Math.min(cur, target);
+            if (v > +p.dataset.min) floor = false;
+            p.style.fontSize = v + 'px';
+          });
+          ok = !overflowing(el);
+          if (floor) break;
+        }
+      };
+      var unlocked = ps.filter(function (p) { return !p.dataset.lockFs; });
+      if (unlocked.length && unlocked.length < ps.length) shrink(unlocked);
+      if (!ok) shrink(ps);
     }
     el.dataset.fit = ok ? 'ok' : 'overflow';
     return ok;

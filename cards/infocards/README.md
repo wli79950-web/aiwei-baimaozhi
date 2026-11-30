@@ -51,9 +51,9 @@ window.renderAt = t => IC.animate(el, t, { in: 0.3, emph: 1.0, out: 4.2 });   //
 | `risk` | 风险卡 | card | M / L | `level` 严重 / 高危 / 中危 / 低危；`title` 风险名；`impact` 影响一句话（可省）；`score` 分数（可省，如 9.8） | 卡片 rise → 顶部等级条 unfold → 风险名 maskUp → 影响 rise ／ 分数 countUp ／ sink |
 | `verdict` | 结论卡 | lit | M / L / XL | `text` 结论（1–2 行，[[ ]] 色块）；`why` 理由一句（可省）；`mark` ✓ / ✗ / !（默认 ✓） | 卡片 rise → 圆形记号 drop → 结论 maskUp → 理由 rise ／ 结论里的色块 blockSweep ／ sink |
 | `tier` | 档位卡 | card | 宽条：高 160–240，宽 ≥ 720（多档竖排，讲到的那档换 hot） | `level` 档名；`desc` 说明一句（可省）；`value` 数值（如 9.0–10）；`band` 左侧色带 hot / aux / lit / card（默认 hot）；`img` 贴纸（可省，压在色带上） | 票从下 rise（多张错开 0.12s）→ 贴纸 drop ／ 讲到的那张换 hot ／ sink |
-| **1.8 / 1.9 新增字段** | — | — | — | `en` 英文副标（keyword / define / stat / step / chip / tag / verdict / tier）；`icon` 线性图标名（keyword / step / chip / tag，`libs/icons/`）；**1.9 全系大号卡片原生支持 `img` 贴纸内嵌**（keyword / define / quote / list / stat / verdict / chip / jd / skill / risk / step / tier）；verdict 的 `markTone: 'aux'`（克莱因蓝记号）；step 的 `step`（总数，编号写成「STEP 01 / 06」）；tier 的 `score`（0–10 的 CVSS 刻度条）；任意卡 `render(..., { tilt })` 倾斜 | — |
+| **1.8 / 1.9 新增字段** | — | — | — | `en` 英文副标（keyword / define / stat / step / chip / tag / quote / list / jd / risk / verdict / tier）；`icon` 线性图标名（keyword / define / stat / step / chip / tag / quote / list / jd / skill / risk / formula / funnel / matrix，`libs/icons/`，配合硬件风徽章托底）；**全系大号卡片原生支持 `img` 贴纸内嵌**（带径向微光托台与双层物理阴影，keyword / define / quote / list / stat / verdict / chip / jd / skill / risk / step / tier）；verdict 的 `markTone: 'aux'`（克莱因蓝记号）；step 的 `step`（总数，编号写成「STEP 01 / 06」）；tier 的 `score`（0–10 的 CVSS 刻度条）；任意卡 `render(..., { tilt })` 倾斜 | — |
 | `ring` | 圆环图 | none | 宽 ≥ 1000、高 ≥ 600（两侧各约 280px 放标签） | `center` 中心名词；`centerEn`；`items` [{name, en, pct, hot}]，3–6 类，hot = 本期那类（朱橙、外移） | 整体 rise → 标签 rise |
-| `flow` | 徽章流转 | none | 宽条，高 ≥ 560 | `nodes` [{name, en, icon, hot}]（2–4 个）；`links` [{from, to, label, en, back}]（back 画在下沿虚线） | 节点 rise → 连线 → 胶囊 |
+| `flow` | 徽章流转 | none | 宽条高 ≥ 560（横排）或高 > 宽（竖屏自动切竖向 3 节点 + 左右双弧） | `nodes` [{name, en, icon, hot}]（2–4 个）；`links` [{from, to, label, en, back}]（横排 back 画下沿虚线，竖排正向在右、返回在左） | 节点 rise → 连线 → 胶囊 |
 | `nest` | 嵌套归属 | none | 宽 ≥ 1000、高 ≥ 600 | `outer` {name, en}；`zones` [{name, en, session: {text, icon}, items: [{text, icon}]}]；`cross` {from, to: [区, 项], label}（越界箭头 + 边界打叉，朱橙） | 外框 → 区域 → 资源 → 越界箭头 |
 | `wall` | 证据墙 | none | 宽 ≥ 1000、高 ≥ 600 | `shots` [{img, title}]（3–5 张，最后一张在最上面是焦点）；`mark` 框选；`note` 标注 | 截图依次 rise → 框选 → 标注 |
 | `vtrack` | 竖向进度 | none | 竖条，宽 ≥ 400 | `items` 步骤名；`now` 当前序号；`en` 顶部装饰小字 | 自上而下 rise |
@@ -64,9 +64,9 @@ window.renderAt = t => IC.animate(el, t, { in: 0.3, emph: 1.0, out: 4.2 });   //
 | `lens` | 放大镜 | dark（圆形） | 正方形槽位（≥ 384×384），圆形 | `text` 放大的字段（等宽，[[ ]] 色块）；`label` 上方一句说明（可省）；`note` 下方一句（可省） | 圆 rise → 字段 maskUp ／ 字段色块 blockSweep ／ sink |
 | **1.11 动态字体 + 营销模型**（竖屏沉淀，横屏也能用） | — | — | — | — | — |
 | `kinetic` | 动态大字 | none | 任意宽槽位（竖屏 952 宽一行约 6 字） | `lines` 行数组，每行用「\|」（或空格）切词；`**词**` 放大、`{{词}}` 放大 + 重点色、`[[词]]` 色块、`~~词~~` 划掉；`times` 每个词的出现时间（卡口播）；`gap`；`align`；`en` | 逐词 pop ／ 色块词出现后 0.22s blockSweep ／ sink |
-| `formula` | 公式 | none | 宽条（横排）或竖条（竖排） | `items`：字符串或 {t, en, hot}；单个运算符（× + − = ÷ →）画成圆；`dir` row / col | 项和符号按顺序 pop ／ hot 项朱橙 ／ sink |
-| `funnel` | 漏斗 | none | 高 ≥ 600（3–5 层） | `stages` [{name, value, en, hot}] | 自上而下逐层 pop ／ hot 层朱橙 ／ sink |
-| `matrix` | 四象限 | none | 接近正方形 ≥ 640 | `x` / `y` {name, lo, hi}；`cells` [左上, 右上, 左下, 右下]；`pick` 焦点格；`dot` {from} 移位的点 | 四格 pop ／ 点从 from 格 slide 到 pick 格 ／ sink |
+| `formula` | 公式 | none | 宽条（横排）或竖条（竖排） | `items`：字符串或 {t, en, icon, hot}；单个运算符（× + − = ÷ →）画成圆；`dir` row / col | 项和符号按顺序 pop ／ hot 项朱橙 ／ sink |
+| `funnel` | 漏斗 | none | 高 ≥ 600（3–5 层） | `stages` [{name, value, en, icon, hot}] | 自上而下逐层 pop ／ hot 层朱橙 ／ sink |
+| `matrix` | 四象限 | none | 接近正方形 ≥ 640 | `x` / `y` {name, lo, hi}；`cells` [左上, 右上, 左下, 右下]（可配 `icon` 水印）；`pick` 焦点格；`dot` {from} 移位的点 | 四格 pop ／ 点从 from 格 slide 到 pick 格 ／ sink |
 | `cycle` | 飞轮 | none | 接近正方形 ≥ 760 | `center` / `centerEn`；`nodes` [{name, en, icon, hot}]（3–5，顺时针） | 中心 pop → 节点顺时针 pop ／ hot 节点朱橙 ／ sink |
 | `bars` | 柱状对比 | none | 高 ≥ 560（2–5 根） | `items` [{name, value, unit, hot}]；`note`（示意数据要标） | 柱子 growUp + 数字 countUp ／ hot 柱朱橙 ／ sink |
 

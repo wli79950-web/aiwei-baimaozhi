@@ -22,7 +22,7 @@ const SHEETS = outDir ? { landscape: path.join(OUT, 'sheet.jpg'), portrait: path
 if (!list.length) { console.log('（没有排版文件）'); process.exit(0); }
 
 // lint 结果（字幕区、利用率）直接用 layout_lint.py 算，保证两边口径一致
-const lint = JSON.parse(execFileSync('python3', [path.join(ROOT, 'tools/layout_lint.py'), '--json', ...list], { encoding: 'utf8', maxBuffer: 1 << 26 }).toString() || '[]');
+const lint = JSON.parse(execFileSync(process.platform === 'win32' ? 'python' : 'python3', [path.join(ROOT, 'tools/layout_lint.py'), '--json', ...list], { encoding: 'utf8', maxBuffer: 1 << 26 }).toString() || '[]');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const FILL = { card: ['slate', 'cream'], card_lit: ['paper', 'char'], accent: ['orange', 'char'], aux: ['klein', 'cream'] };
 
@@ -94,7 +94,7 @@ body{background:radial-gradient(ellipse at 60% 45%,var(--char-hi),var(--char) 60
 }
 
 (async () => {
-  const b = await chromium.launch(), errs = [], done = [];
+  const b = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ['--disable-gpu'] } : {}), errs = [], done = [];
   for (let i = 0; i < list.length; i++) {
     const L = JSON.parse(fs.readFileSync(list[i], 'utf8')), R = lint[i];
     const [W, H] = L.canvas || [BRAND.spec.w, BRAND.spec.h];

@@ -148,7 +148,7 @@ function demoHTML(d) {
 }
 
 (async () => {
-  const b = await chromium.launch(), errs = [], warns = [];
+  const b = await chromium.launch(process.env.PLAYWRIGHT_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, args: ['--disable-gpu'] } : {}), errs = [], warns = [];
   const ARGS = [Object.fromEntries(Object.entries(BRAND.color).map(([k, v]) => [k, v.hex])), BRAND.contrast.forbidden, BRAND.type.meaningful_min, BRAND.type.decor_min, BRAND.contrast.text_min, BRAND.type.decor.per_card_max];
   const ready = async p => { await p.evaluate(() => document.fonts.ready); await p.evaluate(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))); await p.waitForTimeout(200); };
   const used = new Set();
@@ -186,6 +186,7 @@ function demoHTML(d) {
   }
 
   // 2. 演示关键帧
+  if (!noPreview) fs.readdirSync(OUT).filter(n => /^demo_/.test(n)).forEach(n => fs.unlinkSync(path.join(OUT, n)));
   const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on('pageerror', e => errs.push(`demo：${e.message}`));
   for (const d of DEMOS) {

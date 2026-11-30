@@ -172,7 +172,8 @@
     st.opacity = num(m.o);
     st.transform = 'translate(' + num(m.x) + 'px, calc(' + num(m.y) + 'px + ' + num(m.yp) + '%)) ' +
                    'scale(' + num(m.s * m.sx) + ', ' + num(m.s * m.sy) + ') rotate(' + num(m.r) + 'deg)';
-    st.clipPath = m.clipR > 0 ? 'inset(0 ' + num(m.clipR * 100) + '% 0 0)' : '';
+    if (m.clipR > 0) { el.__bmClip = true; st.clipPath = 'inset(0 ' + num(m.clipR * 100) + '% 0 0)'; }
+    else if (el.__bmClip) { st.clipPath = ''; el.__bmClip = false; }
     if (m.size != null) st.backgroundSize = num(m.size * 100) + '% 100%';
     if (m.dash != null) {
       var L = el.__bmLen || (el.__bmLen = el.getTotalLength ? el.getTotalLength() : 0);
