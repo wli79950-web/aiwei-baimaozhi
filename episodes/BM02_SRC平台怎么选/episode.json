@@ -1,0 +1,2345 @@
+{
+ "id": "BM02",
+ "prefix": "BM02",
+ "title": "SRC 平台怎么发钱：补天三个区域怎么选",
+ "note": "镜头表由 make_episode.py 生成，不要手改。t0 = 镜头在成片里的起点（秒）。",
+ "voice": "footage/src/图片和附件/bw02.mp3",
+ "shots": [
+  {
+   "layout": "L-N10",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "先搞懂\n平台怎么发钱",
+      "fs": 104,
+      "bar": true,
+      "kicker": "HOW SRC PAYS"
+     },
+     "rect": [
+      64,
+      232,
+      560,
+      288
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_bounty_coins.png",
+     "rect": [
+      700,
+      104,
+      1000,
+      900
+     ]
+    },
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "提交漏洞",
+      "icon": "bug"
+     },
+     "tone": "card",
+     "rect": [
+      64,
+      600,
+      400,
+      96
+     ]
+    },
+    "l2": {
+     "ic": "tag",
+     "data": {
+      "text": "平台审核",
+      "icon": "search-check"
+     },
+     "tone": "card",
+     "rect": [
+      64,
+      728,
+      400,
+      96
+     ]
+    },
+    "l3": {
+     "ic": "tag",
+     "data": {
+      "text": "发放赏金",
+      "icon": "coins"
+     },
+     "tone": "card",
+     "rect": [
+      64,
+      856,
+      400,
+      96
+     ]
+    }
+   },
+   "cue": {
+    "t1": 0.2,
+    "m1": 0.4,
+    "l1": 2.0,
+    "l2": 2.5,
+    "l3": 3.0
+   },
+   "lines": [
+    [
+     264,
+     696,
+     264,
+     728
+    ],
+    [
+     264,
+     824,
+     264,
+     856
+    ],
+    [
+     464,
+     904,
+     760,
+     760
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     176,
+     "BOUNTY · 最快的捷径"
+    ]
+   ],
+   "bokeh": [
+    [
+     1760,
+     220,
+     110
+    ],
+    [
+     1640,
+     900,
+     80
+    ]
+   ],
+   "id": "S01",
+   "dur": 4.1,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 0.0
+  },
+  {
+   "layout": "L-N03",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "80% 的新手\n白忙一场",
+      "fs": 104,
+      "kicker": "SUBMITTED, NOT PAID"
+     },
+     "rect": [
+      64,
+      168,
+      704,
+      288
+     ]
+    },
+    "c1": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM02_SRC平台怎么选/assets/shots/notice_ignored.png",
+      "title": "补天 · 漏洞状态通知",
+      "mark": [
+       0.245,
+       0.64,
+       0.125,
+       0.08
+      ]
+     },
+     "rect": [
+      64,
+      464,
+      704,
+      556
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_phone_ignored.png",
+     "rect": [
+      880,
+      104,
+      900,
+      920
+     ]
+    }
+   },
+   "cue": {
+    "t1": 0.15,
+    "m1": 0.5,
+    "c1": 1.9
+   },
+   "deco": [
+    [
+     64,
+     136,
+     "STATUS · IGNORED"
+    ]
+   ],
+   "amb": [
+    [
+     "paper",
+     1560,
+     760,
+     340,
+     300,
+     "near"
+    ]
+   ],
+   "id": "S02",
+   "dur": 4.7,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 4.1
+  },
+  {
+   "layout": "L-K10",
+   "fill": {
+    "p1": null,
+    "c1": {
+     "ic": "chip",
+     "data": {
+      "name": "没选对平台",
+      "en": "CAUSE 01 · PLATFORM",
+      "sub": "去哪儿交",
+      "icon": "flag",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_signpost.png"
+     },
+     "tone": "card"
+    },
+    "l1": {
+     "t": "+",
+     "fs": 72,
+     "cls": "num c"
+    },
+    "c2": {
+     "ic": "chip",
+     "data": {
+      "name": "没摸透规则",
+      "en": "CAUSE 02 · RULES",
+      "sub": "怎么才算数",
+      "icon": "file-text",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_rulebook.png"
+     },
+     "tone": "hot"
+    },
+    "l2": {
+     "t": "原因 ①",
+     "fs": 52,
+     "cls": "c"
+    },
+    "l3": {
+     "t": "原因 ②",
+     "fs": 52,
+     "cls": "c"
+    }
+   },
+   "cue": {
+    "c1": 1.75,
+    "l2": 2.0,
+    "l1": 2.6,
+    "c2": 2.9,
+    "l3": 3.2
+   },
+   "deco": [
+    [
+     160,
+     300,
+     "ROOT CAUSE · 根本原因就两个"
+    ]
+   ],
+   "amb": [
+    [
+     "clips",
+     1600,
+     120,
+     260,
+     230,
+     "far"
+    ]
+   ],
+   "id": "S03",
+   "dur": 4.5,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 8.8
+  },
+  {
+   "layout": "L-N15",
+   "fill": {
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "先解决原因 ①",
+      "icon": "flag"
+     },
+     "tone": "aux",
+     "rect": [
+      64,
+      148,
+      580,
+      96
+     ]
+    },
+    "l2": {
+     "t": "没选对平台 → 选对",
+     "fs": 52,
+     "cls": "dim",
+     "rect": [
+      64,
+      272,
+      784,
+      72
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "选{{平台}}",
+      "fs": 192,
+      "bar": true
+     },
+     "rect": [
+      64,
+      360,
+      800,
+      288
+     ]
+    },
+    "k1": {
+     "t": "STEP 01 · PICK A PLATFORM",
+     "fs": 22,
+     "cls": "mic",
+     "rect": [
+      64,
+      672,
+      784,
+      36
+     ]
+    },
+    "l3": {
+     "t": "新手优先：正规 SRC 平台",
+     "fs": 54,
+     "cls": "",
+     "rect": [
+      64,
+      744,
+      784,
+      88
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_signpost.png"
+    }
+   },
+   "cue": {
+    "l1": 0.1,
+    "l2": 0.2,
+    "t1": 0.3,
+    "l3": 1.2,
+    "m1": 0.4
+   },
+   "amb": [
+    [
+     "pen",
+     1560,
+     860,
+     300,
+     150,
+     "far"
+    ]
+   ],
+   "id": "S04A",
+   "dur": 2.0,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 13.3
+  },
+  {
+   "layout": "L-K10",
+   "fill": {
+    "p1": null,
+    "c1": {
+     "ic": "chip",
+     "data": {
+      "name": "补天",
+      "en": "BUTIAN SRC",
+      "sub": "漏洞响应平台",
+      "icon": "shield-check",
+      "img": "episodes/BM02_SRC平台怎么选/assets/shots/logo_butian.png"
+     },
+     "tone": "card"
+    },
+    "l1": {
+     "t": "+",
+     "fs": 72,
+     "cls": "num c"
+    },
+    "c2": {
+     "ic": "chip",
+     "data": {
+      "name": "漏洞盒子",
+      "en": "VULBOX",
+      "sub": "众测平台",
+      "icon": "shield-check",
+      "img": "episodes/BM02_SRC平台怎么选/assets/shots/logo_vulbox.png"
+     },
+     "tone": "card"
+    },
+    "l2": null,
+    "l3": null
+   },
+   "cue": {
+    "c1": 0.6,
+    "l1": 1.2,
+    "c2": 1.5
+   },
+   "co": [
+    {
+     "from": [
+      960,
+      800
+     ],
+     "to": [
+      960,
+      900
+     ],
+     "label": "正规 SRC 平台",
+     "en": "LEGIT PLATFORMS",
+     "hot": true
+    }
+   ],
+   "deco": [
+    [
+     160,
+     300,
+     "NEWBIE PICK · 新手优先"
+    ]
+   ],
+   "amb": [
+    [
+     "pen",
+     1620,
+     140,
+     240,
+     120,
+     "far"
+    ]
+   ],
+   "id": "S04B",
+   "dur": 4.25,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 15.3
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": null
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/浏览器搜漏洞盒子.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1792,
+      920
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/浏览器搜漏洞盒子/%05d.jpg",
+      "fps": 30,
+      "count": 399,
+      "w": 1920,
+      "h": 1080
+     },
+     "enter": {
+      "at": 0
+     },
+     "remap": [
+      [
+       0,
+       6.6
+      ],
+      [
+       0.85,
+       6.6
+      ],
+      [
+       0.86,
+       11.0
+      ],
+      [
+       1.5,
+       11.0
+      ]
+     ],
+     "push": [
+      {
+       "at": -0.2,
+       "rect": [
+        200,
+        140,
+        1240,
+        620
+       ],
+       "dur": 0.1
+      },
+      {
+       "at": 0.86,
+       "rect": [
+        0,
+        120,
+        1920,
+        860
+       ],
+       "dur": 0.05
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        244,
+        306,
+        976,
+        50
+       ],
+       "at": 0.25,
+       "out": 0.85,
+       "label": "官网",
+       "side": "below"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        112,
+        66,
+        1480,
+        48
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1808,
+        66,
+        56,
+        46
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        0,
+        1006,
+        1920,
+        74
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S05A",
+   "dur": 1.5,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 19.55
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": null
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/浏览器搜补天.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1792,
+      920
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/浏览器搜补天/%05d.jpg",
+      "fps": 30,
+      "count": 327,
+      "w": 1920,
+      "h": 1080
+     },
+     "remap": [
+      [
+       0,
+       5.3
+      ],
+      [
+       0.85,
+       5.3
+      ],
+      [
+       0.86,
+       8.6
+      ],
+      [
+       1.5,
+       8.6
+      ]
+     ],
+     "push": [
+      {
+       "at": -0.2,
+       "rect": [
+        200,
+        140,
+        1240,
+        620
+       ],
+       "dur": 0.1
+      },
+      {
+       "at": 0.86,
+       "rect": [
+        0,
+        120,
+        1920,
+        860
+       ],
+       "dur": 0.05
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        244,
+        566,
+        794,
+        52
+       ],
+       "at": 0.2,
+       "out": 0.85,
+       "label": "官网",
+       "side": "below"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        112,
+        66,
+        1480,
+        48
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1808,
+        66,
+        56,
+        46
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        0,
+        1006,
+        1920,
+        74
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S05B",
+   "dur": 1.5,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 21.05
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": {
+     "ic": "stat",
+     "data": {
+      "value": "6,666",
+      "unit": "家",
+      "label": "入驻企业",
+      "en": "ENTERPRISES ON BUTIAN",
+      "icon": "building-2"
+     },
+     "tone": "card",
+     "rect": [
+      1408,
+      300,
+      448,
+      520
+     ]
+    }
+   },
+   "cue": {
+    "c1": 3.4
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/补天浏览企业SRC、专属SRC、公益SRC的视频.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1312,
+      920
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/补天浏览企业SRC、专属SRC、公益SRC的视频/%05d.jpg",
+      "fps": 30,
+      "count": 429,
+      "w": 3070,
+      "h": 1768
+     },
+     "enter": {
+      "at": 0
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       13.6
+      ],
+      [
+       5.45,
+       13.6
+      ]
+     ],
+     "push": [
+      {
+       "at": 1.0,
+       "rect": [
+        440,
+        860,
+        2200,
+        300
+       ],
+       "dur": 0.9
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        466,
+        914,
+        520,
+        186
+       ],
+       "at": 3.4
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        200,
+        8,
+        2295,
+        62
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2440,
+        98,
+        150,
+        56
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2950,
+        10,
+        90,
+        60
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S06",
+   "dur": 5.45,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 22.55
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": null
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/补天浏览企业SRC、专属SRC、公益SRC的视频.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1792,
+      920
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/补天浏览企业SRC、专属SRC、公益SRC的视频/%05d.jpg",
+      "fps": 30,
+      "count": 429,
+      "w": 3070,
+      "h": 1768
+     },
+     "enter": {
+      "at": 0
+     },
+     "remap": [
+      [
+       0,
+       13.6
+      ],
+      [
+       5.0,
+       13.6
+      ]
+     ],
+     "push": [
+      {
+       "at": 2.4,
+       "rect": [
+        380,
+        1090,
+        2320,
+        678
+       ],
+       "dur": 0.9
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        912,
+        88,
+        136,
+        70
+       ],
+       "at": 1.2,
+       "out": 2.3,
+       "label": "项目大厅",
+       "side": "below"
+      },
+      {
+       "type": "mark",
+       "rect": [
+        455,
+        1200,
+        740,
+        115
+       ],
+       "at": 3.3,
+       "label": "三个区域",
+       "side": "below"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        200,
+        8,
+        2295,
+        62
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2440,
+        98,
+        150,
+        56
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2950,
+        10,
+        90,
+        60
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S07A",
+   "dur": 5.0,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 28.0
+  },
+  {
+   "layout": "L-N12A",
+   "fill": {
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "企业 SRC",
+      "icon": "building-2"
+     },
+     "tone": "card",
+     "rect": [
+      64,
+      104,
+      560,
+      96
+     ]
+    },
+    "l2": {
+     "ic": "tag",
+     "data": {
+      "text": "专属 SRC",
+      "icon": "award"
+     },
+     "tone": "hot",
+     "rect": [
+      680,
+      104,
+      560,
+      96
+     ]
+    },
+    "l3": null,
+    "p1": null,
+    "l4": null,
+    "l5": null,
+    "l6": null
+   },
+   "cue": {
+    "l1": 0.0,
+    "l2": 1.24
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/补天浏览企业SRC、专属SRC、公益SRC的视频.mp4",
+    "spec": {
+     "rect": [
+      64,
+      224,
+      1792,
+      800
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/补天浏览企业SRC、专属SRC、公益SRC的视频/%05d.jpg",
+      "fps": 30,
+      "count": 429,
+      "w": 3070,
+      "h": 1768
+     },
+     "enter": {
+      "at": 0
+     },
+     "remap": [
+      [
+       0,
+       0.3
+      ],
+      [
+       1.2,
+       0.3
+      ],
+      [
+       1.21,
+       4.8
+      ],
+      [
+       2.4,
+       4.8
+      ]
+     ],
+     "push": [
+      {
+       "at": -0.2,
+       "rect": [
+        380,
+        1180,
+        2320,
+        588
+       ],
+       "dur": 0.1
+      },
+      {
+       "at": 1.21,
+       "rect": [
+        380,
+        660,
+        2320,
+        966
+       ],
+       "dur": 0.05
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        200,
+        8,
+        2295,
+        62
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2440,
+        98,
+        150,
+        56
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2950,
+        10,
+        90,
+        60
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        690,
+        1640,
+        280,
+        128
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        660,
+        965,
+        125,
+        125
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1190,
+        960,
+        130,
+        135
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1720,
+        955,
+        142,
+        142
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2256,
+        963,
+        140,
+        130
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S07B",
+   "dur": 2.4,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 33.0
+  },
+  {
+   "layout": "L-N12A",
+   "fill": {
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "企业 SRC",
+      "icon": "building-2"
+     },
+     "tone": "card",
+     "rect": [
+      64,
+      104,
+      560,
+      96
+     ]
+    },
+    "l2": {
+     "ic": "tag",
+     "data": {
+      "text": "专属 SRC",
+      "icon": "award"
+     },
+     "tone": "card",
+     "rect": [
+      680,
+      104,
+      560,
+      96
+     ]
+    },
+    "l3": {
+     "ic": "tag",
+     "data": {
+      "text": "公益 SRC",
+      "icon": "users"
+     },
+     "tone": "hot",
+     "rect": [
+      1296,
+      104,
+      560,
+      96
+     ]
+    },
+    "p1": null,
+    "l4": null,
+    "l5": null,
+    "l6": null
+   },
+   "cue": {
+    "l1": -2.0,
+    "l2": -2.0,
+    "l3": 0.0
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/补天浏览企业SRC、专属SRC、公益SRC的视频.mp4",
+    "spec": {
+     "rect": [
+      64,
+      224,
+      1792,
+      800
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/补天浏览企业SRC、专属SRC、公益SRC的视频/%05d.jpg",
+      "fps": 30,
+      "count": 429,
+      "w": 3070,
+      "h": 1768
+     },
+     "remap": [
+      [
+       0,
+       9.8
+      ],
+      [
+       1.2,
+       9.8
+      ]
+     ],
+     "push": [
+      {
+       "at": -0.2,
+       "rect": [
+        380,
+        660,
+        2320,
+        966
+       ],
+       "dur": 0.1
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        200,
+        8,
+        2295,
+        62
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2440,
+        98,
+        150,
+        56
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        2950,
+        10,
+        90,
+        60
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S07C",
+   "dur": 1.2,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 35.4
+  },
+  {
+   "layout": "L-N17",
+   "scene": "B",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "不管哪个区\n都要过审核",
+      "fs": 104
+     }
+    },
+    "c1": {
+     "ic": "step",
+     "data": {
+      "idx": "01",
+      "name": "提交",
+      "en": "SUBMIT",
+      "icon": "bug"
+     }
+    },
+    "c2": {
+     "ic": "step",
+     "data": {
+      "idx": "02",
+      "name": "初审",
+      "en": "1ST REVIEW",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_magnifier.png"
+     }
+    },
+    "c3": {
+     "ic": "keyword",
+     "data": {
+      "word": "判定",
+      "en": "PASS OR NOT",
+      "exp": "审核通过了吗？",
+      "icon": "badge-check"
+     }
+    },
+    "m1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_stamp.png",
+     "rect": [
+      1080,
+      352,
+      200,
+      210
+     ]
+    },
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "通过 → 发奖",
+      "icon": "coins"
+     },
+     "tone": "card",
+     "rect": [
+      1312,
+      344,
+      544,
+      88
+     ]
+    },
+    "l2": {
+     "ic": "tag",
+     "data": {
+      "text": "不通过 → 不发",
+      "icon": "circle-x"
+     },
+     "tone": "card",
+     "rect": [
+      1312,
+      448,
+      544,
+      96
+     ]
+    },
+    "l3": {
+     "ic": "tag",
+     "data": {
+      "text": "企业 SRC + 复审",
+      "icon": "building-2"
+     },
+     "tone": "hot",
+     "rect": [
+      1312,
+      552,
+      544,
+      96
+     ]
+    },
+    "l4": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_envelope.png",
+     "rect": [
+      1560,
+      680,
+      296,
+      220
+     ]
+    },
+    "l5": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "c1": 0.25,
+    "c2": 3.4,
+    "c3": 4.4,
+    "m1": 4.6,
+    "l1": 6.3,
+    "l4": 6.5,
+    "l2": 7.0,
+    "l3": 8.1
+   },
+   "lines": [
+    [
+     1248,
+     556,
+     1312,
+     388
+    ],
+    [
+     1248,
+     556,
+     1312,
+     496
+    ],
+    [
+     1248,
+     556,
+     1312,
+     600,
+     1
+    ],
+    [
+     400,
+     728,
+     432,
+     640
+    ],
+    [
+     768,
+     640,
+     800,
+     556
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     344,
+     "SUBMIT → REVIEW → PASS → PAY"
+    ]
+   ],
+   "id": "S08",
+   "dur": 10.6,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 36.6
+  },
+  {
+   "layout": "L-N13",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_three_doors.png",
+     "cls": "stk diecut",
+     "rect": [
+      560,
+      240,
+      800,
+      784
+     ]
+    },
+    "c1": {
+     "ic": "tag",
+     "data": {
+      "text": "三个区，差在哪？",
+      "dot": true
+     },
+     "tone": "card"
+    },
+    "m1": null,
+    "l1": {
+     "t": "周期<small>DURATION</small>",
+     "fs": 88,
+     "cls": ""
+    },
+    "l2": {
+     "t": "竞争<small>COMPETITION</small>",
+     "fs": 88,
+     "cls": ""
+    },
+    "l3": {
+     "t": "资产范围<small>SCOPE</small>",
+     "fs": 88,
+     "cls": ""
+    },
+    "l4": {
+     "t": "难度<small>DIFFICULTY</small>",
+     "fs": 88,
+     "cls": ""
+    },
+    "l5": {
+     "t": "{{适合谁}}<small>WHO IT FITS</small>",
+     "fs": 88,
+     "cls": ""
+    }
+   },
+   "cue": {
+    "p1": 0.2,
+    "c1": 0.4,
+    "l1": 1.0,
+    "l2": 1.2,
+    "l3": 1.4,
+    "l4": 1.6,
+    "l5": 1.9
+   },
+   "bokeh": [
+    [
+     1700,
+     900,
+     100
+    ],
+    [
+     220,
+     200,
+     90
+    ]
+   ],
+   "id": "S09",
+   "dur": 2.85,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 47.2
+  },
+  {
+   "layout": "L-K01",
+   "scene": "B",
+   "fill": {
+    "c1": {
+     "ic": "tier",
+     "data": {
+      "level": "专属 SRC",
+      "en": "EXCLUSIVE · 冲榜",
+      "band": "hot",
+      "desc": "几天到十几天 · 竞争大",
+      "value": "有实战",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_sprint.png"
+     },
+     "tone": "hot",
+     "rect": [
+      800,
+      128,
+      1056,
+      240
+     ]
+    },
+    "c2": {
+     "ic": "tier",
+     "data": {
+      "level": "企业 SRC",
+      "en": "ENTERPRISE · 深耕",
+      "band": "card"
+     },
+     "tone": "lit",
+     "rect": [
+      704,
+      400,
+      1152,
+      240
+     ]
+    },
+    "c3": {
+     "ic": "tier",
+     "data": {
+      "level": "公益 SRC",
+      "en": "PUBLIC · 练手",
+      "band": "card"
+     },
+     "tone": "lit",
+     "rect": [
+      608,
+      672,
+      1248,
+      240
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "三个区\n难度台阶",
+      "fs": 104,
+      "kicker": "3 ZONES · 3 LEVELS"
+     },
+     "rect": [
+      64,
+      232,
+      512,
+      288
+     ]
+    },
+    "l1": {
+     "t": "难度 ↑<small>LEVEL</small>",
+     "fs": 52,
+     "cls": "dim",
+     "rect": [
+      64,
+      616,
+      512,
+      120
+     ]
+    },
+    "c4": null,
+    "m1": null,
+    "m2": null,
+    "m3": null,
+    "m4": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "c3": 0.3,
+    "c2": 0.42,
+    "c1": 0.6,
+    "l1": 1.0
+   },
+   "deco": [
+    [
+     64,
+     176,
+     "ZONE 01 · 专属 SRC"
+    ]
+   ],
+   "id": "S10",
+   "dur": 10.1,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 50.05
+  },
+  {
+   "layout": "L-K01",
+   "scene": "B",
+   "fill": {
+    "c1": {
+     "ic": "tier",
+     "data": {
+      "level": "专属 SRC",
+      "en": "EXCLUSIVE · 冲榜",
+      "band": "card",
+      "desc": "几天到十几天 · 竞争大",
+      "value": "有实战",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_sprint.png"
+     },
+     "tone": "lit",
+     "rect": [
+      800,
+      128,
+      1056,
+      240
+     ]
+    },
+    "c2": {
+     "ic": "tier",
+     "data": {
+      "level": "企业 SRC",
+      "en": "ENTERPRISE · 深耕",
+      "band": "hot",
+      "desc": "长期开放 · 资产广",
+      "value": "有基础",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_deep_farm.png"
+     },
+     "tone": "hot",
+     "rect": [
+      704,
+      400,
+      1152,
+      240
+     ]
+    },
+    "c3": {
+     "ic": "tier",
+     "data": {
+      "level": "公益 SRC",
+      "en": "PUBLIC · 练手",
+      "band": "card"
+     },
+     "tone": "lit",
+     "rect": [
+      608,
+      672,
+      1248,
+      240
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "三个区\n难度台阶",
+      "fs": 104,
+      "kicker": "3 ZONES · 3 LEVELS"
+     },
+     "rect": [
+      64,
+      232,
+      512,
+      288
+     ]
+    },
+    "l1": {
+     "t": "难度 ↑<small>LEVEL</small>",
+     "fs": 52,
+     "cls": "dim",
+     "rect": [
+      64,
+      616,
+      512,
+      120
+     ]
+    },
+    "c4": null,
+    "m1": null,
+    "m2": null,
+    "m3": null,
+    "m4": null
+   },
+   "cue": {
+    "t1": -2.0,
+    "c3": -2.0,
+    "c1": -2.0,
+    "l1": -2.0,
+    "c2": 0.2
+   },
+   "deco": [
+    [
+     64,
+     176,
+     "ZONE 02 · 企业 SRC"
+    ]
+   ],
+   "id": "S11",
+   "dur": 6.9,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 60.15
+  },
+  {
+   "layout": "L-K01",
+   "scene": "B",
+   "fill": {
+    "c1": {
+     "ic": "tier",
+     "data": {
+      "level": "专属 SRC",
+      "en": "EXCLUSIVE · 冲榜",
+      "band": "card",
+      "desc": "几天到十几天 · 竞争大",
+      "value": "有实战",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_sprint.png"
+     },
+     "tone": "lit",
+     "rect": [
+      800,
+      128,
+      1056,
+      240
+     ]
+    },
+    "c2": {
+     "ic": "tier",
+     "data": {
+      "level": "企业 SRC",
+      "en": "ENTERPRISE · 深耕",
+      "band": "card",
+      "desc": "长期开放 · 资产广",
+      "value": "有基础",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_deep_farm.png"
+     },
+     "tone": "lit",
+     "rect": [
+      704,
+      400,
+      1152,
+      240
+     ]
+    },
+    "c3": {
+     "ic": "tier",
+     "data": {
+      "level": "公益 SRC",
+      "en": "PUBLIC · 练手",
+      "band": "hot",
+      "desc": "门槛最低 · 审核宽松",
+      "value": "零基础",
+      "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_practice_wall.png"
+     },
+     "tone": "hot",
+     "rect": [
+      608,
+      672,
+      1248,
+      240
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "三个区\n难度台阶",
+      "fs": 104,
+      "kicker": "3 ZONES · 3 LEVELS"
+     },
+     "rect": [
+      64,
+      232,
+      512,
+      288
+     ]
+    },
+    "l1": {
+     "t": "从这里起步<small>START HERE ↑</small>",
+     "fs": 56,
+     "cls": "",
+     "rect": [
+      64,
+      616,
+      512,
+      120
+     ]
+    },
+    "c4": null,
+    "m1": null,
+    "m2": null,
+    "m3": null,
+    "m4": null
+   },
+   "cue": {
+    "t1": -2.0,
+    "c1": -2.0,
+    "c2": -2.0,
+    "c3": 0.2,
+    "l1": 6.0
+   },
+   "deco": [
+    [
+     64,
+     176,
+     "ZONE 03 · 公益 SRC"
+    ]
+   ],
+   "lines": [
+    [
+     576,
+     676,
+     608,
+     792,
+     1
+    ]
+   ],
+   "id": "S12",
+   "dur": 8.7,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 67.05
+  },
+  {
+   "layout": "L-K23",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_vault_week.png",
+     "cls": "stk diecut",
+     "rect": [
+      64,
+      104,
+      640,
+      768
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "误区 ① 直接冲专属",
+      "fs": 104
+     }
+    },
+    "c1": {
+     "ic": "tag",
+     "data": {
+      "text": "盯着专属 SRC · 想冲高额赏金",
+      "icon": "target"
+     },
+     "tone": "card"
+    },
+    "c2": {
+     "ic": "stat",
+     "data": {
+      "value": "7",
+      "unit": "天",
+      "label": "连漏洞突破口都没找到",
+      "en": "ZERO FOOTHOLD",
+      "icon": "clock"
+     },
+     "tone": "card"
+    },
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "白白浪费时间",
+      "icon": "hourglass"
+     },
+     "tone": "hot"
+    }
+   },
+   "cue": {
+    "t1": 0.1,
+    "p1": 0.4,
+    "c1": 3.0,
+    "c2": 6.7,
+    "l1": 9.6
+   },
+   "deco": [
+    [
+     740,
+     896,
+     "MYTH 01 · 重点提醒 · EXCLUSIVE ≠ BEGINNER"
+    ]
+   ],
+   "bokeh": [
+    [
+     300,
+     960,
+     90
+    ]
+   ],
+   "id": "S13",
+   "dur": 10.75,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 75.75
+  },
+  {
+   "layout": "L-N11",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_skip_basics.png",
+     "cls": "stk diecut",
+     "rect": [
+      64,
+      104,
+      1056,
+      920
+     ]
+    },
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "看不上公益",
+      "en": "MYTH 02",
+      "exp": "觉得没含金量",
+      "icon": "triangle-alert"
+     },
+     "tone": "card",
+     "rect": [
+      1184,
+      208,
+      672,
+      248
+     ]
+    },
+    "m1": null,
+    "c2": {
+     "ic": "verdict",
+     "data": {
+      "text": "大错特错",
+      "en": "VERDICT",
+      "mark": "✗"
+     },
+     "tone": "hot"
+    },
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "没含金量"
+     },
+     "tone": "card",
+     "rect": [
+      1184,
+      800,
+      320,
+      80
+     ]
+    },
+    "l2": {
+     "ic": "tag",
+     "data": {
+      "text": "挖了没意义"
+     },
+     "tone": "card",
+     "rect": [
+      1520,
+      800,
+      336,
+      80
+     ]
+    }
+   },
+   "cue": {
+    "p1": 0.2,
+    "c1": 0.4,
+    "l1": 1.3,
+    "l2": 2.8,
+    "c2": 4.6
+   },
+   "bokeh": [
+    [
+     1700,
+     960,
+     90
+    ]
+   ],
+   "id": "S14",
+   "dur": 5.7,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 86.5
+  },
+  {
+   "layout": "L-N08",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "基础\n打不牢？",
+      "fs": 104,
+      "kicker": "FOUNDATION"
+     },
+     "rect": [
+      64,
+      168,
+      480,
+      288
+     ]
+    },
+    "m1": {
+     "ic": "layers",
+     "data": {
+      "layers": [
+       {
+        "name": "专属 SRC",
+        "en": "EXCLUSIVE",
+        "icon": "award",
+        "desc": "挖不出漏洞"
+       },
+       {
+        "name": "企业 SRC",
+        "en": "ENTERPRISE",
+        "icon": "building-2",
+        "desc": "挖不出漏洞"
+       },
+       {
+        "name": "公益 SRC",
+        "en": "PUBLIC · 地基",
+        "icon": "users",
+        "hit": true,
+        "desc": "先把基础打牢"
+       }
+      ]
+     },
+     "rect": [
+      576,
+      104,
+      1280,
+      920
+     ]
+    },
+    "l1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_block_tower.png",
+     "cls": "stk diecut",
+     "rect": [
+      64,
+      480,
+      480,
+      540
+     ]
+    },
+    "l2": null,
+    "l3": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "m1": 0.3,
+    "l1": 1.0
+   },
+   "id": "S15",
+   "dur": 5.15,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 92.2
+  },
+  {
+   "layout": "L-K14",
+   "fill": {
+    "s1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_skip_leap.png",
+     "cls": "stk diecut",
+     "rect": [
+      1400,
+      660,
+      456,
+      364
+     ]
+    },
+    "l1": {
+     "t": "零基础<small>→ 公益 SRC</small>",
+     "fs": 120,
+     "cls": "c"
+    },
+    "l2": {
+     "t": "有基础<small>→ 企业 SRC</small>",
+     "fs": 120,
+     "cls": "c"
+    },
+    "l3": {
+     "t": "有实战<small>→ 专属 SRC</small>",
+     "fs": 120,
+     "cls": "c"
+    }
+   },
+   "cue": {
+    "l1": 2.3,
+    "l2": 2.7,
+    "l3": 3.1,
+    "s1": 4.4
+   },
+   "lines": [
+    [
+     632,
+     508,
+     688,
+     508,
+     0
+    ],
+    [
+     1224,
+     508,
+     1280,
+     508,
+     0
+    ]
+   ],
+   "co": [
+    {
+     "from": [
+      368,
+      660
+     ],
+     "to": [
+      900,
+      820
+     ],
+     "label": "跳级硬刚 = 得不偿失",
+     "en": "DON’T SKIP LEVELS",
+     "hot": true
+    }
+   ],
+   "deco": [
+    [
+     96,
+     200,
+     "MATCH YOUR LEVEL · 选匹配自己水平的区"
+    ]
+   ],
+   "id": "S16",
+   "dur": 7.1,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 97.35
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": null
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM02_SRC平台怎么选/",
+    "video": "footage/src/图片和附件/补天规则页录屏.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1792,
+      920
+     ],
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/补天规则页录屏/%05d.jpg",
+      "fps": 30,
+      "count": 429,
+      "w": 3070,
+      "h": 1636
+     },
+     "enter": {
+      "at": 0
+     },
+     "remap": [
+      [
+       0,
+       11.0
+      ],
+      [
+       3.3,
+       11.0
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.5,
+       "rect": [
+        1040,
+        660,
+        1500,
+        520
+       ],
+       "dur": 0.9
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        1110,
+        795,
+        1050,
+        62
+       ],
+       "at": 1.8,
+       "label": "奖励机制",
+       "side": "below"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        1378,
+        752,
+        512,
+        40
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1796,
+        1274,
+        630,
+        42
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S17A",
+   "dur": 3.3,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 104.45
+  },
+  {
+   "layout": "L-K13",
+   "fill": {
+    "l1": {
+     "t": "回报不错，但前提是",
+     "fs": 104,
+     "cls": "c dim",
+     "rect": [
+      240,
+      104,
+      1440,
+      168
+     ]
+    },
+    "k1": null,
+    "l2": {
+     "t": "摸透[[规则]]<small>KNOW THE RULES</small>",
+     "fs": 360,
+     "cls": "disp c"
+    }
+   },
+   "cue": {
+    "l1": 0.1,
+    "l2": 0.6
+   },
+   "bokeh": [
+    [
+     300,
+     820,
+     130
+    ],
+    [
+     1650,
+     300,
+     110
+    ]
+   ],
+   "lines": [
+    [
+     240,
+     296,
+     1680,
+     296,
+     1
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     128,
+     "GOLDEN RULE · 金句"
+    ]
+   ],
+   "amb": [
+    [
+     "clips",
+     88,
+     820,
+     240,
+     200,
+     "far"
+    ]
+   ],
+   "id": "S17B",
+   "dur": 2.85,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 107.75
+  },
+  {
+   "layout": "L-N10",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "踏实积累\n收获自来",
+      "fs": 104,
+      "bar": true,
+      "kicker": "KEEP GOING"
+     },
+     "rect": [
+      64,
+      232,
+      560,
+      288
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_coin_sprout.png",
+     "rect": [
+      760,
+      104,
+      900,
+      900
+     ]
+    },
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "选对平台",
+      "icon": "check"
+     },
+     "tone": "lit",
+     "rect": [
+      64,
+      600,
+      440,
+      96
+     ]
+    },
+    "l2": {
+     "ic": "tag",
+     "data": {
+      "text": "摸透规则",
+      "icon": "check"
+     },
+     "tone": "lit",
+     "rect": [
+      64,
+      728,
+      440,
+      96
+     ]
+    },
+    "l3": {
+     "ic": "tag",
+     "data": {
+      "text": "找不到方向？不用慌",
+      "icon": "flag"
+     },
+     "tone": "card",
+     "rect": [
+      1176,
+      880,
+      680,
+      96
+     ]
+    }
+   },
+   "cue": {
+    "l1": 0.3,
+    "l2": 0.6,
+    "l3": 1.7,
+    "t1": 2.7,
+    "m1": 0.2
+   },
+   "deco": [
+    [
+     64,
+     176,
+     "ROUND UP · 两件事做对"
+    ]
+   ],
+   "bokeh": [
+    [
+     1760,
+     220,
+     110
+    ],
+    [
+     160,
+     980,
+     80
+    ]
+   ],
+   "id": "S18",
+   "dur": 7.395,
+   "ambBase": "episodes/BM02_SRC平台怎么选/assets/gen/bm02_",
+   "t0": 110.6
+  }
+ ]
+}
