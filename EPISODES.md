@@ -8,7 +8,7 @@
 | 期号 | 主题 | 时长 | 目录 | 状态 | 归档 |
 |---|---|---|---|---|---|
 | BM01 | AI 挖洞流水线：3 步让 AI 自己跑 | 4:42.74 | `episodes/BM01_AI挖洞流水线/` | 已出分镜、成片 MP4 v2 与 AE 重建包（模拟测试全过） | — |
-| BM02 | SRC 平台怎么发钱：补天三个区域怎么选 | 1:58.00 | `episodes/BM02_SRC平台怎么选/` | 剪辑思路 + 生图清单待确认 | — |
+| BM02 | SRC 平台怎么发钱：补天三个区域怎么选（竖屏 9:16） | 1:58.00 | `episodes/BM02_SRC平台怎么选/` | 已出竖屏分镜（22 镜头）、手机模拟、SRT 与 AE 重建包（模拟测试全过），待用户确认后渲染 | — |
 
 ## 素材使用记录
 | 期号 | 素材文件 | 用在哪个镜头 |
@@ -40,3 +40,22 @@
 | BM01 | `bm01_whitehat.png` | S09 |
 | BM01 | `bm01_whitehat_glow.png` | S32B |
 | BM01 | `bm01_wrong_use.png` | S10 |
+| BM02 | `bm02_bounty_coins.png` | S01 |
+| BM02 | `bm02_phone_hand（→ phone_ignored）.png` | S02 |
+| BM02 | `bm02_signpost.png` | S03、S04A |
+| BM02 | `bm02_rulebook.png` | S03 |
+| BM02 | `bm02_magnifier.png` | S08 |
+| BM02 | `bm02_stamp.png` | S08 |
+| BM02 | `bm02_envelope.png` | S08 |
+| BM02 | `bm02_three_doors.png` | S09 |
+| BM02 | `bm02_sprint.png` | S10 |
+| BM02 | `bm02_deep_farm.png` | S10 |
+| BM02 | `bm02_practice_wall.png` | S10 |
+| BM02 | `bm02_vault_week.png` | S13 |
+| BM02 | `bm02_skip_basics.png` | S14 |
+| BM02 | `bm02_block_tower.png` | S15 |
+| BM02 | `bm02_skip_leap.png` | S16 |
+| BM02 | `bm02_coin_sprout.png` | S18 |
+| BM02 | `bm02_amb_paper.png` | S02 |
+| BM02 | `bm02_amb_clips.png` | S03、S17B |
+| BM02 | `bm02_amb_pen.png` | S04A、S04B |
