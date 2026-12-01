@@ -1,0 +1,2591 @@
+{
+ "id": "BM03",
+ "prefix": "BM03",
+ "title": "大学生合法兼职：3 个正规挖洞平台",
+ "note": "镜头表由 make_episode.py 生成，不要手改。t0 = 镜头在成片里的起点（秒）。",
+ "voice": "footage/src/图片和附件/bw03.mp3",
+ "shots": [
+  {
+   "layout": "L-K27",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_balance.png",
+     "rect": [
+      1056,
+      140,
+      800,
+      760
+     ],
+     "cls": "stk diecut"
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "大学里最暴利的\n合法兼职？",
+      "fs": 104,
+      "kicker": "LEGAL SIDE JOB"
+     },
+     "rect": [
+      64,
+      130,
+      960,
+      320
+     ]
+    },
+    "c1": {
+     "ic": "formula",
+     "data": {
+      "items": [
+       {
+        "t": "暴利",
+        "en": "HIGH PAY",
+        "icon": "coins"
+       },
+       "+",
+       {
+        "t": "合法",
+        "en": "LEGAL",
+        "icon": "shield-check",
+        "hot": true
+       }
+      ]
+     },
+     "rect": [
+      64,
+      470,
+      960,
+      360
+     ]
+    }
+   },
+   "cue": {
+    "t1": 0.1,
+    "p1": 0.35,
+    "c1": 1.1
+   },
+   "bokeh": [
+    [
+     1720,
+     960,
+     110
+    ],
+    [
+     980,
+     180,
+     80
+    ]
+   ],
+   "deco": [
+    [
+     1080,
+     940,
+     "BALANCE · 暴利 = 合法"
+    ],
+    [
+     64,
+     860,
+     "Q · 什么兼职两头都占"
+    ]
+   ],
+   "id": "S01",
+   "dur": 3.6,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 0.0
+  },
+  {
+   "layout": "L-K10",
+   "fill": {
+    "p1": null,
+    "c1": {
+     "ic": "chip",
+     "data": {
+      "name": "摇奶茶",
+      "en": "BUBBLE TEA",
+      "sub": "时薪二十几",
+      "icon": "x",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_shaker.png"
+     },
+     "tone": "card"
+    },
+    "l1": {
+     "t": "✕",
+     "fs": 72,
+     "cls": "num c"
+    },
+    "c2": {
+     "ic": "chip",
+     "data": {
+      "name": "送外卖",
+      "en": "DELIVERY",
+      "sub": "风里来雨里去",
+      "icon": "x",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_delivery_box.png"
+     },
+     "tone": "card"
+    },
+    "l2": {
+     "t": "~~不是它~~",
+     "fs": 52,
+     "cls": "c"
+    },
+    "l3": {
+     "t": "~~也不是它~~",
+     "fs": 52,
+     "cls": "c"
+    }
+   },
+   "cue": {
+    "c1": 0.0,
+    "l2": 0.25,
+    "l1": 0.3,
+    "c2": 0.35,
+    "l3": 0.5
+   },
+   "deco": [
+    [
+     160,
+     340,
+     "NOT THIS · 01"
+    ],
+    [
+     1024,
+     340,
+     "NOT THIS · 02"
+    ]
+   ],
+   "amb": [
+    [
+     "earbuds",
+     1600,
+     130,
+     260,
+     200,
+     "far"
+    ]
+   ],
+   "id": "S02",
+   "dur": 2.1,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 3.6
+  },
+  {
+   "layout": "L-N19",
+   "fill": {
+    "l1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_dorm_desk.png",
+     "rect": [
+      64,
+      150,
+      560,
+      560
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/shots/agent_icon.png",
+     "rect": [
+      700,
+      200,
+      520,
+      520
+     ],
+     "cls": "stk"
+    },
+    "l2": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_office_tower.png",
+     "rect": [
+      1296,
+      130,
+      560,
+      600
+     ]
+    },
+    "l3": {
+     "ic": "tag",
+     "data": {
+      "text": "在宿舍",
+      "icon": "laptop"
+     },
+     "tone": "lit",
+     "rect": [
+      64,
+      744,
+      400,
+      96
+     ]
+    },
+    "l4": {
+     "ic": "tag",
+     "data": {
+      "text": "帮大企业找漏洞",
+      "icon": "bug"
+     },
+     "tone": "hot",
+     "rect": [
+      1296,
+      744,
+      560,
+      96
+     ]
+    },
+    "k1": {
+     "t": "DORM → AGENT → ENTERPRISE",
+     "fs": 20,
+     "cls": "mic",
+     "rect": [
+      712,
+      808,
+      496,
+      40
+     ]
+    }
+   },
+   "cue": {
+    "m1": 0.1,
+    "k1": 0.3,
+    "l1": 0.8,
+    "l3": 0.9,
+    "l2": 1.1,
+    "l4": 1.35
+   },
+   "co": [
+    {
+     "from": [
+      960,
+      230
+     ],
+     "to": [
+      960,
+      150
+     ],
+     "label": "AI 智能体",
+     "en": "AI AGENT"
+    }
+   ],
+   "lines": [
+    [
+     600,
+     440,
+     700,
+     440,
+     "aux"
+    ],
+    [
+     1220,
+     440,
+     1300,
+     440,
+     1
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     128,
+     "SIDE JOB · 宿舍里就能做"
+    ]
+   ],
+   "id": "S03",
+   "dur": 3.3,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 5.7
+  },
+  {
+   "layout": "L-N07",
+   "fill": {
+    "p1": null,
+    "m1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_wall_crack.png",
+     "rect": [
+      560,
+      112,
+      800,
+      700
+     ],
+     "cls": "stk diecut",
+     "pos": "50% 50%"
+    },
+    "l1": {
+     "t": "只要找到 {{1}} 个高危漏洞<small>ONE HIGH-RISK BUG IS ENOUGH</small>",
+     "fs": 72,
+     "cls": "",
+     "rect": [
+      224,
+      836,
+      1472,
+      132
+     ]
+    },
+    "k1": null
+   },
+   "co": [
+    {
+     "from": [
+      1010,
+      420
+     ],
+     "to": [
+      1360,
+      300
+     ],
+     "label": "高危",
+     "en": "HIGH RISK",
+     "hot": true
+    }
+   ],
+   "bokeh": [
+    [
+     260,
+     240,
+     120
+    ],
+    [
+     1680,
+     760,
+     110
+    ]
+   ],
+   "deco": [
+    [
+     128,
+     136,
+     "METAPHOR · 巨墙上的一道缝"
+    ]
+   ],
+   "id": "S04",
+   "dur": 2.55,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 9.0
+  },
+  {
+   "layout": "L-N04",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_phone_5000.png",
+     "rect": [
+      690,
+      104,
+      560,
+      920
+     ]
+    },
+    "m1": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/bounty_2000.png",
+      "title": "¥2,000 到账"
+     },
+     "tilt": -5,
+     "rect": [
+      64,
+      420,
+      560,
+      470
+     ]
+    },
+    "m2": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/bounty_4000.png",
+      "title": "¥4,000 到账"
+     },
+     "tilt": 4,
+     "rect": [
+      1296,
+      380,
+      560,
+      520
+     ]
+    },
+    "m3": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_office_chair.png",
+     "rect": [
+      120,
+      110,
+      300,
+      300
+     ]
+    }
+   },
+   "cue": {
+    "m3": 0.1,
+    "p1": 1.1,
+    "m1": 2.0,
+    "m2": 2.2
+   },
+   "co": [
+    {
+     "from": [
+      380,
+      200
+     ],
+     "to": [
+      500,
+      150
+     ],
+     "label": "不用去上班",
+     "en": "NO OFFICE"
+    },
+    {
+     "from": [
+      1240,
+      330
+     ],
+     "to": [
+      1360,
+      200
+     ],
+     "label": "四位数起步",
+     "en": "BOUNTY ¥1,000+",
+     "hot": true
+    }
+   ],
+   "deco": [
+    [
+     1296,
+     940,
+     "PAYOUT · 赏金到账"
+    ]
+   ],
+   "amb": [
+    [
+     "usb",
+     1680,
+     930,
+     180,
+     110,
+     "far"
+    ]
+   ],
+   "id": "S05",
+   "dur": 4.45,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 11.55
+  },
+  {
+   "layout": "L-K14",
+   "fill": {
+    "s1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_treasure_chest.png",
+     "rect": [
+      1560,
+      104,
+      300,
+      250
+     ]
+    },
+    "l1": {
+     "ic": "step",
+     "data": {
+      "idx": "01",
+      "step": 3,
+      "name": "补天 SRC",
+      "en": "BOUNTY",
+      "desc": "拿赏金",
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/logo_butian_plate.png"
+     },
+     "tone": "card",
+     "rect": [
+      64,
+      300,
+      560,
+      500
+     ]
+    },
+    "l2": {
+     "ic": "step",
+     "data": {
+      "idx": "02",
+      "step": 3,
+      "name": "漏洞盒子",
+      "en": "BEGINNER",
+      "desc": "新手入门",
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/logo_vulbox_plate.png"
+     },
+     "tone": "card",
+     "rect": [
+      680,
+      300,
+      560,
+      500
+     ]
+    },
+    "l3": {
+     "ic": "step",
+     "data": {
+      "idx": "03",
+      "step": 3,
+      "name": "攻防世界",
+      "en": "PRACTICE",
+      "desc": "练基本功",
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/logo_gfsj_plate.png"
+     },
+     "tone": "hot",
+     "rect": [
+      1296,
+      300,
+      560,
+      500
+     ]
+    }
+   },
+   "cue": {
+    "l1": 0.8,
+    "l2": 1.0,
+    "l3": 1.2,
+    "s1": 2.9
+   },
+   "lines": [
+    [
+     624,
+     550,
+     680,
+     550,
+     0
+    ],
+    [
+     1240,
+     550,
+     1296,
+     550,
+     1
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     160,
+     "3 PLATFORMS · 记住这三个"
+    ],
+    [
+     64,
+     864,
+     "BOUNTY / BEGINNER / PRACTICE · 搞钱宝地"
+    ]
+   ],
+   "amb": [
+    [
+     "earbuds",
+     80,
+     880,
+     240,
+     150,
+     "far"
+    ],
+    [
+     "lanyard",
+     1720,
+     880,
+     160,
+     170,
+     "far"
+    ]
+   ],
+   "id": "S06",
+   "dur": 4.8,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 16.0
+  },
+  {
+   "layout": "L-N15",
+   "fill": {
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "第 1 个 · 共 3 个",
+      "icon": "flag"
+     },
+     "tone": "aux",
+     "rect": [
+      64,
+      148,
+      580,
+      96
+     ]
+    },
+    "l2": {
+     "img": "episodes/BM03_三个挖洞平台/assets/shots/logo_butian_plate.png",
+     "rect": [
+      64,
+      268,
+      420,
+      112
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "{{补天}} SRC",
+      "fs": 176,
+      "bar": true
+     },
+     "rect": [
+      64,
+      400,
+      800,
+      248
+     ]
+    },
+    "k1": {
+     "t": "PLATFORM 01 · BOUNTY PLATFORM",
+     "fs": 22,
+     "cls": "mic",
+     "rect": [
+      64,
+      672,
+      784,
+      36
+     ]
+    },
+    "l3": {
+     "t": "正规 · 靠谱的漏洞悬赏平台",
+     "fs": 54,
+     "cls": "",
+     "rect": [
+      64,
+      744,
+      784,
+      88
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_shield_badge.png"
+    }
+   },
+   "amb": [
+    [
+     "ruler",
+     1600,
+     860,
+     260,
+     160,
+     "far"
+    ],
+    [
+     "highlighter",
+     1660,
+     140,
+     200,
+     100,
+     "far"
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     112,
+     "01 / 03 · 补天 SRC"
+    ]
+   ],
+   "cue": {
+    "l1": 0.0,
+    "l2": 0.1,
+    "t1": 0.2,
+    "m1": 0.3,
+    "l3": 0.45
+   },
+   "id": "S07",
+   "dur": 2.1,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 20.8
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "正规平台",
+      "en": "LEGIT",
+      "exp": "国内正规、靠谱",
+      "icon": "badge-check"
+     },
+     "tone": "card",
+     "rect": [
+      1394,
+      480,
+      462,
+      400
+     ]
+    }
+   },
+   "cue": {
+    "c1": 0.3
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM03_三个挖洞平台/",
+    "video": "footage/src/图片和附件/录屏_20261201_214159.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1306,
+      920
+     ],
+     "enter": {
+      "at": 0
+     },
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/20261201_214159/%05d.jpg",
+      "fps": 30,
+      "count": 414,
+      "w": 1920,
+      "h": 1062
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       0.3
+      ],
+      [
+       2.85,
+       0.3
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.15,
+       "rect": [
+        350,
+        220,
+        1200,
+        370
+       ],
+       "dur": 0.8
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        356,
+        294,
+        350,
+        56
+       ],
+       "at": 1.6,
+       "label": "漏洞悬赏",
+       "side": "bottom"
+      }
+     ]
+    }
+   },
+   "id": "S07B",
+   "dur": 2.85,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 22.9
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": {
+     "ic": "stat",
+     "data": {
+      "value": "6,671",
+      "unit": "家",
+      "label": "企业已入驻",
+      "note": "官网首页数据"
+     },
+     "tone": "card",
+     "rect": [
+      1394,
+      480,
+      462,
+      400
+     ]
+    }
+   },
+   "cue": {
+    "c1": 0.9
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM03_三个挖洞平台/",
+    "video": "footage/src/图片和附件/录屏_20261201_214159.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1306,
+      920
+     ],
+     "enter": {
+      "at": 0
+     },
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/20261201_214159/%05d.jpg",
+      "fps": 30,
+      "count": 414,
+      "w": 1920,
+      "h": 1062
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       3.03
+      ],
+      [
+       4.6,
+       3.03
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.1,
+       "rect": [
+        356,
+        250,
+        1194,
+        115
+       ],
+       "dur": 0.7
+      },
+      {
+       "at": 2.3,
+       "rect": [
+        356,
+        540,
+        1194,
+        400
+       ],
+       "dur": 0.8
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        362,
+        260,
+        285,
+        98
+       ],
+       "at": 0.7,
+       "out": 2.2,
+       "label": "入驻企业",
+       "side": "bottom"
+      },
+      {
+       "type": "mark",
+       "rect": [
+        378,
+        866,
+        214,
+        42
+       ],
+       "at": 3.5,
+       "label": "漏洞申报通道",
+       "side": "top"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        365,
+        566,
+        274,
+        100
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        665,
+        566,
+        274,
+        100
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        966,
+        566,
+        276,
+        100
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1268,
+        566,
+        274,
+        100
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        365,
+        962,
+        274,
+        99
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        665,
+        962,
+        274,
+        99
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        966,
+        962,
+        276,
+        99
+       ],
+       "mode": "block"
+      },
+      {
+       "rect": [
+        1268,
+        962,
+        274,
+        99
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S08",
+   "dur": 4.6,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 25.75
+  },
+  {
+   "layout": "L-K24",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "只在授权\n范围内挖",
+      "fs": 104
+     },
+     "rect": [
+      64,
+      128,
+      560,
+      240
+     ]
+    },
+    "l1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_chalk_circle.png",
+     "rect": [
+      64,
+      400,
+      560,
+      440
+     ],
+     "cls": "stk diecut"
+    },
+    "l2": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/butian_help.png",
+      "title": "补天 · 平台规则"
+     },
+     "tilt": -4,
+     "rect": [
+      1240,
+      640,
+      616,
+      400
+     ]
+    },
+    "c1": {
+     "ic": "nest",
+     "data": {
+      "outer": {
+       "name": "平台规则",
+       "en": "PLATFORM RULES"
+      },
+      "zones": [
+       {
+        "name": "授权资产",
+        "en": "IN SCOPE",
+        "session": {
+         "text": "按规则挖洞",
+         "icon": "shield-check"
+        },
+        "items": [
+         {
+          "text": "厂商登记的网站",
+          "icon": "globe"
+         }
+        ]
+       },
+       {
+        "name": "授权外资产",
+        "en": "OUT OF SCOPE",
+        "items": [
+         {
+          "text": "没登记的系统",
+          "icon": "server"
+         }
+        ]
+       }
+      ],
+      "cross": {
+       "from": 0,
+       "to": [
+        1,
+        0
+       ],
+       "label": "不碰"
+      }
+     },
+     "rect": [
+      656,
+      104,
+      1200,
+      560
+     ]
+    }
+   },
+   "cue": {
+    "t1": 0.1,
+    "l1": 0.3,
+    "c1": 0.7,
+    "l2": 1.6
+   },
+   "deco": [
+    [
+     656,
+     690,
+     "SCOPE · 授权边界"
+    ]
+   ],
+   "id": "S09",
+   "dur": 3.85,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 30.35
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "提交上去",
+      "en": "SUBMIT",
+      "exp": "交给平台审核",
+      "icon": "file-check"
+     },
+     "tone": "card",
+     "rect": [
+      1394,
+      480,
+      462,
+      400
+     ]
+    }
+   },
+   "cue": {
+    "c1": 2.75
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM03_三个挖洞平台/",
+    "video": "footage/src/图片和附件/补天提交漏洞报告输入详细的漏洞描述、漏洞标题、图片-已加水印.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1306,
+      920
+     ],
+     "enter": {
+      "at": 0
+     },
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/report/%05d.jpg",
+      "fps": 30,
+      "count": 1579,
+      "w": 1920,
+      "h": 1148
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       24.0
+      ],
+      [
+       3.6,
+       24.0
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.15,
+       "rect": [
+        200,
+        660,
+        1190,
+        420
+       ],
+       "dur": 0.8
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        404,
+        714,
+        968,
+        340
+       ],
+       "at": 1.1,
+       "label": "漏洞报告",
+       "side": "top"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        1048,
+        722,
+        326,
+        34
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S10",
+   "dur": 3.6,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 34.2
+  },
+  {
+   "layout": "L-N24",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "审核通过 → {{到账}}",
+      "fs": 104
+     },
+     "rect": [
+      64,
+      104,
+      1200,
+      128
+     ]
+    },
+    "l1": {
+     "t": "提交报告",
+     "fs": 64,
+     "cls": "c"
+    },
+    "l2": {
+     "t": "拿到赏金",
+     "fs": 64,
+     "cls": "c"
+    },
+    "m1": null,
+    "m2": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_report_booklet.png",
+     "rect": [
+      300,
+      380,
+      520,
+      400
+     ]
+    },
+    "m3": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_phone_4000.png",
+     "rect": [
+      1150,
+      250,
+      420,
+      720
+     ]
+    },
+    "m4": null,
+    "l3": {
+     "ic": "tag",
+     "data": {
+      "text": "审核",
+      "icon": "badge-check"
+     },
+     "tone": "aux",
+     "rect": [
+      752,
+      470,
+      320,
+      84
+     ]
+    },
+    "l4": {
+     "t": "等级不同，赏金不同",
+     "fs": 52,
+     "cls": "c dim",
+     "rect": [
+      64,
+      860,
+      1100,
+      72
+     ]
+    }
+   },
+   "cue": {
+    "t1": 0.0,
+    "m2": 0.05,
+    "l1": 0.1,
+    "l3": 0.15,
+    "m3": 0.45,
+    "l2": 0.5,
+    "l4": 0.6
+   },
+   "lines": [
+    [
+     840,
+     580,
+     1120,
+     580,
+     1
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     248,
+     "REVIEW → PAYOUT"
+    ]
+   ],
+   "id": "S11",
+   "dur": 2.5,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 37.8
+  },
+  {
+   "layout": "L-K21",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_grad_door.png",
+     "rect": [
+      160,
+      140,
+      860,
+      860
+     ],
+     "cls": "stk diecut"
+    },
+    "c1": {
+     "ic": "list",
+     "data": {
+      "title": "经验 → 求职",
+      "items": [
+       {
+        "text": "漏洞报告",
+        "state": "done"
+       },
+       {
+        "text": "项目经验",
+        "state": "done"
+       },
+       {
+        "text": "毕业拿 offer",
+        "state": "now"
+       }
+      ],
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_contract_pen.png"
+     },
+     "tone": "card"
+    }
+   },
+   "cue": {
+    "p1": 0.2,
+    "c1": 1.5
+   },
+   "co": [
+    {
+     "from": [
+      700,
+      360
+     ],
+     "to": [
+      820,
+      170
+     ],
+     "label": "全程合法合规",
+     "en": "LEGAL & COMPLIANT"
+    }
+   ],
+   "bokeh": [
+    [
+     1100,
+     960,
+     90
+    ],
+    [
+     140,
+     860,
+     100
+    ]
+   ],
+   "deco": [
+    [
+     1184,
+     900,
+     "CAREER · 实战经验 = 简历"
+    ]
+   ],
+   "id": "S12",
+   "dur": 5.3,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 40.3
+  },
+  {
+   "layout": "L-N15",
+   "fill": {
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "第 2 个 · 共 3 个",
+      "icon": "flag"
+     },
+     "tone": "aux",
+     "rect": [
+      64,
+      148,
+      580,
+      96
+     ]
+    },
+    "l2": {
+     "img": "episodes/BM03_三个挖洞平台/assets/shots/logo_vulbox_plate.png",
+     "rect": [
+      64,
+      268,
+      420,
+      112
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "{{漏洞}}盒子",
+      "fs": 176,
+      "bar": true
+     },
+     "rect": [
+      64,
+      400,
+      800,
+      248
+     ]
+    },
+    "k1": {
+     "t": "PLATFORM 02 · FOR BEGINNERS",
+     "fs": 22,
+     "cls": "mic",
+     "rect": [
+      64,
+      672,
+      784,
+      36
+     ]
+    },
+    "l3": {
+     "t": "非常适合新手入门挖洞",
+     "fs": 54,
+     "cls": "",
+     "rect": [
+      64,
+      744,
+      784,
+      88
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_training_wheels.png"
+    }
+   },
+   "amb": [
+    [
+     "ruler",
+     1600,
+     120,
+     260,
+     160,
+     "far"
+    ],
+    [
+     "lanyard",
+     1700,
+     820,
+     160,
+     170,
+     "far"
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     112,
+     "02 / 03 · 漏洞盒子"
+    ]
+   ],
+   "cue": {
+    "l1": 0.05,
+    "l2": 0.2,
+    "t1": 0.4,
+    "m1": 1.6,
+    "l3": 1.8
+   },
+   "id": "S13",
+   "dur": 3.9,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 45.6
+  },
+  {
+   "layout": "L-N11",
+   "fill": {
+    "p1": null,
+    "m1": null,
+    "l1": null,
+    "l2": null,
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "门槛低",
+      "en": "LOW BAR",
+      "exp": "有新手任务带着做",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_low_hurdle.png"
+     },
+     "tone": "card",
+     "rect": [
+      1394,
+      140,
+      462,
+      340
+     ]
+    },
+    "c2": {
+     "ic": "keyword",
+     "data": {
+      "word": "合规性强",
+      "en": "COMPLIANT",
+      "exp": "目标都有授权"
+     },
+     "tone": "hot",
+     "rect": [
+      1394,
+      520,
+      462,
+      340
+     ]
+    }
+   },
+   "cue": {
+    "c1": 1.2,
+    "c2": 1.95
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM03_三个挖洞平台/",
+    "video": "footage/src/图片和附件/录屏_20261201_202413.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1306,
+      920
+     ],
+     "enter": {
+      "at": 0
+     },
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/20261201_202413/%05d.jpg",
+      "fps": 30,
+      "count": 272,
+      "w": 1920,
+      "h": 1060
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       2.5
+      ],
+      [
+       3.0,
+       2.5
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.1,
+       "rect": [
+        290,
+        340,
+        1320,
+        720
+       ],
+       "dur": 0.7
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        836,
+        350,
+        240,
+        54
+       ],
+       "at": 0.6
+      }
+     ]
+    }
+   },
+   "id": "S14",
+   "dur": 3.0,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 49.5
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_auth_folder.png",
+     "rect": [
+      1440,
+      130,
+      400,
+      330
+     ]
+    },
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "已获授权",
+      "en": "AUTHORIZED",
+      "exp": "企业官方项目",
+      "icon": "shield-check"
+     },
+     "tone": "hot",
+     "rect": [
+      1394,
+      500,
+      462,
+      380
+     ]
+    }
+   },
+   "cue": {
+    "s1": 2.3,
+    "c1": 2.5
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM03_三个挖洞平台/",
+    "video": "footage/src/图片和附件/录屏_20261201_215954.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1306,
+      920
+     ],
+     "enter": {
+      "at": 0
+     },
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/20261201_215954/%05d.jpg",
+      "fps": 30,
+      "count": 438,
+      "w": 1534,
+      "h": 1232
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       1.0
+      ],
+      [
+       3.6,
+       1.0
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.1,
+       "rect": [
+        20,
+        330,
+        1500,
+        700
+       ],
+       "dur": 0.7
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        400,
+        384,
+        300,
+        50
+       ],
+       "at": 1.2,
+       "label": "企业官方",
+       "side": "right"
+      }
+     ],
+     "mask": [
+      {
+       "rect": [
+        40,
+        380,
+        300,
+        852
+       ],
+       "mode": "block"
+      }
+     ]
+    }
+   },
+   "id": "S15",
+   "dur": 3.6,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 52.5
+  },
+  {
+   "layout": "L-K08",
+   "scene": "B",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "零基础，也能从 {{0}} 到 1",
+      "fs": 104
+     },
+     "rect": [
+      64,
+      104,
+      1400,
+      140
+     ]
+    },
+    "c1": {
+     "ic": "skill",
+     "data": {
+      "lv": "00",
+      "name": "零基础",
+      "state": "done",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_blank_notebook.png"
+     },
+     "rect": [
+      64,
+      330,
+      520,
+      440
+     ]
+    },
+    "c2": {
+     "ic": "skill",
+     "data": {
+      "lv": "01",
+      "name": "实战积累",
+      "state": "done",
+      "icon": "target"
+     },
+     "rect": [
+      700,
+      330,
+      520,
+      440
+     ]
+    },
+    "c3": {
+     "ic": "skill",
+     "data": {
+      "lv": "02",
+      "name": "项目履历",
+      "state": "now",
+      "pct": 70,
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_portfolio.png"
+     },
+     "rect": [
+      1336,
+      330,
+      520,
+      440
+     ]
+    },
+    "c4": null,
+    "c5": null,
+    "c6": null,
+    "c7": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "c1": 0.4,
+    "c2": 1.9,
+    "c3": 2.85
+   },
+   "lines": [
+    [
+     584,
+     550,
+     700,
+     550,
+     "aux"
+    ],
+    [
+     1220,
+     550,
+     1336,
+     550,
+     1
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     290,
+     "ROADMAP · 0 → 1"
+    ],
+    [
+     1336,
+     800,
+     "沉淀项目履历"
+    ]
+   ],
+   "id": "S16",
+   "dur": 4.7,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 56.1
+  },
+  {
+   "layout": "L-N15",
+   "fill": {
+    "l1": {
+     "ic": "tag",
+     "data": {
+      "text": "第 3 个 · 共 3 个",
+      "icon": "flag"
+     },
+     "tone": "aux",
+     "rect": [
+      64,
+      148,
+      580,
+      96
+     ]
+    },
+    "l2": {
+     "img": "episodes/BM03_三个挖洞平台/assets/shots/logo_gfsj_plate.png",
+     "rect": [
+      64,
+      268,
+      420,
+      112
+     ]
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "{{攻防}}世界",
+      "fs": 176,
+      "bar": true
+     },
+     "rect": [
+      64,
+      400,
+      800,
+      248
+     ]
+    },
+    "k1": {
+     "t": "PLATFORM 03 · PRACTICE RANGE",
+     "fs": 22,
+     "cls": "mic",
+     "rect": [
+      64,
+      672,
+      784,
+      36
+     ]
+    },
+    "l3": {
+     "t": "零基础的线上练习靶场",
+     "fs": 54,
+     "cls": "",
+     "rect": [
+      64,
+      744,
+      784,
+      88
+     ]
+    },
+    "m1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_target.png"
+    }
+   },
+   "amb": [
+    [
+     "ruler",
+     1600,
+     860,
+     260,
+     160,
+     "far"
+    ],
+    [
+     "usb",
+     1680,
+     130,
+     180,
+     110,
+     "far"
+    ]
+   ],
+   "deco": [
+    [
+     64,
+     112,
+     "03 / 03 · 攻防世界"
+    ]
+   ],
+   "cue": {
+    "l1": 0.0,
+    "l2": 0.05,
+    "t1": 0.05,
+    "m1": 0.1,
+    "l3": 0.15
+   },
+   "id": "S17",
+   "dur": 1.8,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 60.8
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": null,
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "练习靶场",
+      "en": "PRACTICE RANGE",
+      "exp": "线上做实操题",
+      "icon": "target"
+     },
+     "tone": "card",
+     "rect": [
+      1394,
+      480,
+      462,
+      400
+     ]
+    }
+   },
+   "cue": {
+    "c1": 1.0
+   },
+   "sc": {
+    "slot": "sc",
+    "base": "episodes/BM03_三个挖洞平台/",
+    "video": "footage/src/图片和附件/录屏_20261201_201216.mp4",
+    "spec": {
+     "rect": [
+      64,
+      104,
+      1306,
+      920
+     ],
+     "enter": {
+      "at": 0
+     },
+     "src": {
+      "type": "frames",
+      "url": "footage/frames/20261201_201216/%05d.jpg",
+      "fps": 30,
+      "count": 774,
+      "w": 1920,
+      "h": 1060
+     },
+     "narrow": true,
+     "remap": [
+      [
+       0,
+       5.0
+      ],
+      [
+       2.8,
+       7.0
+      ]
+     ],
+     "push": [
+      {
+       "at": 0.1,
+       "rect": [
+        190,
+        280,
+        1520,
+        620
+       ],
+       "dur": 0.7
+      }
+     ],
+     "ann": [
+      {
+       "type": "mark",
+       "rect": [
+        832,
+        288,
+        126,
+        46
+       ],
+       "at": 0.8,
+       "label": "实操练习",
+       "side": "top"
+      }
+     ]
+    }
+   },
+   "id": "S17B",
+   "dur": 2.8,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 62.6
+  },
+  {
+   "layout": "L-K01",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "三个层级，\n一级级{{往上练}}",
+      "fs": 104
+     },
+     "rect": [
+      64,
+      160,
+      520,
+      300
+     ]
+    },
+    "l1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_belts.png",
+     "rect": [
+      64,
+      520,
+      512,
+      360
+     ],
+     "cls": "stk diecut"
+    },
+    "c1": null,
+    "c2": {
+     "ic": "tier",
+     "data": {
+      "level": "高阶",
+      "en": "ADVANCED",
+      "desc": "难题、赛题真题",
+      "value": "LV 3",
+      "band": "hot"
+     },
+     "tone": "lit"
+    },
+    "c3": {
+     "ic": "tier",
+     "data": {
+      "level": "进阶",
+      "en": "INTERMEDIATE",
+      "desc": "常见漏洞实操",
+      "value": "LV 2",
+      "band": "card"
+     },
+     "tone": "lit"
+    },
+    "c4": {
+     "ic": "tier",
+     "data": {
+      "level": "入门",
+      "en": "BEGINNER",
+      "desc": "零基础也能上手",
+      "value": "LV 1",
+      "band": "card"
+     },
+     "tone": "lit"
+    },
+    "m1": null,
+    "m2": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_target.png"
+    },
+    "m3": null,
+    "m4": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "l1": 0.4,
+    "c4": 1.15,
+    "c3": 1.8,
+    "c2": 2.45,
+    "m2": 2.6
+   },
+   "deco": [
+    [
+     608,
+     900,
+     "LEVELS · 入门 → 进阶 → 高阶"
+    ]
+   ],
+   "id": "S18",
+   "dur": 4.8,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 65.4
+  },
+  {
+   "layout": "L-K10",
+   "fill": {
+    "p1": {
+     "ic": "verdict",
+     "data": {
+      "text": "都有合适的题练",
+      "en": "SOMETHING FOR EVERYONE",
+      "mark": "✓"
+     },
+     "tone": "lit",
+     "rect": [
+      560,
+      120,
+      800,
+      220
+     ]
+    },
+    "c1": {
+     "ic": "chip",
+     "data": {
+      "name": "网安萌新",
+      "en": "NEWBIE",
+      "sub": "刚入门",
+      "icon": "user-round",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_newbie.png"
+     },
+     "tone": "card"
+    },
+    "l1": {
+     "t": "+",
+     "fs": 72,
+     "cls": "num c"
+    },
+    "c2": {
+     "ic": "chip",
+     "data": {
+      "name": "筑基期选手",
+      "en": "FOUNDATION",
+      "sub": "打好基础了",
+      "icon": "user-round",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_cultivator.png"
+     },
+     "tone": "card"
+    },
+    "l2": {
+     "t": "从入门题做起",
+     "fs": 52,
+     "cls": "c"
+    },
+    "l3": {
+     "t": "挑进阶、高阶题",
+     "fs": 52,
+     "cls": "c"
+    }
+   },
+   "cue": {
+    "c1": 0.5,
+    "l2": 0.9,
+    "l1": 1.6,
+    "c2": 1.9,
+    "l3": 2.4,
+    "p1": 4.0
+   },
+   "bokeh": [
+    [
+     1760,
+     960,
+     90
+    ],
+    [
+     160,
+     960,
+     90
+    ]
+   ],
+   "id": "S19",
+   "dur": 5.8,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 70.2
+  },
+  {
+   "layout": "L-K29",
+   "fill": {
+    "s1": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/gfsj_home.png",
+      "title": "攻防世界 · 赛事日历",
+      "mark": [
+       0.63,
+       0.765,
+       0.26,
+       0.045
+      ],
+      "note": "奖金 ¥50000"
+     },
+     "rect": [
+      64,
+      104,
+      1632,
+      900
+     ]
+    },
+    "c1": {
+     "ic": "keyword",
+     "data": {
+      "word": "线上竞赛",
+      "en": "CTF CONTEST",
+      "exp": "名次靠前有奖金",
+      "icon": "award",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_trophy.png"
+     },
+     "tone": "card",
+     "rect": [
+      1328,
+      120,
+      528,
+      400
+     ]
+    }
+   },
+   "cue": {
+    "s1": 0.1,
+    "c1": 2.6
+   },
+   "amb": [
+    [
+     "ruler",
+     1660,
+     120,
+     220,
+     130,
+     "far"
+    ]
+   ],
+   "id": "S20",
+   "dur": 4.45,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 76.0
+  },
+  {
+   "layout": "L-K11",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_wheat.png",
+     "rect": [
+      636,
+      140,
+      648,
+      820
+     ]
+    },
+    "l1": {
+     "t": "经验<small>EXPERIENCE</small>",
+     "fs": 140,
+     "cls": "disp r"
+    },
+    "l2": {
+     "t": "经济<small>INCOME</small>",
+     "fs": 140,
+     "cls": "disp"
+    }
+   },
+   "cue": {
+    "p1": 0.05,
+    "l1": 0.6,
+    "l2": 0.9
+   },
+   "co": [
+    {
+     "from": [
+      960,
+      300
+     ],
+     "to": [
+      960,
+      150
+     ],
+     "label": "双丰收",
+     "en": "DOUBLE HARVEST",
+     "hot": true
+    }
+   ],
+   "deco": [
+    [
+     860,
+     980,
+     "HARVEST · 经验 + 经济"
+    ]
+   ],
+   "amb": [
+    [
+     "earbuds",
+     1620,
+     860,
+     240,
+     160,
+     "far"
+    ]
+   ],
+   "id": "S21",
+   "dur": 2.85,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 80.45
+  },
+  {
+   "layout": "L-K01",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "漏洞分\n{{4}} 个等级",
+      "fs": 104
+     },
+     "rect": [
+      64,
+      160,
+      512,
+      300
+     ]
+    },
+    "l1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_gauge.png",
+     "rect": [
+      96,
+      500,
+      440,
+      400
+     ]
+    },
+    "c1": {
+     "ic": "tier",
+     "data": {
+      "level": "严重",
+      "en": "CRITICAL",
+      "desc": "危害最大",
+      "value": "LV 4",
+      "band": "hot"
+     },
+     "tone": "lit"
+    },
+    "c2": {
+     "ic": "tier",
+     "data": {
+      "level": "高危",
+      "en": "HIGH",
+      "desc": "影响很大",
+      "value": "LV 3",
+      "band": "card"
+     },
+     "tone": "lit"
+    },
+    "c3": {
+     "ic": "tier",
+     "data": {
+      "level": "中危",
+      "en": "MEDIUM",
+      "desc": "要一定条件",
+      "value": "LV 2",
+      "band": "card"
+     },
+     "tone": "lit"
+    },
+    "c4": {
+     "ic": "tier",
+     "data": {
+      "level": "低危",
+      "en": "LOW",
+      "desc": "影响有限",
+      "value": "LV 1",
+      "band": "card"
+     },
+     "tone": "lit"
+    },
+    "m1": null,
+    "m2": null,
+    "m3": null,
+    "m4": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "l1": 0.4,
+    "c1": 1.75,
+    "c2": 2.25,
+    "c3": 2.7,
+    "c4": 3.15
+   },
+   "deco": [
+    [
+     64,
+     128,
+     "SEVERITY · 科普"
+    ]
+   ],
+   "id": "S22",
+   "dur": 4.8,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 83.3
+  },
+  {
+   "layout": "L-N23",
+   "fill": {
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "低危 vs\n高危",
+      "fs": 104
+     },
+     "rect": [
+      64,
+      160,
+      448,
+      260
+     ]
+    },
+    "l1": {
+     "t": "高危、严重<br>{{四位数}}起步",
+     "fs": 56,
+     "cls": "wrap",
+     "rect": [
+      64,
+      460,
+      448,
+      200
+     ]
+    },
+    "m1": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/butian_reward.png",
+      "title": "补天奖励标准",
+      "mark": [
+       0.12,
+       0.63,
+       0.5,
+       0.13
+      ],
+      "note": "高危 ¥3000–10000"
+     },
+     "tilt": -2,
+     "rect": [
+      544,
+      104,
+      660,
+      780
+     ]
+    },
+    "m3": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/bounty_500.png",
+      "title": "低危 ¥500"
+     },
+     "tilt": 3,
+     "rect": [
+      1240,
+      104,
+      400,
+      580
+     ]
+    },
+    "m2": {
+     "ic": "shot",
+     "data": {
+      "img": "episodes/BM03_三个挖洞平台/assets/shots/vulbox_levels.png",
+      "title": "严重 ¥5000+"
+     },
+     "tilt": -2,
+     "rect": [
+      1256,
+      690,
+      600,
+      250
+     ]
+    },
+    "c1": null
+   },
+   "cue": {
+    "t1": 0.1,
+    "m3": 0.2,
+    "m1": 1.6,
+    "m2": 2.3,
+    "l1": 3.2
+   },
+   "deco": [
+    [
+     64,
+     128,
+     "BOUNTY · 低危 / 高危 / 严重"
+    ]
+   ],
+   "id": "S23",
+   "dur": 5.0,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 88.1
+  },
+  {
+   "layout": "L-N14",
+   "fill": {
+    "p1": {
+     "img": "episodes/BM03_三个挖洞平台/assets/photos/hacker.jpg",
+     "rect": [
+      64,
+      104,
+      720,
+      920
+     ],
+     "cls": "photo"
+    },
+    "t1": {
+     "ic": "title",
+     "data": {
+      "title": "等级越高\n{{回报越多}}",
+      "fs": 104
+     },
+     "rect": [
+      880,
+      104,
+      976,
+      260
+     ]
+    },
+    "c1": {
+     "ic": "bars",
+     "data": {
+      "items": [
+       {
+        "name": "低危",
+        "value": 800,
+        "unit": "元"
+       },
+       {
+        "name": "中危",
+        "value": 3000,
+        "unit": "元"
+       },
+       {
+        "name": "高危",
+        "value": 10000,
+        "unit": "元",
+        "hot": true
+       }
+      ],
+      "note": "补天通用漏洞奖励标准 · 各档上限"
+     },
+     "rect": [
+      880,
+      400,
+      976,
+      600
+     ]
+    },
+    "c2": null,
+    "c3": null,
+    "m1": null,
+    "m2": null,
+    "m3": null
+   },
+   "cue": {
+    "p1": 0.1,
+    "t1": 0.3,
+    "c1": 0.9
+   },
+   "deco": [
+    [
+     96,
+     136,
+     "ON THE JOB · 白帽日常"
+    ]
+   ],
+   "id": "S24",
+   "dur": 5.6,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 93.1
+  },
+  {
+   "layout": "L-K06",
+   "fill": {
+    "m1": {
+     "ic": "keyword",
+     "data": {
+      "word": "重点提醒",
+      "en": "AUTHORIZED TESTING ONLY",
+      "exp": "只测平台授权范围",
+      "icon": "shield-alert"
+     },
+     "tone": "aux",
+     "rect": [
+      160,
+      148,
+      1600,
+      312
+     ]
+    },
+    "c1": {
+     "ic": "quote",
+     "data": {
+      "text": "所有测试必须严格遵守平台授权范围，\n[[未经授权]]不得对任何系统进行测试",
+      "src": "否则可能承担法律责任",
+      "img": "episodes/BM03_三个挖洞平台/assets/gen/bm03_gavel.png"
+     },
+     "rect": [
+      160,
+      496,
+      1600,
+      416
+     ]
+    }
+   },
+   "cue": {
+    "m1": 0.6,
+    "c1": 1.7
+   },
+   "deco": [
+    [
+     160,
+     112,
+     "REMINDER · 合法合规底线"
+    ]
+   ],
+   "id": "S25",
+   "dur": 9.6,
+   "ambBase": "episodes/BM03_三个挖洞平台/assets/gen/bm03_",
+   "t0": 98.7
+  }
+ ]
+}

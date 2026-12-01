@@ -8,6 +8,7 @@
 | 期号 | 主题 | 时长 | 目录 | 状态 | 归档 |
 |---|---|---|---|---|---|
 | BM01 | AI 挖洞流水线：3 步让 AI 自己跑 | 4:42.74 | `episodes/BM01_AI挖洞流水线/` | 已出分镜、成片 MP4 v2 与 AE 重建包（模拟测试全过） | — |
+| BM03 | 大学生合法兼职：3 个正规挖洞平台（横屏） | 1:48.30 | `episodes/BM03_三个挖洞平台/` | 已出分镜（27 镜头）、手机竖拿模拟、SRT 与 AE 重建包，待用户确认后渲染 | — |
 
 ## 素材使用记录
 | 期号 | 素材文件 | 用在哪个镜头 |
@@ -39,3 +40,35 @@
 | BM01 | `bm01_whitehat.png` | S09 |
 | BM01 | `bm01_whitehat_glow.png` | S32B |
 | BM01 | `bm01_wrong_use.png` | S10 |
+| BM03 | `bm03_balance.png` | S01 |
+| BM03 | `bm03_shaker.png` | S02 |
+| BM03 | `bm03_delivery_box.png` | S02 |
+| BM03 | `bm03_dorm_desk.png` | S03 |
+| BM03 | `bm03_office_tower.png` | S03 |
+| BM03 | `bm03_wall_crack.png` | S04 |
+| BM03 | `bm03_phone_hand（→ phone_5000 / phone_4000）.png` | S05、S11 |
+| BM03 | `bm03_office_chair.png` | S05 |
+| BM03 | `bm03_treasure_chest.png` | S06 |
+| BM03 | `bm03_shield_badge.png` | S07 |
+| BM03 | `bm03_chalk_circle.png` | S09 |
+| BM03 | `bm03_report_booklet.png` | S11 |
+| BM03 | `bm03_grad_door.png` | S12 |
+| BM03 | `bm03_contract_pen.png` | S12 |
+| BM03 | `bm03_training_wheels.png` | S13 |
+| BM03 | `bm03_low_hurdle.png` | S14 |
+| BM03 | `bm03_auth_folder.png` | S15 |
+| BM03 | `bm03_blank_notebook.png` | S16 |
+| BM03 | `bm03_portfolio.png` | S16 |
+| BM03 | `bm03_target.png` | S17、S18 |
+| BM03 | `bm03_belts.png` | S18 |
+| BM03 | `bm03_newbie.png` | S19 |
+| BM03 | `bm03_cultivator.png` | S19 |
+| BM03 | `bm03_trophy.png` | S20 |
+| BM03 | `bm03_wheat.png` | S21 |
+| BM03 | `bm03_gauge.png` | S22 |
+| BM03 | `bm03_gavel.png` | S25 |
+| BM03 | `bm03_amb_earbuds.png` | S02、S06、S21 |
+| BM03 | `bm03_amb_ruler.png` | S07、S13、S17、S20 |
+| BM03 | `bm03_amb_highlighter.png` | S07 |
+| BM03 | `bm03_amb_usb.png` | S05、S17 |
+| BM03 | `bm03_amb_lanyard.png` | S06、S13 |
